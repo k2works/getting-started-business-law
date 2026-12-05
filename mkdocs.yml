@@ -64,6 +64,10 @@ plugins:
 
 exclude_docs: |
   wiki
+  # 市販講座を要約した手元の参照資料
+  article/経営法務*.md
+  # 連載の執筆計画（執筆者向けの内部文書）
+  article/*/outline.md
 
 nav:
   - Home: index.md
