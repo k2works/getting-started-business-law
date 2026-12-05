@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-05
+* **Creation**: 「経営法務のためのプログラミング入門」の[第 8 章](/article/business-law-programming/08-er-diagram-and-shareholders.md)〜[第 11 章](/article/business-law-programming/11-history-and-officers.md)（第 2 部: 株主名簿・株主総会の決議・機関設計・役員の任期）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 2 章](/article/business-law-programming/02-value-object-and-term.md)〜[第 7 章](/article/business-law-programming/07-specification.md)（第 1 部: 存続期間・権利の比較・登録の要件・出願の手続き・実施権と共有・著作権と不正競争）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[索引](/article/business-law-programming/index.md)・[読み方](/article/business-law-programming/how-to-read.md)・[第 1 章](/article/business-law-programming/01-preparation-and-class-diagram.md) を作成し、記事の一覧とナビゲーションに追加（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の執筆計画（`article/business-law-programming/outline.md`。サイトには載せない）を作成。ドメインモデルとデータモデルを中心に、UML の図（PlantUML）で見せる全 22 章・5 部構成。元のマインドマップと執筆計画を `exclude_docs` と `.gitignore` で除外。続けて、利用者が用意した `経営法務 マインドマップ.md` の図の大枝・中枝の単位で、題材の割り当てを作り直した（claude-code/claude-opus-5-5）
