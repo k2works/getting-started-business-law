@@ -1,0 +1,5365 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="会社の分類（公開会社か・大会社か）で必要な機関が決まる機関設計を題材に、規則ごとに違反の一覧を返す関数と、SQL の CHECK 制約と、判定の関数から生成する決定表を作る。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../09-repository-and-resolutions/">
+      
+      
+        <link rel="next" href="../11-history-and-officers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 10 章: 制約と決定表で機関設計を確かめる - 経営法務入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="経営法務入門" class="md-header__button md-logo" aria-label="経営法務入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            経営法務入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 10 章: 制約と決定表で機関設計を確かめる
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-business-law" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-law
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="経営法務入門" class="md-nav__button md-logo" aria-label="経営法務入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    経営法務入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-business-law" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-law
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営法務のためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    経営法務のためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-class-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのクラス図
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-value-object-and-term/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 値オブジェクトと存続期間
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-enum-and-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 列挙型とコレクションで権利を比べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ordered-guards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 順序のある判定で登録の要件を調べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 状態機械で出願の手続きを表す
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-entity-and-aggregate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 エンティティと集約で特許権と実施権を守る
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 仕様の組み合わせで著作権と不正競争を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-er-diagram-and-shareholders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 ER 図とテーブルで株主名簿を作る
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-repository-and-resolutions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 リポジトリと集計で株主総会の決議を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 制約と決定表で機関設計を確かめる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 制約と決定表で機関設計を確かめる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 この章の地図
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1 この章の地図">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語とコードの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 機関設計の規則
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.3 機関設計の規則">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 つの軸
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規則の一覧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        違反の一覧を返す
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#104" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 ドメインモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4 ドメインモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 大会社と必ず置く機関のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 2 つの軸で機関を足す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 違反の一覧のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 規則ごとの関数をつなげる
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#105" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5 データモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5 データモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CHECK 制約
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#106" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#107" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7 練習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#108" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8 振り返り
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#109" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9 まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-history-and-officers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 履歴と有効期間で役員の任期を追う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="10">第 10 章: 制約と決定表で機関設計を確かめる<a class="headerlink" href="#10" title="Permanent link">&para;</a></h1>
+<h2 id="101">10.1 この章の地図<a class="headerlink" href="#101" title="Permanent link">&para;</a></h2>
+<p>株式会社には、株主総会と取締役のほかに、取締役会・監査役・会計監査人などの <strong>機関</strong> を置けます。どの機関を置かなければならないか、置いてはならないかは、会社が <strong>公開会社か</strong> と <strong>大会社か</strong> の 2 つの軸と、すでに置いた機関で決まります。この組み合わせを <strong>機関設計</strong> といいます。</p>
+<p>この章では、機関設計の規則を、規則ごとに <strong>違反の一覧</strong> を返す関数にします。2 つの軸の組み合わせは <strong>決定表</strong> にし、決定表は判定の関数から生成します。データベースの側では、1 行の中で確かめられる規則を <strong><code>CHECK</code> 制約</strong> にします。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">経営法務の題材</td>
+<td style="text-align: left;">公開会社と大会社の定義、必ず置く機関（取締役会・監査役・監査役会・会計監査人）、会計参与、委員会型の会社（監査等委員会設置会社・指名委員会等設置会社）と監査役の排他、取締役会と監査役会の人数</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;">SQL の <code>CHECK</code>、違反を <code>list</code> で返す、関数の並び（タプル）を順に呼ぶ</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使うモデリング</td>
+<td style="text-align: left;">制約（1 行の制約と、行をまたぐ規則）、決定表</td>
+</tr>
+<tr>
+<td style="text-align: left;">完成形</td>
+<td style="text-align: left;">列挙型 <code>Organ</code>「機関」、値オブジェクト <code>CompanyProfile</code>「機関設計」・<code>Violation</code>「違反」、<code>is_large_company</code>・<code>required_organs</code>・<code>validate_organ_design</code> と 4 つの規則、表 <code>company_profile</code>・<code>organ</code> と <code>profile_of</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;">実装: <code>lib/chapter10/organ_design.py</code>／共通データ: <code>data/company_profile.csv</code>・<code>data/organ.csv</code>／テスト: <code>test/chapter10/</code>（自分で書くときは <code>practice/chapter10/</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;">第 4 章（順序のある判定）、第 7 章（規則の組み合わせ）、第 8 章（表と制約）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">用語とコードの対応<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">経営法務の言葉</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">公開会社</td>
+<td style="text-align: left;">株式の全部か一部を、譲渡に会社の承認が要らない株式にしている会社。上場とは別のこと</td>
+<td style="text-align: left;"><code>CompanyProfile.public</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">大会社</td>
+<td style="text-align: left;">最終事業年度の貸借対照表で、資本金が 5 億円以上か、負債の合計が 200 億円以上の会社</td>
+<td style="text-align: left;"><code>is_large_company</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">機関</td>
+<td style="text-align: left;">会社の意思を決めたり、業務を執行・監査したりする人や会議</td>
+<td style="text-align: left;"><code>Organ</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">委員会型の会社</td>
+<td style="text-align: left;">監査等委員会設置会社と指名委員会等設置会社。取締役会の中の委員会が監査を担う</td>
+<td style="text-align: left;"><code>COMMITTEES</code>、<code>has_committee</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">社外監査役</td>
+<td style="text-align: left;">会社や子会社の役員・従業員だった期間がないなど、外部の目を持つ監査役</td>
+<td style="text-align: left;"><code>outside_auditors</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">機関設計</td>
+<td style="text-align: left;">会社が置く機関の組み合わせ</td>
+<td style="text-align: left;"><code>CompanyProfile</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="102">10.2 予想する<a class="headerlink" href="#102" title="Permanent link">&para;</a></h2>
+<ol>
+<li>次の 3 社のうち、大会社はどれですか。(a) 資本金 5 億円・負債 10 億円、(b) 資本金 4 億 9,999 万 9,999 円・負債 199 億円、(c) 資本金 1 億円・負債 200 億円</li>
+<li>架空技研は、公開会社ではなく（全部の株式に譲渡制限がある）、資本金 3 億円・負債 50 億円です。少なくとも置かなければならない機関は何ですか。架空技研は、取締役会と監査役を置き、取締役は 5 人です。規則に反していませんか</li>
+<li>取締役会と会計参与を置き、監査役を置かない会社があります（公開会社ではない）。この会社が、株式の譲渡制限をやめて公開会社になると、何が足りなくなりますか</li>
+<li>監査等委員会を置く会社が、監査役も置けますか</li>
+<li><strong>図を描く</strong>: 公開会社か（はい・いいえ）と、大会社か（はい・いいえ）の 4 つの組み合わせごとに、監査役を置く会社が少なくとも置く機関を書いた表（決定表）を作ってください</li>
+</ol>
+<p>決定表の枠の例です。</p>
+<!-- diagram: manual -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHN0eWxlPSJ3aWR0aDo4ODhweDtoZWlnaHQ6MjQ5cHg7YmFja2dyb3VuZDojMDAwMDAwOyIgd2lkdGg9Ijg4OHB4IiBoZWlnaHQ9IjI0OXB4IiB2aWV3Qm94PSIwIDAgODg4IDI0OSIgem9vbUFuZFBhbj0ibWFnbmlmeSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgY29udGVudFN0eWxlVHlwZT0idGV4dC9jc3MiPjw/cGxhbnR1bWwgMS4yMDI2LjEwPz48ZGVmcy8+PGcgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGxlbmd0aEFkanVzdD0ic3BhY2luZyI+PHRleHQgeD0iNSIgeT0iMTciIGZpbGw9IiMzM0ZGMDIiIGZvbnQtc2l6ZT0iMTIiIHRleHRMZW5ndGg9IjQ0OC4xMDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyI+UGxhbnRVTUwgdmVyc2lvbiAxLjIwMjYuMTAgLyBhMDBlZGRhIFsyMDI2LTExLTExIDExOjI1OjA5IFVUQ108L3RleHQ+PHJlY3QgeD0iNSIgeT0iMjYuOTY5IiB3aWR0aD0iMjgxLjcyMiIgaGVpZ2h0PSIyMS4yOTciIGZpbGw9IiMzM0ZGMDIiIHN0eWxlPSJzdHJva2U6IzMzRkYwMjtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSI2IiB5PSI0MS45NjkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE4MS4wMjIiIGZvbnQtd2VpZ2h0PSI3MDAiPltGcm9tIHN0cmluZyAobGluZSAxMCkgXTwvdGV4dD48dGV4dCB4PSI1IiB5PSI2Mi4yNjYiIGZpbGw9IiMzM0ZGMDIiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiPsKgPC90ZXh0Pjx0ZXh0IHg9IjUiIHk9Ijc4LjU2MyIgZmlsbD0iIzMzRkYwMiIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODEuNDIzIiBmb250LXdlaWdodD0iNzAwIj5Ac3RhcnR1bWw8L3RleHQ+PHRleHQgeD0iNSIgeT0iOTQuODU5IiBmaWxsPSIjMzNGRjAyIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyOS4yNzEiIGZvbnQtd2VpZ2h0PSI3MDAiPnNhbHQ8L3RleHQ+PHRleHQgeD0iNSIgeT0iMTExLjE1NiIgZmlsbD0iIzMzRkYwMiIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjEuNjk3IiBmb250LXdlaWdodD0iNzAwIj57IzwvdGV4dD48dGV4dCB4PSI1IiB5PSIxMjcuNDUzIiBmaWxsPSIjMzNGRjAyIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyODEuNzIyIiBmb250LXdlaWdodD0iNzAwIj7lhazplovkvJrnpL7jgYsgfCDlpKfkvJrnpL7jgYsgfCDlsJHjgarjgY/jgajjgoLnva7jgY/mqZ/plqI8L3RleHQ+PHRleHQgeD0iNSIgeT0iMTQzLjc1IiBmaWxsPSIjMzNGRjAyIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5My44NDQiIGZvbnQtd2VpZ2h0PSI3MDAiPuOBr+OBhCB8IOOBr+OBhCB8ID88L3RleHQ+PHRleHQgeD0iNSIgeT0iMTYwLjA0NyIgZmlsbD0iIzMzRkYwMiIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTA3Ljg0MyIgZm9udC13ZWlnaHQ9IjcwMCI+44Gv44GEIHwg44GE44GE44GIIHwgPzwvdGV4dD48dGV4dCB4PSI1IiB5PSIxNzYuMzQ0IiBmaWxsPSIjMzNGRjAyIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMDcuODQzIiBmb250LXdlaWdodD0iNzAwIj7jgYTjgYTjgYggfCDjga/jgYQgfCA/PC90ZXh0Pjx0ZXh0IHg9IjUiIHk9IjE5Mi42NDEiIGZpbGw9IiMzM0ZGMDIiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyMS44NDMiIGZvbnQtd2VpZ2h0PSI3MDAiPuOBhOOBhOOBiCB8IOOBhOOBhOOBiCB8ID88L3RleHQ+PHRleHQgeD0iNSIgeT0iMjA4LjkzOCIgZmlsbD0iIzMzRkYwMiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCI+fTwvdGV4dD48dGV4dCB4PSI1IiB5PSIyMjUuMjM0IiBmaWxsPSIjMzNGRjAyIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI3Mi44MzciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtZGVjb3JhdGlvbj0id2F2eSB1bmRlcmxpbmUiPkBlbmR1bWw8L3RleHQ+PHRleHQgeD0iOS44NzQiIHk9IjI0MS41MzEiIGZpbGw9IiNGMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijg3Mi44ODEiIGZvbnQtd2VpZ2h0PSI3MDAiPlRoaXMgbG9va3MgbGlrZSBhIHNhbHQgZGlhZ3JhbS4gUGxlYXNlIHVzZSBAc3RhcnRzYWx0IGluc3RlYWQgb2YgQHN0YXJ0dW1sLiAoQXNzdW1lZCBkaWFncmFtIHR5cGU6IHNlcXVlbmNlKTwvdGV4dD48P3BsYW50dW1sLXNyYyBBcXhDQVU2Z0xrUHdzaGhjdlJKazl0amNGTC1veHQ1WmpxQURtakNib3I2dTZvTy1SYnBya0I3X1NVRUFucXJEcF9VazB4QVZoUHBfU2plWWhpVUR3bnl0alcwTG1IZHNvNjhqT0RHMTVLUm1LNUdaMm9EaGcwSzA/PjwvZz48L3N2Zz4=" class="uml" alt="uml diagram" title="" /></p>
+<h2 id="103">10.3 機関設計の規則<a class="headerlink" href="#103" title="Permanent link">&para;</a></h2>
+<h3 id="2">2 つの軸<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>機関設計は、会社の 2 つの性質で、大きく決まります（2026 年 12 月 5 日に、会社法の条文で確かめました）。</p>
+<ul>
+<li><strong>公開会社</strong>（第 2 条 第 5 号）: 全部の株式に譲渡制限（譲渡に会社の承認が要る）を付けた会社は、公開会社では <strong>ありません</strong>。1 種類でも譲渡制限のない株式があれば、公開会社です。株主が入れ替わりうるので、経営を見張る仕組みを厚くします</li>
+<li><strong>大会社</strong>（第 2 条 第 6 号）: 資本金 5 億円以上 <strong>か</strong> 負債の合計 200 億円以上。債権者が多く、決算の誤りの影響が大きいので、会計の専門家（会計監査人）の監査を求めます</li>
+</ul>
+<h3 id="_2">規則の一覧<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">規則</th>
+<th style="text-align: left;">条文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">取締役を 1 人以上置く</td>
+<td style="text-align: left;">第 326 条 第 1 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">公開会社、監査役会・監査等委員会・指名委員会等を置く会社は、取締役会を置く</td>
+<td style="text-align: left;">第 327 条 第 1 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">取締役会を置く会社（委員会型を除く）は、監査役を置く。ただし、公開会社でない会社は、会計参与で代えられる</td>
+<td style="text-align: left;">第 327 条 第 2 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">会計監査人を置く会社（委員会型を除く）は、監査役を置く</td>
+<td style="text-align: left;">第 327 条 第 3 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">委員会型の会社は、監査役を置けない。会計監査人を置く</td>
+<td style="text-align: left;">第 327 条 第 4 項・第 5 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">指名委員会等設置会社は、監査等委員会を置けない</td>
+<td style="text-align: left;">第 327 条 第 6 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">大会社（公開会社でないものと委員会型を除く）は、監査役会と会計監査人を置く</td>
+<td style="text-align: left;">第 328 条 第 1 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">公開会社でない大会社は、会計監査人を置く</td>
+<td style="text-align: left;">第 328 条 第 2 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">取締役会を置く会社の取締役は 3 人以上</td>
+<td style="text-align: left;">第 331 条 第 5 項</td>
+</tr>
+<tr>
+<td style="text-align: left;">監査役会を置く会社の監査役は 3 人以上で、半数以上は社外監査役</td>
+<td style="text-align: left;">第 335 条 第 3 項</td>
+</tr>
+</tbody>
+</table>
+<p>規則は 10 個ありますが、ばらばらではありません。<strong>何を見張るか</strong> で、4 つにまとまります。取締役と取締役会、監査役と監査役会、大会社の会計、委員会型の会社です。この章のモデルでは、この 4 つを、それぞれ違反の一覧を返す関数にします。</p>
+<h3 id="_3">違反の一覧を返す<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>第 4 章の特許の要件は、最初に当たった拒絶の理由を 1 つ返しました。機関設計では、<strong>違反をすべて</strong> 返します。会社が機関設計を見直すときには、直すべき点を一度に知りたいからです。</p>
+<ul>
+<li>規則ごとの関数は、違反がなければ空の <code>list</code>、あれば <code>Violation</code> の <code>list</code> を返します</li>
+<li>全体の関数は、規則の関数を順に呼び、結果をつなげます。規則を足すときは、関数を 1 つ書いて、並びに足すだけです</li>
+<li>例外（<code>ValueError</code>）は、人数がマイナスのような、判定できない入力にだけ使います</li>
+</ul>
+<h2 id="104">10.4 ドメインモデル<a class="headerlink" href="#104" title="Permanent link">&para;</a></h2>
+<h3 id="red">Red: 大会社と必ず置く機関のテストを書く<a class="headerlink" href="#red" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter10/test_organ_design.py</code> に書きます。</p>
+<!-- replay: set practice/chapter10/test_organ_design.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="n">Organ</span><span class="p">,</span> <span class="n">is_large_company</span><span class="p">,</span> <span class="n">required_organs</span>
+
+<span class="n">BASE</span> <span class="o">=</span> <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">SHAREHOLDERS_MEETING</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">DIRECTOR</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_資本金5億円以上か負債200億円以上なら大会社</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">is_large_company</span><span class="p">(</span><span class="n">capital</span><span class="o">=</span><span class="mi">500_000_000</span><span class="p">,</span> <span class="n">liabilities</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span>
+    <span class="k">assert</span> <span class="n">is_large_company</span><span class="p">(</span><span class="n">capital</span><span class="o">=</span><span class="mi">499_999_999</span><span class="p">,</span> <span class="n">liabilities</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+    <span class="k">assert</span> <span class="n">is_large_company</span><span class="p">(</span><span class="n">capital</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">liabilities</span><span class="o">=</span><span class="mi">20_000_000_000</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span>
+    <span class="k">assert</span> <span class="n">is_large_company</span><span class="p">(</span><span class="n">capital</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">liabilities</span><span class="o">=</span><span class="mi">19_999_999_999</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_公開会社でも大会社でもなければ株主総会と取締役だけでよい</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">required_organs</span><span class="p">(</span><span class="n">public</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">large</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="n">BASE</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_公開会社は取締役会と監査役を置く</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">required_organs</span><span class="p">(</span><span class="n">public</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">large</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="n">BASE</span> <span class="o">|</span> <span class="p">{</span>
+        <span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span>
+        <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_公開会社でない大会社は会計監査人と監査役を置く</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">BASE</span> <span class="o">|</span> <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">}</span>
+    <span class="k">assert</span> <span class="n">required_organs</span><span class="p">(</span><span class="n">public</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">large</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_公開会社である大会社は監査役会と会計監査人を置く</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="n">BASE</span> <span class="o">|</span> <span class="p">{</span>
+        <span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span>
+        <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">,</span>
+        <span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">,</span>
+        <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">assert</span> <span class="n">required_organs</span><span class="p">(</span><span class="n">public</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">large</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError
+</code></pre></div>
+<h3 id="green-2">Green: 2 つの軸で機関を足す<a class="headerlink" href="#green-2" title="Permanent link">&para;</a></h3>
+<!-- replay: set practice/chapter10/organ_design.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+
+<span class="n">LARGE_CAPITAL</span> <span class="o">=</span> <span class="mi">500_000_000</span>  <span class="c1"># 資本金 5 億円以上</span>
+<span class="n">LARGE_LIABILITIES</span> <span class="o">=</span> <span class="mi">20_000_000_000</span>  <span class="c1"># 負債の合計 200 億円以上</span>
+<span class="n">BOARD_MIN</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># 取締役会を置く会社の取締役の数</span>
+<span class="n">AUDIT_BOARD_MIN</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># 監査役会を置く会社の監査役の数</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Organ</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""機関"""</span>
+
+    <span class="n">SHAREHOLDERS_MEETING</span> <span class="o">=</span> <span class="s2">"株主総会"</span>
+    <span class="n">DIRECTOR</span> <span class="o">=</span> <span class="s2">"取締役"</span>
+    <span class="n">BOARD</span> <span class="o">=</span> <span class="s2">"取締役会"</span>
+    <span class="n">AUDITOR</span> <span class="o">=</span> <span class="s2">"監査役"</span>
+    <span class="n">AUDIT_BOARD</span> <span class="o">=</span> <span class="s2">"監査役会"</span>
+    <span class="n">ACCOUNTING_AUDITOR</span> <span class="o">=</span> <span class="s2">"会計監査人"</span>
+    <span class="n">ACCOUNTING_ADVISOR</span> <span class="o">=</span> <span class="s2">"会計参与"</span>
+    <span class="n">AUDIT_COMMITTEE</span> <span class="o">=</span> <span class="s2">"監査等委員会"</span>
+    <span class="n">NOMINATING_COMMITTEES</span> <span class="o">=</span> <span class="s2">"指名委員会等"</span>
+
+
+<span class="n">COMMITTEES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_COMMITTEE</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">NOMINATING_COMMITTEES</span><span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_large_company</span><span class="p">(</span>
+    <span class="n">capital</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">liabilities</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">large_capital</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">LARGE_CAPITAL</span><span class="p">,</span>
+    <span class="n">large_liabilities</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">LARGE_LIABILITIES</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""大会社か。最終事業年度の貸借対照表の資本金と負債の合計で決まる。"""</span>
+    <span class="k">return</span> <span class="n">capital</span> <span class="o">&gt;=</span> <span class="n">large_capital</span> <span class="ow">or</span> <span class="n">liabilities</span> <span class="o">&gt;=</span> <span class="n">large_liabilities</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">required_organs</span><span class="p">(</span><span class="n">public</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">large</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">Organ</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""監査役を置く会社（委員会型でない会社）が、少なくとも置く機関。"""</span>
+    <span class="n">organs</span> <span class="o">=</span> <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">SHAREHOLDERS_MEETING</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">DIRECTOR</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">public</span><span class="p">:</span>
+        <span class="n">organs</span> <span class="o">|=</span> <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">large</span><span class="p">:</span>
+        <span class="n">organs</span> <span class="o">|=</span> <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">public</span> <span class="ow">and</span> <span class="n">large</span><span class="p">:</span>
+        <span class="n">organs</span> <span class="o">|=</span> <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">}</span>
+    <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">organs</span><span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>5 passed
+</code></pre></div>
+<ul>
+<li>大会社の基準の額は、既定値つきの引数にしました。法令の数値が変わっても、定数を直せば済みます</li>
+<li><code>required_organs</code> は、<strong>監査役を置く会社</strong> が少なくとも置く機関です。委員会型の会社は、監査役の代わりに委員会を置くので、この関数の対象ではありません（次の規則で確かめます）</li>
+<li>公開会社の行と大会社の行は、同じ <code>AUDITOR</code> を足すことがあります。集合（<code>set</code>）なので、重なっても 1 つです</li>
+</ul>
+<h3 id="red_1">Red: 違反の一覧のテストを書く<a class="headerlink" href="#red_1" title="Permanent link">&para;</a></h3>
+<p>機関設計を値オブジェクトにし、規則に反する点を返す関数のテストです。<code>import</code> の行を書き換えて、テストを足します。</p>
+<!-- replay: imports practice/chapter10/test_organ_design.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CompanyProfile</span><span class="p">,</span>
+    <span class="n">Organ</span><span class="p">,</span>
+    <span class="n">Violation</span><span class="p">,</span>
+    <span class="n">is_large_company</span><span class="p">,</span>
+    <span class="n">required_organs</span><span class="p">,</span>
+    <span class="n">validate_organ_design</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<!-- replay: add practice/chapter10/test_organ_design.py -->
+<div class="highlight"><pre><span></span><code><span class="n">SMALL</span> <span class="o">=</span> <span class="n">CompanyProfile</span><span class="p">(</span>
+    <span class="n">public</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">capital</span><span class="o">=</span><span class="mi">300_000_000</span><span class="p">,</span>
+    <span class="n">liabilities</span><span class="o">=</span><span class="mi">5_000_000_000</span><span class="p">,</span>
+    <span class="n">organs</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">}),</span>
+    <span class="n">directors</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">auditors</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">LARGE</span> <span class="o">=</span> <span class="n">CompanyProfile</span><span class="p">(</span>
+    <span class="n">public</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">capital</span><span class="o">=</span><span class="mi">500_000_000</span><span class="p">,</span>
+    <span class="n">liabilities</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">organs</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(</span>
+        <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">}</span>
+    <span class="p">),</span>
+    <span class="n">directors</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">auditors</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">outside_auditors</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">articles</span><span class="p">(</span><span class="n">profile</span><span class="p">:</span> <span class="n">CompanyProfile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">article</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">profile</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_規則を満たす機関設計には違反がない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">SMALL</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="k">assert</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">LARGE</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="n">minimal</span> <span class="o">=</span> <span class="n">CompanyProfile</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="mi">10_000_000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">())</span>
+    <span class="k">assert</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">minimal</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_公開会社が取締役会を置かないと違反</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">profile</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">SMALL</span><span class="p">,</span> <span class="n">public</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">organs</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">}))</span>
+    <span class="k">assert</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">profile</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="n">Violation</span><span class="p">(</span><span class="s2">"第 327 条 第 1 項"</span><span class="p">,</span> <span class="s2">"公開会社は取締役会を置く"</span><span class="p">)</span>
+    <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_取締役会を置く会社は監査役を置く</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">articles</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">SMALL</span><span class="p">,</span> <span class="n">organs</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">})))</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="s2">"第 327 条 第 2 項・第 3 項"</span>
+    <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_委員会型の会社は監査役を置けず会計監査人を置く</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">organs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_COMMITTEE</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">})</span>
+    <span class="n">profile</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">LARGE</span><span class="p">,</span> <span class="n">organs</span><span class="o">=</span><span class="n">organs</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">articles</span><span class="p">(</span><span class="n">profile</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"第 327 条 第 4 項"</span><span class="p">,</span> <span class="s2">"第 328 条"</span><span class="p">,</span> <span class="s2">"第 327 条 第 5 項"</span><span class="p">]</span>
+    <span class="n">organs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_COMMITTEE</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">LARGE</span><span class="p">,</span> <span class="n">organs</span><span class="o">=</span><span class="n">organs</span><span class="p">))</span> <span class="o">==</span> <span class="p">[]</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'CompanyProfile'
+</code></pre></div>
+<h3 id="green">Green: 規則ごとの関数をつなげる<a class="headerlink" href="#green" title="Permanent link">&para;</a></h3>
+<p><code>import</code> の行を書き換え、末尾に足します。</p>
+<!-- replay: imports practice/chapter10/organ_design.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+</code></pre></div>
+<!-- replay: add practice/chapter10/organ_design.py -->
+<div class="highlight"><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Violation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""違反"""</span>
+
+    <span class="n">article</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CompanyProfile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""機関設計"""</span>
+
+    <span class="n">public</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">capital</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">liabilities</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">organs</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">Organ</span><span class="p">]</span>  <span class="c1"># 株主総会と取締役のほかに置く機関</span>
+    <span class="n">directors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">auditors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">outside_auditors</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">directors</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">auditors</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">outside_auditors</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"人数は 0 以上でなければならない"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">outside_auditors</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">auditors</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"社外監査役の数は監査役の数を超えられない"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_large</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">is_large_company</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">capital</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">liabilities</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">has</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">organ</span><span class="p">:</span> <span class="n">Organ</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">organ</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">organs</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_committee</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">organs</span> <span class="o">&amp;</span> <span class="n">COMMITTEES</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">board_rules</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">CompanyProfile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""取締役と取締役会の規則。"""</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">directors</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 326 条 第 1 項"</span><span class="p">,</span> <span class="s2">"取締役は 1 人以上置く"</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">directors</span> <span class="o">&lt;</span> <span class="n">BOARD_MIN</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 331 条 第 5 項"</span><span class="p">,</span> <span class="s2">"取締役会の取締役は 3 人以上"</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">public</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 327 条 第 1 項"</span><span class="p">,</span> <span class="s2">"公開会社は取締役会を置く"</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">)</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">has_committee</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 327 条 第 1 項"</span><span class="p">,</span> <span class="s2">"監査役会や委員会には取締役会が要る"</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">auditor_rules</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">CompanyProfile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""監査役と監査役会の規則。"""</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">has_committee</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">)</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 327 条 第 4 項"</span><span class="p">,</span> <span class="s2">"委員会型の会社は監査役を置けない"</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="n">violations</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">advisor_instead</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">public</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_ADVISOR</span><span class="p">)</span>
+    <span class="n">board_needs</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">advisor_instead</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">board_needs</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">):</span>
+        <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Violation</span><span class="p">(</span>
+                <span class="s2">"第 327 条 第 2 項・第 3 項"</span><span class="p">,</span> <span class="s2">"取締役会や会計監査人には監査役が要る"</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">too_few</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">auditors</span> <span class="o">&lt;</span> <span class="n">AUDIT_BOARD_MIN</span> <span class="ow">or</span> <span class="n">p</span><span class="o">.</span><span class="n">outside_auditors</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">auditors</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">)</span> <span class="ow">and</span> <span class="n">too_few</span><span class="p">:</span>
+        <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Violation</span><span class="p">(</span><span class="s2">"第 335 条 第 3 項"</span><span class="p">,</span> <span class="s2">"監査役会は 3 人以上で半数以上が社外"</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">violations</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">large_company_rules</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">CompanyProfile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""大会社の規則。"""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">is_large</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="n">violations</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">):</span>
+        <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 328 条"</span><span class="p">,</span> <span class="s2">"大会社は会計監査人を置く"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">public</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">has_committee</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_BOARD</span><span class="p">):</span>
+        <span class="n">violations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Violation</span><span class="p">(</span><span class="s2">"第 328 条 第 1 項"</span><span class="p">,</span> <span class="s2">"公開会社である大会社は監査役会を置く"</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">violations</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">committee_rules</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">CompanyProfile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""委員会型の会社の規則。"""</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">organs</span> <span class="o">&gt;=</span> <span class="n">COMMITTEES</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 327 条 第 6 項"</span><span class="p">,</span> <span class="s2">"2 つの委員会型は両方を置けない"</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">has_committee</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">has</span><span class="p">(</span><span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 327 条 第 5 項"</span><span class="p">,</span> <span class="s2">"委員会型の会社は会計監査人を置く"</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">[]</span>
+
+
+<span class="n">RULES</span> <span class="o">=</span> <span class="p">(</span><span class="n">board_rules</span><span class="p">,</span> <span class="n">auditor_rules</span><span class="p">,</span> <span class="n">large_company_rules</span><span class="p">,</span> <span class="n">committee_rules</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_organ_design</span><span class="p">(</span><span class="n">profile</span><span class="p">:</span> <span class="n">CompanyProfile</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""機関設計の違反を、規則の順にすべて返す。違反がなければ空。"""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">violation</span> <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">RULES</span> <span class="k">for</span> <span class="n">violation</span> <span class="ow">in</span> <span class="n">rule</span><span class="p">(</span><span class="n">profile</span><span class="p">)]</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>9 passed
+</code></pre></div>
+<p>読みどころは、次の 4 つです。</p>
+<ul>
+<li><strong>規則の関数は、見張る対象ごと</strong>: 1 つの関数の中は、第 4 章と同じガード（早期リターン）です。例えば <code>board_rules</code> は、取締役がいなければ、取締役会の人数を調べずに返します。取締役会の有無で、人数の規則と設置の規則を分けています</li>
+<li><strong>委員会型の会社は、監査役の規則を入れ替える</strong>: <code>auditor_rules</code> は、委員会があれば「監査役を置けない」だけを調べ、なければ「監査役が要る」と監査役会の人数を調べます</li>
+<li><strong>「半数以上」を整数で比べる</strong>: <code>outside_auditors * 2 &lt; auditors</code> は、「社外監査役の数が、監査役の数の半分に満たない」です。割り算をせずに、両辺に 2 を掛けて比べています（3 人中 1 人は足りず、4 人中 2 人は足ります）</li>
+<li><strong>全体の関数は、並びを順に呼ぶだけ</strong>: <code>RULES</code> は関数のタプルです。関数も値なので、並びに入れて、順に呼べます</li>
+</ul>
+<p>完成形のテストには、ここまでの 9 件に加えて、取締役の人数、会計参与で監査役に代える場面、会計監査人と監査役、監査役会の人数と社外の割合、大会社の規則、委員会と取締役会、2 つの委員会の排他、人数の範囲のテストがあります。</p>
+<h2 id="105">10.5 データモデル<a class="headerlink" href="#105" title="Permanent link">&para;</a></h2>
+<h3 id="check">CHECK 制約<a class="headerlink" href="#check" title="Permanent link">&para;</a></h3>
+<p>第 8 章の <code>NOT NULL</code> と <code>UNIQUE</code> は、値が「ない」ことと「重なる」ことを禁じました。<strong><code>CHECK (条件)</code></strong> は、行に入れる値が条件を満たすことを求めます。条件に反する行は、データベースが <code>IntegrityError</code> で止めます。</p>
+<p>会社の分類の表と、機関の設置の表を足します。</p>
+<div class="highlight"><pre><span></span><code><span class="n">ORGAN_SCHEMA</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">CREATE TABLE company_profile (  -- 会社の分類</span>
+<span class="s2">    company_id INTEGER PRIMARY KEY REFERENCES company (id),</span>
+<span class="s2">    public INTEGER NOT NULL CHECK (public IN (0, 1)),</span>
+<span class="s2">    capital INTEGER NOT NULL CHECK (capital &gt;= 0),</span>
+<span class="s2">    liabilities INTEGER NOT NULL CHECK (liabilities &gt;= 0),</span>
+<span class="s2">    directors INTEGER NOT NULL CHECK (directors &gt;= 1),</span>
+<span class="s2">    auditors INTEGER NOT NULL CHECK (auditors &gt;= 0),</span>
+<span class="s2">    outside_auditors INTEGER NOT NULL</span>
+<span class="s2">        CHECK (outside_auditors BETWEEN 0 AND auditors)</span>
+<span class="s2">);</span>
+<span class="s2">CREATE TABLE organ (  -- 機関の設置</span>
+<span class="s2">    company_id INTEGER NOT NULL REFERENCES company (id),</span>
+<span class="s2">    name TEXT NOT NULL CHECK (name IN ('取締役会', '監査役', '監査役会',</span>
+<span class="s2">        '会計監査人', '会計参与', '監査等委員会', '指名委員会等')),</span>
+<span class="s2">    PRIMARY KEY (company_id, name)</span>
+<span class="s2">);</span>
+<span class="s2">"""</span>
+</code></pre></div>
+<ul>
+<li><code>CHECK (public IN (0, 1))</code>: SQLite には真偽の型がないので、0 と 1 の整数で持ち、ほかの値を禁じます</li>
+<li><code>CHECK (directors &gt;= 1)</code>: 取締役は 1 人以上（第 326 条 第 1 項）を、データベースでも守ります</li>
+<li><code>CHECK (outside_auditors BETWEEN 0 AND auditors)</code>: 社外監査役の数は、同じ行の監査役の数を超えられません。<strong>同じ行の 2 つの列</strong> を比べる制約です</li>
+<li><code>CHECK (name IN (...))</code>: 機関の名前を、決まった 7 つに限ります。株主総会と取締役は、どの会社にもあるので、表に入れません。この並びは、列挙型 <code>Organ</code> の値と同じでなければならないので、テストで確かめます</li>
+<li><code>company_profile</code> の主キーは、外部キーの <code>company_id</code> だけです。会社 1 つに、分類の行は 0 か 1 つ（1 対 1）です</li>
+</ul>
+<p><code>CHECK</code> が確かめられるのは、<strong>1 行の中</strong> の条件だけです。「委員会を置く会社は監査役を置けない」は、<code>organ</code> の表の <strong>2 つの行</strong> の組み合わせの規則なので、<code>CHECK</code> では書けません。行をまたぐ規則は、ドメインモデルの <code>validate_organ_design</code> で確かめます。</p>
+<p>表から機関設計を読み込む関数です（第 8 章の表のスキーマ <code>SCHEMA</code> と読み込みの関数を使います）。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">connect_organs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""第 8 章の表に、会社の分類と機関の設置の表を足したデータベースを作る。"""</span>
+    <span class="n">connection</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
+    <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"PRAGMA foreign_keys = ON"</span><span class="p">)</span>
+    <span class="n">connection</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">SCHEMA</span> <span class="o">+</span> <span class="n">ORGAN_SCHEMA</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">connection</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_organ_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""共通データ（第 8 章の表と、会社の分類・機関の設置）を入れる。"""</span>
+    <span class="n">load_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"company_profile"</span><span class="p">,</span> <span class="s2">"organ"</span><span class="p">]:</span>
+        <span class="n">load_csv</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">table</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">profile_of</span><span class="p">(</span><span class="n">connection</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">company_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CompanyProfile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""表から、会社の機関設計を読み込む。"""</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="s2">"SELECT public, capital, liabilities, directors, auditors, outside_auditors"</span>
+        <span class="s2">" FROM company_profile WHERE company_id = ?"</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">company_id</span><span class="p">,),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"会社 </span><span class="si">{</span><span class="n">company_id</span><span class="si">}</span><span class="s2"> はない"</span><span class="p">)</span>
+    <span class="n">public</span><span class="p">,</span> <span class="n">capital</span><span class="p">,</span> <span class="n">liabilities</span><span class="p">,</span> <span class="n">directors</span><span class="p">,</span> <span class="n">auditors</span><span class="p">,</span> <span class="n">outside</span> <span class="o">=</span> <span class="n">row</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="s2">"SELECT name FROM organ WHERE company_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">company_id</span><span class="p">,)</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+    <span class="n">organs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">Organ</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,)</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">CompanyProfile</span><span class="p">(</span>
+        <span class="nb">bool</span><span class="p">(</span><span class="n">public</span><span class="p">),</span> <span class="n">capital</span><span class="p">,</span> <span class="n">liabilities</span><span class="p">,</span> <span class="n">organs</span><span class="p">,</span> <span class="n">directors</span><span class="p">,</span> <span class="n">auditors</span><span class="p">,</span> <span class="n">outside</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p><code>profile_of</code> は、表の行から値オブジェクト <code>CompanyProfile</code> を組み立てます。第 9 章のリポジトリと同じ役目を、関数 1 つで果たしています。</p>
+<p>完成形のテストには、機関の表の名前と列挙型が同じこと、社外監査役の数と取締役の人数の <code>CHECK</code>、表から読み込んだ機関設計の検査のテストもあります。章全体のテストは次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter10
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>22 passed
+</code></pre></div>
+<h3 id="_4">予想の答え合わせ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>次の内容を <code>practice/chapter10/answer.py</code> に保存して、<code>uv run python -m practice.chapter10.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CompanyProfile</span><span class="p">,</span>
+    <span class="n">Organ</span><span class="p">,</span>
+    <span class="n">connect_organs</span><span class="p">,</span>
+    <span class="n">is_large_company</span><span class="p">,</span>
+    <span class="n">load_organ_sample</span><span class="p">,</span>
+    <span class="n">profile_of</span><span class="p">,</span>
+    <span class="n">required_organs</span><span class="p">,</span>
+    <span class="n">validate_organ_design</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">is_large_company</span><span class="p">(</span><span class="mi">500_000_000</span><span class="p">,</span> <span class="mi">1_000_000_000</span><span class="p">),</span>
+    <span class="n">is_large_company</span><span class="p">(</span><span class="mi">499_999_999</span><span class="p">,</span> <span class="mi">19_900_000_000</span><span class="p">),</span>
+    <span class="n">is_large_company</span><span class="p">(</span><span class="mi">100_000_000</span><span class="p">,</span> <span class="mi">20_000_000_000</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">o</span><span class="o">.</span><span class="n">value</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">Organ</span> <span class="k">if</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">required_organs</span><span class="p">(</span><span class="n">public</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">large</span><span class="o">=</span><span class="kc">False</span><span class="p">)])</span>
+<span class="n">connection</span> <span class="o">=</span> <span class="n">connect_organs</span><span class="p">()</span>
+<span class="n">load_organ_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">validate_organ_design</span><span class="p">(</span><span class="n">profile_of</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">company_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+<span class="n">organs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_ADVISOR</span><span class="p">})</span>
+<span class="n">advisor</span> <span class="o">=</span> <span class="n">CompanyProfile</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="mi">300_000_000</span><span class="p">,</span> <span class="mi">5_000_000_000</span><span class="p">,</span> <span class="n">organs</span><span class="p">,</span> <span class="n">directors</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">validate_organ_design</span><span class="p">(</span><span class="n">advisor</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">validate_organ_design</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">advisor</span><span class="p">,</span> <span class="n">public</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+<span class="n">organs</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="n">Organ</span><span class="o">.</span><span class="n">BOARD</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDIT_COMMITTEE</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">AUDITOR</span><span class="p">,</span> <span class="n">Organ</span><span class="o">.</span><span class="n">ACCOUNTING_AUDITOR</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">v</span><span class="o">.</span><span class="n">article</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">validate_organ_design</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">advisor</span><span class="p">,</span> <span class="n">organs</span><span class="o">=</span><span class="n">organs</span><span class="p">))])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>True False True
+['株主総会', '取締役']
+[]
+[]
+[Violation(article='第 327 条 第 2 項・第 3 項', message='取締役会や会計監査人には監査役が要る')]
+['第 327 条 第 4 項']
+</code></pre></div>
+<ul>
+<li>1 つ目の問い: (a) は資本金がちょうど 5 億円で、「以上」なので大会社です。(b) はどちらも基準に届きません。(c) は負債がちょうど 200 億円で、大会社です。2 つの基準は「か」でつながるので、片方で足ります</li>
+<li>2 つ目の問い: 公開会社でも大会社でもないので、少なくとも置く機関は、株主総会と取締役だけです。架空技研は、自分で選んで取締役会を置いたので、取締役会の規則（3 人以上）と、監査役の規則が当てはまります。5 人と監査役 1 人で、違反はありません</li>
+<li>3 つ目の問い: 公開会社でなければ、会計参与で監査役に代えられます。公開会社になると、この例外が使えず、監査役が足りなくなります</li>
+<li>4 つ目の問い: 置けません（第 327 条 第 4 項）。委員会型の会社では、監査を委員会が担います</li>
+</ul>
+<p>決定表は、<code>required_organs</code> を 4 つの組み合わせで呼んだ結果から <strong>生成した</strong> ものです。手で書いた表と見比べてください。</p>
+<!-- diagram: ch10-required-organs -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHN0eWxlPSJ3aWR0aDo0NjFweDtoZWlnaHQ6MTM1cHg7YmFja2dyb3VuZDojMDAwMDAwOyIgd2lkdGg9IjQ2MXB4IiBoZWlnaHQ9IjEzNXB4IiB2aWV3Qm94PSIwIDAgNDYxIDEzNSIgem9vbUFuZFBhbj0ibWFnbmlmeSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgY29udGVudFN0eWxlVHlwZT0idGV4dC9jc3MiPjw/cGxhbnR1bWwgMS4yMDI2LjEwPz48ZGVmcy8+PGcgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGxlbmd0aEFkanVzdD0ic3BhY2luZyI+PHRleHQgeD0iNSIgeT0iMTciIGZpbGw9IiMzM0ZGMDIiIGZvbnQtc2l6ZT0iMTIiIHRleHRMZW5ndGg9IjQ0OC4xMDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc3R5bGU9Iml0YWxpYyI+UGxhbnRVTUwgdmVyc2lvbiAxLjIwMjYuMTAgLyBhMDBlZGRhIFsyMDI2LTExLTExIDExOjI1OjA5IFVUQ108L3RleHQ+PHJlY3QgeD0iNSIgeT0iMjYuOTY5IiB3aWR0aD0iMjM0LjU4MSIgaGVpZ2h0PSIyMS4yOTciIGZpbGw9IiMzM0ZGMDIiIHN0eWxlPSJzdHJva2U6IzMzRkYwMjtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSI2IiB5PSI0MS45NjkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE3MS4yODEiIGZvbnQtd2VpZ2h0PSI3MDAiPltGcm9tIHN0cmluZyAobGluZSAzKSBdPC90ZXh0Pjx0ZXh0IHg9IjUiIHk9IjYyLjI2NiIgZmlsbD0iIzMzRkYwMiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCI+wqA8L3RleHQ+PHRleHQgeD0iNSIgeT0iNzguNTYzIiBmaWxsPSIjMzNGRjAyIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4MS40MjMiIGZvbnQtd2VpZ2h0PSI3MDAiPkBzdGFydHVtbDwvdGV4dD48dGV4dCB4PSI1IiB5PSI5NC44NTkiIGZpbGw9IiMzM0ZGMDIiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIzNC41ODEiIGZvbnQtd2VpZ2h0PSI3MDAiPnRpdGxlIOapn+mWouioreioiOOBruaxuuWumuihqO+8iOesrCAxMCDnq6DvvIk8L3RleHQ+PHRleHQgeD0iNSIgeT0iMTExLjE1NiIgZmlsbD0iIzMzRkYwMiIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjkuMjcxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWRlY29yYXRpb249IndhdnkgdW5kZXJsaW5lIj5zYWx0PC90ZXh0Pjx0ZXh0IHg9IjkuODc0IiB5PSIxMjcuNDUzIiBmaWxsPSIjRjAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIzOTIuMzM1IiBmb250LXdlaWdodD0iNzAwIj5TeW50YXggRXJyb3I/IChBc3N1bWVkIGRpYWdyYW0gdHlwZTogc2VxdWVuY2UpPC90ZXh0Pjw/cGxhbnR1bWwtc3JjIEF5YWlvS2JMVUJQb19pamZZcndpTUZqWUhTVlpuZE5GRGt2d2tjeE1ZdUtodGtfZlVCdmNaT0FYV1NCcHJHbFV4LWRhQWF4Q0FVNmdMa1B3c2hoY3ZSSms5dGpjRkwtb3h0NVpqcUFEbWpDYm9yNnU2b08tUmJwcmtCN19TVUVBbnFyRHBfVWsweDhYcmQwelJicF9rQjQ1ZzBaRVVCUFdyUENUa3Z6bHhtU1F5UllYeU1kX2pFVlI1cHBUa25FUDNQNXdGZGxuaV9jeDhMOW1EYUdBSTBBVDNuNXlpY2lOaVpLak9ESDFkYXJTb0ZnOVNKQW82cDRUWE1tTU9OVG5yRzgwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<ul>
+<li><strong>行の並び</strong>: 前の条件（公開会社か）ほどゆっくり変わる順に、すべての組み合わせを並べます。組み合わせを書き漏らすことがありません</li>
+<li><strong>はい・はいの行が一番多い</strong>: 公開会社で大会社なら、取締役会・監査役会・会計監査人のすべてが要ります</li>
+<li><strong>いいえ・はいの行に、取締役会がない</strong>: 公開会社でない大会社は、会計監査人が要り、そのために監査役が要ります（第 327 条 第 3 項）。取締役会は要りません</li>
+</ul>
+<p>ER 図です。会社の分類の表は、会社の表と 1 対 1（<code>o|</code>）です。</p>
+<!-- diagram: ch10-organ-tables -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjU4M3B4O2hlaWdodDo0MDBweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTgzcHgiIGhlaWdodD0iNDAwcHgiIHZpZXdCb3g9IjAgMCA1ODMgNDAwIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjE2OC41NjQiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjM5LjIzIiBmb250LXdlaWdodD0iNzAwIj7kvJrnpL7jga7liIbpoZ7jgajmqZ/plqLjga7oqK3nva7vvIjnrKwgMTAg56ug77yJPC90ZXh0PjwvZz48IS0tY2xhc3MgY29tcGFueS0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9ImNvbXBhbnkiIGlkPSJlbnQwMDAxIiBkYXRhLXNvdXJjZS1saW5lPSIzIj48cmVjdCB4PSIxODguMDMiIHk9IjQ0LjI5NyIgd2lkdGg9IjE5OS4yOTgiIGhlaWdodD0iMTA3LjQ4NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMjEzLjQxNyIgeT0iNjIuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNDguNTI0Ij5jb21wYW5544CM5qCq5byP5Lya56S+44CNPC90ZXh0PjxsaW5lIHgxPSIxODkuMDMiIHkxPSI3MC41OTQiIHgyPSIzODYuMzI4IiB5Mj0iNzAuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE5OS4wMyIgY3k9Ijg0LjI0MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjIwOC4wMyIgeT0iODcuNTg5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjcuMDE5Ij5pZCA6IElOVEVHRVIgwqtQS8K7PC90ZXh0PjxsaW5lIHgxPSIxODkuMDMiIHkxPSI5NC44OTEiIHgyPSIzODYuMzI4IiB5Mj0iOTQuODkxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOTkuMDMiIGN5PSIxMDguNTM5IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjA4LjAzIiB5PSIxMTEuODg2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4OC44NiI+bmFtZSA6IFRFWFQ8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOTkuMDMiIGN5PSIxMjQuODM2IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjA4LjAzIiB5PSIxMjguMTgzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNzMuMjk4Ij5pc3N1ZWRfc2hhcmVzIDogSU5URUdFUjwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE5OS4wMyIgY3k9IjE0MS4xMzMiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyMDguMDMiIHk9IjE0NC40NzkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE0OC4yNzgiPnNoYXJlX3VuaXQgOiBJTlRFR0VSPC90ZXh0PjwvZz48IS0tY2xhc3MgY29tcGFueV9wcm9maWxlLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iY29tcGFueV9wcm9maWxlIiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iMTAiPjxyZWN0IHg9IjciIHk9IjIyOC43NzciIHdpZHRoPSIyNjMuMzU3IiBoZWlnaHQ9IjE1Ni4zNzUiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjMxLjY1MiIgeT0iMjQ2Ljc3MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjE0LjA1MyI+Y29tcGFueV9wcm9maWxl44CM5Lya56S+44Gu5YiG6aGe44CNPC90ZXh0PjxsaW5lIHgxPSI4IiB5MT0iMjU1LjA3NCIgeDI9IjI2OS4zNTciIHkyPSIyNTUuMDc0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iMjY4LjcyMiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIyNzIuMDY5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyMzcuMzU3Ij5jb21wYW55X2lkIDogSU5URUdFUiDCq1BLwrsgwqtGS8K7PC90ZXh0PjxsaW5lIHgxPSI4IiB5MT0iMjc5LjM3MSIgeDI9IjI2OS4zNTciIHkyPSIyNzkuMzcxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI5My4wMTkiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMjk2LjM2NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTE3LjE2MSI+cHVibGljIDogSU5URUdFUjwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iMzA5LjMxNiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIzMTIuNjYzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjIuMDQ5Ij5jYXBpdGFsIDogSU5URUdFUjwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iMzI1LjYxMyIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIzMjguOTU5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzcuMjM4Ij5saWFiaWxpdGllcyA6IElOVEVHRVI8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjM0MS45MSIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIzNDUuMjU2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzYuOTg1Ij5kaXJlY3RvcnMgOiBJTlRFR0VSPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIzNTguMjA3IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjM2MS41NTMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEzMi4zNzEiPmF1ZGl0b3JzIDogSU5URUdFUjwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iMzc0LjUwMyIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIzNzcuODUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE5MC45ODIiPm91dHNpZGVfYXVkaXRvcnMgOiBJTlRFR0VSPC90ZXh0PjwvZz48IS0tY2xhc3Mgb3JnYW4tLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvcmdhbiIgaWQ9ImVudDAwMDMiIGRhdGEtc291cmNlLWxpbmU9IjIwIj48cmVjdCB4PSIzMDUiIHk9IjI2OS41MjciIHdpZHRoPSIyNjMuMzU3IiBoZWlnaHQ9Ijc0Ljg5MSIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMzY3LjM0OSIgeT0iMjg3LjUyMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTM4LjY2Ij5vcmdhbuOAjOapn+mWouOBruioree9ruOAjTwvdGV4dD48bGluZSB4MT0iMzA2IiB5MT0iMjk1LjgyNCIgeDI9IjU2Ny4zNTciIHkyPSIyOTUuODI0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjMxNiIgY3k9IjMwOS40NzIiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIzMjUiIHk9IjMxMi44MTkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIzNy4zNTciPmNvbXBhbnlfaWQgOiBJTlRFR0VSIMKrUEvCuyDCq0ZLwrs8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIzMTYiIGN5PSIzMjUuNzY5IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMzI1IiB5PSIzMjkuMTE2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjguMDY0Ij5uYW1lIDogVEVYVCDCq1BLwrs8L3RleHQ+PGxpbmUgeDE9IjMwNiIgeTE9IjMzNi40MTgiIHgyPSI1NjcuMzU3IiB5Mj0iMzM2LjQxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48IS0tbGluayBjb21wYW55IHRvIGNvbXBhbnlfcHJvZmlsZS0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rNCIgZGF0YS1zb3VyY2UtbGluZT0iMjUiIGRhdGEtbGluay10eXBlPSJhc3NvY2lhdGlvbiI+PHBhdGggZD0iTTI0NC44MjUsMTU4LjU0OSBDMjI4LjA5NSwxODEuNzc5IDIyMS41NzUsMTkwLjg0NCAyMDMuMjM1LDIxNi4zMTQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJjb21wYW55LWNvbXBhbnlfcHJvZmlsZSIgY29kZUxpbmU9IjI1Ii8+PGxpbmUgeDE9IjI0My45MTciIHkxPSIxNTIuOTY1IiB4Mj0iMjUwLjQwOCIgeTI9IjE1Ny42NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIyNDIuMTYzIiB5MT0iMTU1LjM5OSIgeDI9IjI0OC42NTUiIHkyPSIxNjAuMDc1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjI0NC44MjUiIHkxPSIxNTguNTQ5IiB4Mj0iMjQ5LjUiIHkyPSIxNTIuMDU3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjIwMC44OTgiIHkxPSIyMTkuNTYiIHgyPSIxOTQuNDciIHkyPSIyMjguNDg3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGVsbGlwc2UgY3g9IjIwMC44OTgiIGN5PSIyMTkuNTYiIHJ4PSI0IiByeT0iNCIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIyMDAuMDUzIiB5MT0iMjI3LjU3OCIgeDI9IjE5My41NjEiIHkyPSIyMjIuOTAzIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgeD0iMjI3LjUyIiB5PSIxOTQuODQ0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI3OC4yNzkiPmNvbXBhbnlfaWQ8L3RleHQ+PC9nPjwhLS1saW5rIGNvbXBhbnkgdG8gb3JnYW4tLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMyIgaWQ9ImxuazUiIGRhdGEtc291cmNlLWxpbmU9IjI2IiBkYXRhLWxpbmstdHlwZT0iY3Jvd2Zvb3QiPjxwYXRoIGQ9Ik0zMzAuNTM0LDE1OC41NSBDMzU2LjkxNCwxOTUuMiAzNzYuMTUxLDIyMS45MSAzOTkuNTkxLDI1NC40NiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9ImNvbXBhbnktb3JnYW4iIGNvZGVMaW5lPSIyNiIvPjxsaW5lIHgxPSIzMjQuOTUiIHkxPSIxNTcuNjQiIHgyPSIzMzEuNDQzIiB5Mj0iMTUyLjk2NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIzMjYuNzAzIiB5MT0iMTYwLjA3NSIgeDI9IjMzMy4xOTYiIHkyPSIxNTUuNDAxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjMzMC41MzQiIHkxPSIxNTguNTUiIHgyPSIzMjUuODYiIHkyPSIxNTIuMDU3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjQwNS40MzUiIHkxPSIyNjIuNTc1IiB4Mj0iNDE0Ljk3OSIgeTI9IjI2NS41NjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iNDA1LjQzNSIgeTE9IjI2Mi41NzUiIHgyPSI0MDUuMjQxIiB5Mj0iMjcyLjU3MyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSI0MDUuNDM1IiB5MT0iMjYyLjU3NSIgeDI9IjQxMC4xMSIgeTI9IjI2OS4wNjciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48ZWxsaXBzZSBjeD0iNDAxLjkyOSIgY3k9IjI1Ny43MDYiIHJ4PSI0IiByeT0iNCIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjx0ZXh0IHg9IjM1OC43MSIgeT0iMTk0Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNzguMjc5Ij5jb21wYW55X2lkPC90ZXh0PjwvZz48P3BsYW50dW1sLXNyYyBBeWFpb0tiTFVCOWRybENiLW51dGhkbFFxVlBvdVJwN1pJa1VoUHBfU2plWWVDWUI1TWtWeHJ0dFZhXzd5cExoNTBtRDU5d2xObDEtSm9UTkhjUEFnYTlvUGI1b0pZZk5RYnY5UGFjYldiOW9WY3YxT2J4YnV1UVVQbWpNRlR0SjNwTXJlTFQ5OFI1TzBJZ2hLQ3NiZlAyUGVjMmJ1RWFOdWtoazZnSFdPbkZXUk1WN2ZRaUJiQ1hCcDRxNUllTXVIZUkwYjFLTmJ3UWNuMVRkOTFRYjVZRHEwNk4wR2w2YlVQYWJJQ0FydzJ3OUJvWkFKeWxDSUdNdzJEczdnOHcyQUdHeDNZUTZuUDUwb1d0a3JlQklmOXBDUDFIZDlJU01QOU9hdmcyOHZNR2M5Y05jUDlQYWVkYVg5UkNlRFJhYWxtWExEQjRxOUhEM0NCLXFmMVdPdGw1TzkxNS1wWXpBSnltM1hKcmdwQzV5MmZPY3JkeWU0TzRLR1JMU2k1WWlnVDdMcFFfMTIzeWg5RERIckxQM05PMmkwVzAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<h2 id="106">10.6 規則で言うと<a class="headerlink" href="#106" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>規則は、見張る対象ごとの関数にし、違反の一覧を返す。</strong> 全体の関数は、並びを順に呼ぶ</li>
+<li><strong>1 行で確かめられる規則は、<code>CHECK</code> にも書く。</strong> 行をまたぐ規則は、ドメインモデルで確かめる</li>
+<li><strong>2 つの軸の組み合わせは、決定表にする。</strong> 決定表は、判定の関数から生成する</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">モデルの違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">公開会社と上場会社</td>
+<td style="text-align: left;">公開会社は、定款の譲渡制限の有無で決まる <strong>会社の属性</strong>（<code>public</code>）です。上場は、証券取引所との関係で、別の関連になります。上場していない公開会社もあります</td>
+</tr>
+<tr>
+<td style="text-align: left;">大会社の 2 つの基準</td>
+<td style="text-align: left;">資本金と負債は「か」でつながります。どちらも「以上」で、ちょうどの額は大会社です</td>
+</tr>
+<tr>
+<td style="text-align: left;">監査役会設置型と委員会型</td>
+<td style="text-align: left;">監査役を置くか、委員会を置くかは排他です（<code>auditor_rules</code> の最初の分かれ道）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CHECK</code> とドメインモデルの規則</td>
+<td style="text-align: left;"><code>CHECK</code> は 1 行の中の条件、ドメインモデルの規則は行をまたぐ組み合わせを確かめます</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 4 章の判定と、この章の判定</td>
+<td style="text-align: left;">第 4 章は最初の 1 つの理由を返し、この章は違反をすべて返します</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: 委員会の構成（各委員会は 3 人以上で、過半数は社外取締役。第 400 条）、監査等委員の人数（3 人以上で過半数は社外。第 331 条 第 6 項）、社外取締役を置く義務（第 327 条の 2）、監査役の監査の範囲を会計に限る定款の定め、特別取締役は扱いません。大会社かどうかは、最終事業年度の貸借対照表で決まるので、事業年度の途中で資本金が増えても、すぐには変わりません。</p>
+<h2 id="107">10.7 練習問題<a class="headerlink" href="#107" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、決定表の 4 つの行を書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">指名委員会等設置会社の 3 つの委員会は、それぞれ 3 人以上で、過半数が社外取締役です（第 400 条）。委員の数と社外取締役の数から、違反を返す関数 <code>committee_member_rules(members: int, outside: int) -&gt; list[Violation]</code> を、テストから書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">「取締役会を置く会社の取締役は 3 人以上」を、<code>company_profile</code> の表の <code>CHECK</code> に書けますか。書けるなら、どう書きますか。書けないなら、なぜですか</td>
+</tr>
+<tr>
+<td style="text-align: left;">図</td>
+<td style="text-align: left;">予想の問い 3 の会社（取締役会と会計参与を置く、公開会社でない会社）の機関設計を、オブジェクト図に描いてください</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: はい・はいは 6 つ（株主総会・取締役・取締役会・監査役・監査役会・会計監査人）、はい・いいえは 4 つ、いいえ・はいは 4 つ（取締役会の代わりに会計監査人）、いいえ・いいえは 2 つです。</p>
+<p><strong>生成</strong>: 「過半数」は、第 9 章の <code>MAJORITY</code> を使えます。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">committee_member_rules</span><span class="p">(</span><span class="n">members</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">outside</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">members</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">MAJORITY</span><span class="o">.</span><span class="n">is_met</span><span class="p">(</span><span class="n">outside</span><span class="p">,</span> <span class="n">members</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 400 条"</span><span class="p">,</span> <span class="s2">"委員会は 3 人以上で過半数が社外"</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_委員会の構成</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">committee_member_rules</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="k">assert</span> <span class="n">committee_member_rules</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">article</span> <span class="o">==</span> <span class="s2">"第 400 条"</span>
+    <span class="k">assert</span> <span class="n">committee_member_rules</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">article</span> <span class="o">==</span> <span class="s2">"第 400 条"</span>
+</code></pre></div>
+<p><strong>交互</strong>: 書けません。取締役会を置くかどうかは <code>organ</code> の表の行にあり、<code>company_profile</code> の行の中にないからです。取締役会の有無を <code>company_profile</code> の列（<code>has_board</code>）にすれば、<code>CHECK (has_board = 0 OR directors &gt;= 3)</code> と書けますが、同じ事実を 2 つの表に持つことになり、食い違うおそれがあります。</p>
+<p><strong>図</strong>: 機関の集合は値として書きます。</p>
+<p><!-- diagram: manual -->
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjUxMXB4O2hlaWdodDoxNjJweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTExcHgiIGhlaWdodD0iMTYycHgiIHZpZXdCb3g9IjAgMCA1MTEgMTYyIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvMSIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjEiPjxyZWN0IHg9IjciIHk9IjciIHdpZHRoPSI0OTEuNTc0IiBoZWlnaHQ9IjE0Mi4zNzUiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjE1My4wODUiIHk9IjIxLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTk5LjQwNCI+OkNvbXBhbnlQcm9maWxl44CM5qmf6Zai6Kit6KiI44CNPC90ZXh0PjxsaW5lIHgxPSI4IiB5MT0iMjcuMjk3IiB4Mj0iNDk3LjU3NCIgeTI9IjI3LjI5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTMiIHk9IjQ0LjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTkuMTgzIj5wdWJsaWMgPSBGYWxzZTwvdGV4dD48dGV4dCB4PSIxMyIgeT0iNjAuNTg5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNDcuODA3Ij5jYXBpdGFsID0gMzAwMDAwMDAwPC90ZXh0Pjx0ZXh0IHg9IjEzIiB5PSI3Ni44ODYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE3MS45MDMiPmxpYWJpbGl0aWVzID0gNTAwMDAwMDAwMDwvdGV4dD48dGV4dCB4PSIxMyIgeT0iOTMuMTgzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI0NzkuNTc0Ij5vcmdhbnMgPSB7Qk9BUkTjgIzlj5bnt6DlvbnkvJrjgI0sIEFDQ09VTlRJTkdfQURWSVNPUuOAjOS8muioiOWPguS4juOAjX08L3RleHQ+PHRleHQgeD0iMTMiIHk9IjEwOS40NzkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjkxLjQ4NSI+ZGlyZWN0b3JzID0gNTwvdGV4dD48dGV4dCB4PSIxMyIgeT0iMTI1Ljc3NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODYuODcxIj5hdWRpdG9ycyA9IDA8L3RleHQ+PHRleHQgeD0iMTMiIHk9IjE0Mi4wNzMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE0NS40ODIiPm91dHNpZGVfYXVkaXRvcnMgPSAwPC90ZXh0PjwvZz48P3BsYW50dW1sLXNyYyBvcV9BSWFxa0tMMm9TaXhGQktaQ2dtbWVvYV9CcDRienREM3BSRU55YnpDTWxMWW56aU1BWmlTRGxLZUFZU0tBLU9PQXJMbTVmS2F2Y1NhQWpXZmtZSmQ1Z0xwOVlHTVA5T2F2R0J3bjBISG12TUdjOWNOY1A5UGFmWE8zbktxRHUxQnZIVWM5VUkyblFZVF9ubzBOZTNMRi13U3p0eHhXd1R3VEpfUkMwYmdaZS0zZXhFbVZ3WFZZd1VTVXgtV0l2WGRpN21ISzFQRzRFa0RmVnpFSjdOcjBMUkxTQVBiNUc3VmQ1dTdEdnFlaUpTYzRTZTFzYjlPS1B3UWFuZ0M4clc4MD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+</details>
+<h2 id="108">10.8 振り返り<a class="headerlink" href="#108" title="Permanent link">&para;</a></h2>
+<ul>
+<li>予想の 1 で、ちょうど 5 億円と、ちょうど 200 億円を、どう答えましたか</li>
+<li>予想の 2 で、「少なくとも置く機関」と「置いたときに守る規則」を分けて考えられましたか。架空技研は、置かなくてよい取締役会を置いたので、その規則を守ります</li>
+</ul>
+<h2 id="109">10.9 まとめ<a class="headerlink" href="#109" title="Permanent link">&para;</a></h2>
+<ul>
+<li>機関設計の規則を、見張る対象ごとの 4 つの関数にし、違反の一覧を返す <code>validate_organ_design</code> でつなげた</li>
+<li>公開会社か × 大会社か の 2 つの軸を、判定の関数 <code>required_organs</code> にし、決定表を生成した</li>
+<li>1 行で確かめられる規則を <code>CHECK</code> 制約にし、行をまたぐ規則はドメインモデルに置いた</li>
+</ul>
+<p>第 11 章では、取締役・監査役の <strong>任期</strong> と、就任と退任の <strong>履歴</strong> を扱います。有効期間（始まりと終わり）を持つ表と、ある日の役員を問い合わせるクエリを作ります。第 2 部の到達チェックもあります。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-business-law" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
