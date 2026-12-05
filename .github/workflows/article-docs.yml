@@ -1,0 +1,70 @@
+name: Article Docs CI
+
+# 記事をサイトとしてビルドして、記事のページのリンク切れ・見つからないアンカーを検出する。
+# ほかのドキュメント（docs/template など）の既存の警告では失敗させない。
+
+# main への push は、公開（mkdocs.yml）が、この検査の成功を待つために呼び出す。
+# ここで main の push を受けると、同じ検査が 2 回走る
+on:
+  workflow_call:
+  push:
+    branches: [develop]
+    paths:
+      - "docs/article/**"
+      - "mkdocs.yml"
+      - "docker-compose.yml"
+      - "ops/docker/mkdoc/**"
+      - "ops/scripts/mkdocs.js"
+      - ".github/workflows/article-docs.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/article/**"
+      - "mkdocs.yml"
+      - "docker-compose.yml"
+      - "ops/docker/mkdoc/**"
+      - "ops/scripts/mkdocs.js"
+      - ".github/workflows/article-docs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm install
+
+      # プロジェクト標準のタスク（Docker Compose 上の MkDocs）でビルドする
+      - name: Build documentation
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run docs:build 2>&1 | tee docs-build.log
+
+      # ビルドのタスクは、Docker が使えないと警告だけで成功するので、出力の有無も確かめる
+      - name: Check that the article pages are built
+        shell: bash
+        run: test -f site/article/business-law-programming/index.html
+
+      - name: Check warnings of the article pages
+        shell: bash
+        run: |
+          # docs/log.md は、バンドルの最上位からの絶対パスでリンクする規約なので、その通知は除く
+          if grep -E "^(WARNING|INFO) +-  .*article/" docs-build.log \
+            | grep -vF "Doc file 'log.md' contains an absolute link"; then
+            echo "::error::記事のページに、警告またはリンクの問題があります。上の行を確認してください"
+            exit 1
+          fi
+          echo "記事のページに、警告とリンクの問題はありません"
