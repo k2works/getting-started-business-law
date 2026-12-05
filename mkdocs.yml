@@ -34,6 +34,7 @@ markdown_extensions:
   - pymdownx.tasklist
   - pymdownx.emoji
   - admonition
+  - pymdownx.details
   - toc:
       permalink: true
   - plantuml_markdown:
@@ -89,6 +90,10 @@ nav:
       - 概要: journal/index.md
   - 記事:
       - 概要: article/index.md
+      - 経営法務のためのプログラミング入門:
+          - 概要: article/business-law-programming/index.md
+          - この記事の読み方: article/business-law-programming/how-to-read.md
+          - 第 1 章 準備とはじめてのクラス図: article/business-law-programming/01-preparation-and-class-diagram.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

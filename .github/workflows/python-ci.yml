@@ -1,0 +1,101 @@
+name: Python CI
+
+# main への push は、公開（mkdocs.yml）が、この検査の成功を待つために呼び出す。
+# ここで main の push を受けると、同じ検査が 2 回走る
+on:
+  workflow_call:
+  push:
+    branches: [develop]
+    paths:
+      - "apps/business-law-programming/python/**"
+      - "docs/article/business-law-programming/**"
+      - "apps/article-tools/**"
+      - ".github/workflows/python-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/business-law-programming/python/**"
+      - "docs/article/business-law-programming/**"
+      - "apps/article-tools/**"
+      - ".github/workflows/python-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    timeout-minutes: 20
+    # 連載ごとに、同じ手順を実行する
+    strategy:
+      fail-fast: false
+      matrix:
+        series:
+          - business-law-programming
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.series }}/python
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: apps/${{ matrix.series }}/python/uv.lock
+
+      # uv.lock と pyproject.toml がずれていたら、黙って再ロックせずに失敗させる
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # カバレッジが 100% を下回ると失敗する
+      - name: Run tests
+        run: uv run tox -e test
+
+      - name: Run lint
+        run: uv run tox -e lint
+
+      - name: Run type check
+        run: uv run tox -e type
+
+      # 記事のコード例・実行結果の件数・解答のコード・UML の図が、サンプル実装とずれていないかを確かめる
+      - name: Check articles against the sample code
+        run: uv run tox -e articles
+
+  # 記事の検査ツール（apps/article-tools/）のテスト・lint・型検査
+  article-tools:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/article-tools
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: apps/article-tools/uv.lock
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run tests
+        run: uv run pytest
+
+      - name: Run lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Run type check
+        run: uv run mypy article_tools tests

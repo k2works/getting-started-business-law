@@ -1,0 +1,8 @@
+{
+  "01-preparation-and-class-diagram.md": [
+    "def is_industrial_property(kind: str) -> bool:\n    return kind in INDUSTRIAL_PROPERTY_RIGHTS",
+    "def is_industrial_property(kind: str) -> bool:\n    if kind in INDUSTRIAL_PROPERTY_RIGHTS:\n        return True\n    if kind == \"著作権\":\n        return False\n    raise ValueError(f\"この連載で扱わない権利: {kind}\")",
+    "def protection_purpose(kind: str) -> str:\n    if is_industrial_property(kind):\n        return \"産業の発達\"\n    return \"文化の発展\"",
+    "@dataclass\nclass IntellectualProperty:\n    \"\"\"知的財産権\"\"\"\n\n    name: str\n    kind: str\n    holder: str\n\n    def is_industrial_property(self) -> bool:\n        return is_industrial_property(self.kind)\n\n    def purpose(self) -> str:\n        return protection_purpose(self.kind)"
+  ]
+}

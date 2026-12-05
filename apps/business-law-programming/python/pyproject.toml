@@ -1,0 +1,50 @@
+[project]
+name = "business-law-programming"
+version = "0.1.0"
+description = "経営法務のためのプログラミング入門（Python 版）"
+requires-python = ">=3.12"
+# モデルの実装は標準ライブラリだけを使う
+dependencies = []
+
+# 手元・CI のどこでも同じ Python（.python-version）を使うため、uv が管理する Python に限定する
+[tool.uv]
+python-preference = "only-managed"
+
+# 記事の検査ツールは、シリーズ共通のパッケージ（apps/article-tools/）
+[tool.uv.sources]
+article-tools = { path = "../../article-tools", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+# 同じ名前のテストファイルが、章をまたいで並んでも、衝突しない
+addopts = ["--import-mode=importlib"]
+# 無限ループになる変異や不具合で、テストが止まらなくなるのを防ぐ（1 件 60 秒）
+timeout = 60
+
+[tool.coverage.run]
+source = ["lib"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "if TYPE_CHECKING:",
+]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[dependency-groups]
+dev = [
+    "article-tools",
+    "mypy>=1.13",
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.8",
+    "tox>=4.0",
+]

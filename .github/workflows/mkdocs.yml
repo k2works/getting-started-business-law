@@ -11,7 +11,19 @@ permissions:
   id-token: write
 
 jobs:
+  # main への反映はサイトの公開になるので、検査が通ってから公開する
+  python-ci:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/python-ci.yml
+
+  article-docs:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/article-docs.yml
+
   deploy:
+    needs: [python-ci, article-docs]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -31,6 +43,12 @@ jobs:
 
       - name: Build documentation
         run: npm run docs:build
+
+      # ビルドのタスクは、Docker が使えないと警告だけで成功するので、出力の有無も確かめる
+      - name: Check that the site is built
+        run: |
+          test -f site/index.html
+          test -f site/article/business-law-programming/index.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
