@@ -4,7 +4,7 @@
 
 - `<!-- diagram: 名前 -->`: シリーズの `tools/diagram_registry.py` の `DIAGRAMS[名前]`
   （PlantUML の本文）から生成する図。手で書き換えない
-  （クラス図・オブジェクト図・状態機械図・ER 図）
+  （クラス図・オブジェクト図・状態機械図・ER 図・決定表）
 - `<!-- diagram: manual -->`: 手で書く図（アクティビティ図、予想の白紙の枠など）
 
 検査（`--check`）では、次を報告する。終了コードは、問題があれば 1。
@@ -23,6 +23,7 @@
 import dataclasses
 import importlib
 import inspect
+import itertools
 import re
 import sqlite3
 import sys
@@ -209,8 +210,7 @@ def class_diagram(
 
 def _member_text(member: Enum) -> str:
     """列挙型の値の表示。値が組のときは、表示の名前（label）を使う。"""
-    label = getattr(member, "label", None)
-    return f"{member.name}「{label if isinstance(label, str) else member.value}」"
+    return f"{member.name}「{_term(member)}」"
 
 
 def _value_text(value: object) -> str:
@@ -281,6 +281,49 @@ def state_diagram[S: Enum, E: Enum](
     return "\n".join([*lines, "@enduml"]) + "\n"
 
 
+def _definition_order(member: Enum) -> int:
+    return list(type(member)).index(member)
+
+
+def _term(member: Enum) -> str:
+    """列挙型の値の用語（値が組のときは label）。"""
+    label = getattr(member, "label", None)
+    return label if isinstance(label, str) else str(member.value)
+
+
+def _cell(value: object) -> str:
+    """決定表のます目の表示。真偽ははい・いいえ、列挙型は用語にし、
+    集まりは列挙型の定義の順に並べる。"""
+    if isinstance(value, bool):
+        return "はい" if value else "いいえ"
+    if isinstance(value, Enum):
+        return _term(value)
+    if isinstance(value, (set, frozenset)):
+        members = sorted(value, key=_definition_order)
+        return "、".join(_term(m) for m in members) or "なし"
+    return str(value)
+
+
+def decision_table(
+    rule: Callable[..., object],
+    conditions: Sequence[tuple[str, Sequence[object]]],
+    outcome: str,
+    title: str,
+) -> str:
+    """判定の関数を、条件の値のすべての組み合わせで呼び、PlantUML の表（salt）にする。
+
+    条件は（見出し, 値の並び）の組で、関数の引数の順に並べる。行は、前の条件ほど
+    ゆっくり変わる順（itertools.product の順）に並べる。
+    """
+    header = " | ".join([*(name for name, _ in conditions), outcome])
+    rows = [f"  {header}"]
+    for values in itertools.product(*(values for _, values in conditions)):
+        cells = [*values, rule(*values)]
+        rows.append("  " + " | ".join(_cell(cell) for cell in cells))
+    lines = ["@startuml", f"title {title}", "salt", "{#", *rows, "}"]
+    return "\n".join([*lines, "@enduml"]) + "\n"
+
+
 _TABLE_TERM = re.compile(r"\(\s*-- *(.+)")
 
 
@@ -300,6 +343,7 @@ def er_diagram(
 
     主キーの列を区切り線の上に並べ、NOT NULL の列に * を付ける。外部キーは、
     参照の先が図にあれば、多重度つきの関連（NULL を許すと 0 か 1）にする。
+    外部キーだけで主キーになる表は、参照の先の行 1 つに 0 か 1 行（1 対 1）にする。
     """
     boxes: list[str] = []
     links: list[str] = []
@@ -307,6 +351,7 @@ def er_diagram(
         columns = connection.execute(f"PRAGMA table_info({table})").fetchall()
         foreign = connection.execute(f"PRAGMA foreign_key_list({table})").fetchall()
         fk_columns = {row[3]: row[2] for row in foreign}
+        primary = [row[1] for row in columns if row[5]]
         keys: list[str] = []
         others: list[str] = []
         for _, name, kind, notnull, _, pk in columns:
@@ -316,7 +361,8 @@ def er_diagram(
             target = fk_columns.get(name)
             if target in tables:
                 one = "||" if mark else "|o"
-                links.append(f"{target} {one}--o{{ {table} : {name}")
+                many = "o|" if primary == [name] else "o{"
+                links.append(f"{target} {one}--{many} {table} : {name}")
         term = _table_term(connection, table)
         label = f"{table}「{term}」" if term else table
         boxes.extend([f'entity "{label}" as {table} {{', *keys, "  --", *others, "}"])

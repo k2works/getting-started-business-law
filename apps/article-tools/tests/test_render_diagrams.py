@@ -10,6 +10,7 @@ from article_tools.render_diagrams import (
     article_files,
     check_markdown,
     class_diagram,
+    decision_table,
     er_diagram,
     find_blocks,
     object_diagram,
@@ -582,3 +583,49 @@ def test_図にあるクラスを返す導出属性は関連にする() -> None:
 def test_クラスメソッドはクラスの操作として下線を引く() -> None:
     text = class_diagram([Ledger], title="t")
     assert "  + {static} open(first: Row[Kind]): Ledger\n" in text
+
+
+def test_決定表は条件のすべての組み合わせで規則を呼んだ結果を用語で並べる() -> None:
+    def rule(large: bool, stage: Stage) -> frozenset[Stage]:
+        return frozenset({stage, Stage.NEW} if large else {stage})
+
+    assert decision_table(
+        rule,
+        [("大きいか", [True, False]), ("段階", [Stage.MATURE, Stage.GROWING])],
+        outcome="段階の組",
+        title="例",
+    ) == (
+        "@startuml\n"
+        "title 例\n"
+        "salt\n"
+        "{#\n"
+        "  大きいか | 段階 | 段階の組\n"
+        "  はい | 成熟 | 新規、成熟\n"
+        "  はい | 成長 | 新規、成長\n"
+        "  いいえ | 成熟 | 成熟\n"
+        "  いいえ | 成長 | 成長\n"
+        "}\n"
+        "@enduml\n"
+    )
+
+
+def test_決定表は空の結果をなしと書き値はそのまま書く() -> None:
+    def rule(n: int) -> object:
+        return frozenset() if n == 0 else n * 10
+
+    diagram = decision_table(rule, [("数", [0, 2])], outcome="結果", title="例")
+    assert "  0 | なし\n" in diagram
+    assert "  2 | 20\n" in diagram
+
+
+def test_ER図は主キーだけの外部キーを0か1の関連にする() -> None:
+    connection = sqlite3.connect(":memory:")
+    connection.executescript(
+        "CREATE TABLE a (id INTEGER PRIMARY KEY);"
+        "CREATE TABLE b (a_id INTEGER PRIMARY KEY REFERENCES a (id), x TEXT);"
+        "CREATE TABLE c (a_id INTEGER REFERENCES a (id), k TEXT,"
+        " PRIMARY KEY (a_id, k));"
+    )
+    diagram = er_diagram(connection, ["a", "b", "c"], title="例")
+    assert "a ||--o| b : a_id\n" in diagram
+    assert "a ||--o{ c : a_id\n" in diagram
