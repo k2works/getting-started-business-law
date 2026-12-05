@@ -100,6 +100,10 @@ nav:
           - 第 5 章 状態機械で出願の手続きを表す: article/business-law-programming/05-state-machine.md
           - 第 6 章 エンティティと集約で特許権と実施権を守る: article/business-law-programming/06-entity-and-aggregate.md
           - 第 7 章 仕様の組み合わせで著作権と不正競争を判定する: article/business-law-programming/07-specification.md
+          - 第 8 章 ER 図とテーブルで株主名簿を作る: article/business-law-programming/08-er-diagram-and-shareholders.md
+          - 第 9 章 リポジトリと集計で株主総会の決議を判定する: article/business-law-programming/09-repository-and-resolutions.md
+          - 第 10 章 制約と決定表で機関設計を確かめる: article/business-law-programming/10-constraints-and-organ-design.md
+          - 第 11 章 履歴と有効期間で役員の任期を追う: article/business-law-programming/11-history-and-officers.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
