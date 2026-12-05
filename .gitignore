@@ -1,0 +1,31 @@
+# 依存関係
+node_modules/
+
+# 環境変数と鍵（.env.example と暗号化済みの .env.vault は追跡する）
+.env
+.env.*
+!.env.example
+!.env.vault
+
+# ビルド成果物
+site/
+dist/
+build/
+coverage/
+
+# ログ・一時ファイル
+*.log
+npm-debug.log*
+*.tmp
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code ローカル設定
+.claude/settings.local.json
+.claude/agent-memory/
