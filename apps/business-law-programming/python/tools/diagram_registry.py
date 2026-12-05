@@ -6,7 +6,13 @@
 
 from datetime import date
 
-from article_tools.render_diagrams import class_diagram, object_diagram, state_diagram
+from article_tools.render_diagrams import (
+    class_diagram,
+    decision_table,
+    er_diagram,
+    object_diagram,
+    state_diagram,
+)
 
 from lib.chapter01.intellectual_property import IntellectualProperty
 from lib.chapter02.term import Filing, RegisteredRight, Term, term_for
@@ -21,6 +27,26 @@ from lib.chapter07.copyright_and_competition import (
     UnfairCompetition,
     Work,
 )
+from lib.chapter08.shareholders import connect
+from lib.chapter09.repository import (
+    Holding,
+    InMemoryShareholderRepository,
+    ShareholderRegister,
+    ShareholderRepository,
+    SqliteShareholderRepository,
+)
+from lib.chapter09.resolution import (
+    Ballot,
+    Matter,
+    MinorityRight,
+    ResolutionKind,
+    Threshold,
+)
+from lib.chapter10.organ_design import (
+    connect_organs,
+    required_organs,
+)
+from lib.chapter11.officers import Appointment, OfficerRole, connect_officers
 
 # 第 2 章の「予想する」の畳める傘の特許権
 UMBRELLA = RegisteredRight(
@@ -54,5 +80,43 @@ DIAGRAMS: dict[str, str] = {
     "ch07-copyright-and-competition": class_diagram(
         [Work, Credit, Creation, Information, UnfairCompetition],
         "著作権と不正競争防止法（第 7 章）",
+    ),
+    "ch08-shareholders": er_diagram(
+        connect(),
+        ["company", "shareholder", "shareholding"],
+        "株式会社と株主（第 8 章）",
+    ),
+    "ch09-resolution": class_diagram(
+        [ResolutionKind, Threshold, Ballot, Matter, MinorityRight],
+        "株主総会の決議（第 9 章）",
+    ),
+    "ch09-repository": class_diagram(
+        [
+            ShareholderRepository,
+            InMemoryShareholderRepository,
+            SqliteShareholderRepository,
+            ShareholderRegister,
+            Holding,
+        ],
+        "株主名簿のリポジトリ（第 9 章）",
+    ),
+    "ch10-required-organs": decision_table(
+        required_organs,
+        [("公開会社か", [True, False]), ("大会社か", [True, False])],
+        "少なくとも置く機関",
+        "機関設計の決定表（第 10 章）",
+    ),
+    "ch10-organ-tables": er_diagram(
+        connect_organs(),
+        ["company", "company_profile", "organ"],
+        "会社の分類と機関の設置（第 10 章）",
+    ),
+    "ch11-officers": class_diagram(
+        [Appointment, OfficerRole], "役員等の就任（第 11 章）"
+    ),
+    "ch11-appointment": er_diagram(
+        connect_officers(),
+        ["company", "officer", "appointment"],
+        "役員等の就任の履歴（第 11 章）",
     ),
 }
