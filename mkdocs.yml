@@ -94,6 +94,12 @@ nav:
           - 概要: article/business-law-programming/index.md
           - この記事の読み方: article/business-law-programming/how-to-read.md
           - 第 1 章 準備とはじめてのクラス図: article/business-law-programming/01-preparation-and-class-diagram.md
+          - 第 2 章 値オブジェクトと存続期間: article/business-law-programming/02-value-object-and-term.md
+          - 第 3 章 列挙型とコレクションで権利を比べる: article/business-law-programming/03-enum-and-collections.md
+          - 第 4 章 順序のある判定で登録の要件を調べる: article/business-law-programming/04-ordered-guards.md
+          - 第 5 章 状態機械で出願の手続きを表す: article/business-law-programming/05-state-machine.md
+          - 第 6 章 エンティティと集約で特許権と実施権を守る: article/business-law-programming/06-entity-and-aggregate.md
+          - 第 7 章 仕様の組み合わせで著作権と不正競争を判定する: article/business-law-programming/07-specification.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

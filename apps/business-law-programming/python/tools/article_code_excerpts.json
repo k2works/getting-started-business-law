@@ -4,5 +4,16 @@
     "def is_industrial_property(kind: str) -> bool:\n    if kind in INDUSTRIAL_PROPERTY_RIGHTS:\n        return True\n    if kind == \"著作権\":\n        return False\n    raise ValueError(f\"この連載で扱わない権利: {kind}\")",
     "def protection_purpose(kind: str) -> str:\n    if is_industrial_property(kind):\n        return \"産業の発達\"\n    return \"文化の発展\"",
     "@dataclass\nclass IntellectualProperty:\n    \"\"\"知的財産権\"\"\"\n\n    name: str\n    kind: str\n    holder: str\n\n    def is_industrial_property(self) -> bool:\n        return is_industrial_property(self.kind)\n\n    def purpose(self) -> str:\n        return protection_purpose(self.kind)"
+  ],
+  "02-value-object-and-term.md": [
+    "def expiry_date(origin: date, years: int) -> date:\n    return origin.replace(year=origin.year + years)",
+    "def right(name: str, kind: str, filed_on: date, registered_on: date) -> RegisteredRight:\n    return RegisteredRight(name, kind, Filing(filed_on, registered_on), term_for(kind))\n\n\numbrella = right(\"畳める傘\", \"特許権\", date(2024, 2, 29), date(2026, 7, 1))\nclip = right(\"傘の骨の留め具\", \"実用新案権\", date(2024, 2, 29), date(2024, 6, 3))\nhandle = right(\"傘の柄のデザイン\", \"意匠権\", date(2025, 4, 1), date(2025, 12, 10))\nlogo = right(\"ロゴ\", \"商標権\", date(2015, 11, 2), date(2016, 5, 20))\nprint(umbrella.name, umbrella.expiry())\nprint(clip.name, clip.expiry())\nprint(handle.name, handle.expiry(), \"登録日から数えると\", Term(25, \"登録日\", False).expiry(handle.filing))\nprint(logo.name, logo.expiry(), \"2 回更新すると\", logo.expiry(renewals=2))\nprint(Term(20, \"出願日\", False) == PATENT_TERM)"
+  ],
+  "04-ordered-guards.md": [
+    "def assess_patentability(claim: PatentClaim) -> RejectionReason | None:\n    if not claim.industrially_applicable:\n        return RejectionReason.NOT_INDUSTRIAL\n    return None"
+  ],
+  "06-entity-and-aggregate.md": [
+    "@dataclass(eq=False)\nclass Patent:\n    \"\"\"特許権\"\"\"\n\n    number: str\n    title: str\n    owners: list[str]\n    licenses: list[License] = field(default_factory=list)\n\n    def __eq__(self, other: object) -> bool:\n        return isinstance(other, Patent) and self.number == other.number\n\n    def __hash__(self) -> int:\n        return hash(self.number)",
+    "def employee_invention_owner(\n    employee: str, employer: str, rule_assigns_to_employer: bool\n) -> str:\n    raise NotImplementedError"
   ]
 }

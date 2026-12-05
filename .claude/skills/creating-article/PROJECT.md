@@ -60,4 +60,7 @@
 - 作業ブランチでコミットし、プルリクエストで `main` に反映する。`main` への反映はサイトのデプロイが動き、デプロイは検査（`python-ci.yml`・`article-docs.yml`）の成功を待つ
 - コミット: Conventional Commits（日本語）。`feat(business-law-programming)`・`docs(article)`・`ci(python)` を分ける
 - CI: `.github/workflows/python-ci.yml`（連載の matrix と `article-tools`）、`article-docs.yml`。連載を足すときは `paths` と matrix に足す
+- 変異確認（`mutate`）の後は、`find . -name __pycache__ -not -path './.venv/*' -not -path './.tox/*' -exec rm -rf {} +` で古いバイトコードを消す。残ると、変異を戻した後もテストが失敗することがある（第 2 部の前、Bolt 2）
+- 第 2 章からの記事の手順（`practice/` の再現）は、Red → Green を 2〜3 回にし、完成形のテストの残り（境界・エラーの追加の確かめ）は「完成形のテストには、ここまでの N 件に加えて…」と書いて `test/` を読ませる。章が 700 行を超えるときは、最後の Green をファイル全体の書き直しではなく末尾への追加（`replay: add`）にする
+- 「予想の答え合わせ」のスクリプトに関数を書くときは、`article_code_excerpts.json` に登録する（スクリプトも照合の対象になる）
 - `article-tools` の変異確認は `mutate` が連載のディレクトリ向けなので、ツールの変更は、深さ 3 以上の一時ディレクトリに複製して、演算子・条件を手で変えて確かめる
