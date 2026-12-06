@@ -5474,15 +5474,17 @@
 
 
 <span class="n">SUBSIDIARIES</span> <span class="o">=</span> <span class="s2">"""</span>
-<span class="s2">WITH RECURSIVE subsidiary (id, code, depth) AS (</span>
-<span class="s2">    SELECT id, code, 1 FROM group_company</span>
+<span class="s2">WITH RECURSIVE subsidiary (id, code, depth, path) AS (</span>
+<span class="s2">    SELECT id, code, 1, '/' || :code || '/' || code || '/' FROM group_company</span>
 <span class="s2">    WHERE parent_id = (SELECT id FROM group_company WHERE code = :code)</span>
 <span class="s2">        AND votes_held * 2 &gt; total_votes</span>
 <span class="s2">    UNION ALL</span>
-<span class="s2">    SELECT child.id, child.code, subsidiary.depth + 1</span>
+<span class="s2">    SELECT child.id, child.code, subsidiary.depth + 1,</span>
+<span class="s2">        subsidiary.path || child.code || '/'</span>
 <span class="s2">    FROM group_company AS child</span>
 <span class="s2">    JOIN subsidiary ON child.parent_id = subsidiary.id</span>
 <span class="s2">    WHERE child.votes_held * 2 &gt; child.total_votes</span>
+<span class="s2">        AND instr(subsidiary.path, '/' || child.code || '/') = 0  -- 循環で止める</span>
 <span class="s2">)</span>
 <span class="s2">SELECT code, depth FROM subsidiary ORDER BY depth, code</span>
 <span class="s2">"""</span>
@@ -5497,9 +5499,9 @@
 <p><code>WITH RECURSIVE</code> は、2 つの部分を <code>UNION ALL</code> でつないだ、名前付きの一時的な表（<code>subsidiary</code>）を作ります。</p>
 <ol>
 <li><strong>最初の部分</strong>: 頂点の会社の直接の子のうち、過半数を持たれている会社を、深さ 1 として選びます</li>
-<li><strong>繰り返す部分</strong>: すでに <code>subsidiary</code> に入った会社を親とする会社のうち、過半数を持たれている会社を、深さを 1 つ増やして足します。新しい行が足されなくなったら終わります</li>
+<li><strong>繰り返す部分</strong>: すでに <code>subsidiary</code> に入った会社を親とする会社のうち、過半数を持たれている会社を、深さを 1 つ増やして足します。新しい行が足されなくなったら終わります。Python の <code>subsidiaries</code> が自分を呼ぶのと同じ形です。深さ（<code>depth</code>）は親から何代目かで、子会社の子会社の G4 架空物流は 2 です</li>
+<li><strong>循環で止める</strong>: たどった会社のコードを <code>path</code>（<code>/G1/G3/G4/</code>）に積み、すでに <code>path</code> にある会社は足しません。<code>CHECK</code> で防げない輪が表にあっても、繰り返しが終わります</li>
 </ol>
-<p>Python の <code>subsidiaries</code> が自分を呼ぶのと同じ形です。深さ（<code>depth</code>）は親から何代目かで、子会社の子会社の G4 架空物流は 2 です。</p>
 <h3 id="_6">頂点から読み込んで、値オブジェクトを作る<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="n">FROM_ROOTS</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">WITH RECURSIVE tree (id, depth) AS (</span>
@@ -5529,7 +5531,7 @@
 <p>章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter16
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>13 passed
+<div class="highlight"><pre><span></span><code>14 passed
 </code></pre></div>
 <h2 id="166">16.6 予想の答え合わせ<a class="headerlink" href="#166" title="Permanent link">&para;</a></h2>
 <p>次の内容を <code>practice/chapter16/answer.py</code> に保存して、<code>uv run python -m practice.chapter16.answer</code> で実行します。</p>
@@ -5677,7 +5679,7 @@ False
 <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjc4M3B4O2hlaWdodDoxNjJweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNzgzcHgiIGhlaWdodD0iMTYycHgiIHZpZXdCb3g9IjAgMCA3ODMgMTYyIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJjb21wYW55IiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iMSI+PHJlY3QgeD0iMzYwLjgyIiB5PSI3IiB3aWR0aD0iNzQuNzE3IiBoZWlnaHQ9IjM2LjI5NyIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMzY3LjgyIiB5PSIyMS45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjYwLjcxNyI+OuWQiOizh+S8muekvjwvdGV4dD48bGluZSB4MT0iMzYxLjgyIiB5MT0iMjcuMjk3IiB4Mj0iNDM0LjUzNyIgeTI9IjI3LjI5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Im0xIiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iMiI+PHJlY3QgeD0iNyIgeT0iMTAzLjMiIHdpZHRoPSIyNDQuMzUzIiBoZWlnaHQ9IjQ0LjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMTA4LjQ5OCIgeT0iMTE4LjI5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNDEuMzU3Ij7npL7lk6EgMTwvdGV4dD48bGluZSB4MT0iOCIgeTE9IjEyMy41OTciIHgyPSIyNTAuMzUzIiB5Mj0iMTIzLjU5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTMiIHk9IjE0MC41OTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIzMi4zNTMiPmxpYWJpbGl0eSA9IFVOTElNSVRFROOAjOeEoemZkOiyrOS7u+OAjTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0ibTIiIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSI1Ij48cmVjdCB4PSIyODYuMzYiIHk9IjEwMy4zIiB3aWR0aD0iMjIzLjYzMyIgaGVpZ2h0PSI0NC41OTQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjM3Ny40OTgiIHk9IjExOC4yOTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjQxLjM1NyI+56S+5ZOhIDI8L3RleHQ+PGxpbmUgeDE9IjI4Ny4zNiIgeTE9IjEyMy41OTciIHgyPSI1MDguOTkzIiB5Mj0iMTIzLjU5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMjkyLjM2IiB5PSIxNDAuNTkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyMTEuNjMzIj5saWFiaWxpdHkgPSBMSU1JVEVE44CM5pyJ6ZmQ6LKs5Lu744CNPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJtMyIgaWQ9ImVudDAwMDQiIGRhdGEtc291cmNlLWxpbmU9IjgiPjxyZWN0IHg9IjU0NS4zNiIgeT0iMTAzLjMiIHdpZHRoPSIyMjMuNjMzIiBoZWlnaHQ9IjQ0LjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iNjM2LjQ5OCIgeT0iMTE4LjI5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNDEuMzU3Ij7npL7lk6EgMzwvdGV4dD48bGluZSB4MT0iNTQ2LjM2IiB5MT0iMTIzLjU5NyIgeDI9Ijc2Ny45OTMiIHkyPSIxMjMuNTk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSI1NTEuMzYiIHk9IjE0MC41OTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIxMS42MzMiPmxpYWJpbGl0eSA9IExJTUlURUTjgIzmnInpmZDosqzku7vjgI08L3RleHQ+PC9nPjwhLS1saW5rIGNvbXBhbnkgdG8gbTEtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazUiIGRhdGEtc291cmNlLWxpbmU9IjExIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTM2MC40OSwzOS45NCBDMzE1Ljg4LDU2LjI2IDI0NS43NDUsODEuOTMyIDE5My4zMDUsMTAxLjEyMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9ImNvbXBhbnktdG8tbTEiIGNvZGVMaW5lPSIxMSIvPjxwb2x5Z29uIHBvaW50cz0iMTg4LjYxLDEwMi44NCwxOTguNDM2LDEwMy41MDMsMTkzLjMwNSwxMDEuMTIyLDE5NS42ODcsOTUuOTkxLDE4OC42MSwxMDIuODQiIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PC9nPjwhLS1saW5rIGNvbXBhbnkgdG8gbTItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMyIgaWQ9ImxuazYiIGRhdGEtc291cmNlLWxpbmU9IjEyIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTM5OC4xOCw0My43NSBDMzk4LjE4LDYwLjM0IDM5OC4xOCw4MC4yNCAzOTguMTgsOTguMDIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJjb21wYW55LXRvLW0yIiBjb2RlTGluZT0iMTIiLz48cG9seWdvbiBwb2ludHM9IjM5OC4xOCwxMDMuMDIsNDAyLjE4LDk0LjAyLDM5OC4xOCw5OC4wMiwzOTQuMTgsOTQuMDIsMzk4LjE4LDEwMy4wMiIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PCEtLWxpbmsgY29tcGFueSB0byBtMy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA0IiBpZD0ibG5rNyIgZGF0YS1zb3VyY2UtbGluZT0iMTMiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNDM1Ljg0LDQwLjQ2IEM0NzguOTEsNTYuODMgNTQ1LjIzNiw4Mi4wNDMgNTk1LjE4NiwxMDEuMDMzIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iY29tcGFueS10by1tMyIgY29kZUxpbmU9IjEzIi8+PHBvbHlnb24gcG9pbnRzPSI1OTkuODYsMTAyLjgxLDU5Mi44NjksOTUuODczLDU5NS4xODYsMTAxLjAzMyw1OTAuMDI2LDEwMy4zNTEsNTk5Ljg2LDEwMi44MSIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48L2c+PD9wbGFudHVtbC1zcmMgb3FfQUlhcWtLTDJvVVpnWHV5TmN6WVR4UFpyVmlhejk4UjVPOEphX2pvMG5odjhoN3dlMkFGdnF5YTg1R3gxYWhnNTJETFRFUGM5SVBhdmNJUU0yaEtBZWR1LWRoc1U4Z3lsWlhmeGRCR2pWcGZwbU9qRVE5eGp0RnN4ZXZRZjVEeUM4T2VPSGNYYTg0dnhEd1NIbFdaNzQxNkNJSjgzd0hxNU5ybXhlVjVJazRJaE42MDAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
 </details>
 <h2 id="169-3">16.9 到達チェック（第 3 部）<a class="headerlink" href="#169-3" title="Permanent link">&para;</a></h2>
-<p>第 12〜16 章で学んだことを、<strong>本文を見ずに、白紙に書き出して</strong> 確かめます。書き終えてから、カッコの中の節と見比べてください。</p>
+<p>第 12〜16 章で学んだことを、<strong>本文を見ずに、白紙に書き出して</strong> 確かめます。書き終えてから、右の列の節と見比べてください。</p>
 <table>
 <thead>
 <tr>

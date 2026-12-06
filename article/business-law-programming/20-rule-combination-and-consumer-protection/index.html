@@ -5627,10 +5627,10 @@ False
 <summary>解答（先に自分で取り組んでから、開いてください）</summary>
 <p><strong>想起</strong>: 20.3 の表と見比べてください。20 日間は、連鎖販売取引と業務提供誘引販売取引の 2 つです。</p>
 <p><strong>生成</strong>: <code>remedies</code> の末尾に、次の判定を足します。</p>
-<div class="highlight"><pre><span></span><code>damage_known_on が None でなければ（知っていなければ、引渡しから 10 年だけを数える）:
-    生命・身体の侵害なら CONSUMER_RULES[PRODUCT_LIABILITY_BODILY]、そうでなければ PRODUCT_LIABILITY
-    limitation_deadline(rule, concluded_on, damage_known_on) を最後の日にする
-    today がその日以前なら、Remedy(rule.label, rule.article, 最後の日) を足す
+<div class="highlight"><pre><span></span><code>rule は、生命・身体の侵害なら CONSUMER_RULES[PRODUCT_LIABILITY_BODILY]、そうでなければ PRODUCT_LIABILITY
+limitation_deadline(rule, concluded_on, damage_known_on) を最後の日にする
+    （damage_known_on が None なら、引渡しから 10 年だけを数える）
+today がその日以前なら、Remedy(rule.label, rule.article, 最後の日) を足す
 </code></pre></div>
 <p>テストは、知った日から 3 年の満了の日とその翌日、生命・身体の侵害で 5 年になること、引渡しから 10 年が先に来ることを確かめます。</p>
 <p><strong>交互</strong>: 資本金の基準と従業員の数の基準を、それぞれ真偽を返す関数にし、どちらかに当てはまれば適用とします。第 10 章では、公開会社か・大会社かの 2 つの軸を、決定表で組み合わせました。取適法では、委託の種類（製造委託等か役務提供委託等か）で基準の数が変わるので、委託の種類を列挙型にし、基準の数をその属性にします。基準の数は、一次情報（公正取引委員会の案内）で確かめてから書きます。</p>

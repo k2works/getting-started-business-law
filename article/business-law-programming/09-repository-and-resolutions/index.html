@@ -5319,9 +5319,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_出席が過半数で賛成が出席の過半数なら普通決議は成立する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">ballots</span> <span class="o">=</span> <span class="p">[</span><span class="n">Ballot</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span>
+    <span class="n">ballots</span> <span class="o">=</span> <span class="p">[</span><span class="n">Ballot</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span>
     <span class="k">assert</span> <span class="n">is_passed</span><span class="p">(</span><span class="n">ORDINARY</span><span class="p">,</span> <span class="n">ballots</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span>
-    <span class="n">ballots</span> <span class="o">=</span> <span class="p">[</span><span class="n">Ballot</span><span class="p">(</span><span class="mi">301</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">499</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span>
+    <span class="n">ballots</span> <span class="o">=</span> <span class="p">[</span><span class="n">Ballot</span><span class="p">(</span><span class="mi">301</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">299</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="n">Ballot</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span>
     <span class="k">assert</span> <span class="n">is_passed</span><span class="p">(</span><span class="n">ORDINARY</span><span class="p">,</span> <span class="n">ballots</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">True</span>
 
 
@@ -5401,7 +5401,7 @@
 <li><strong>特殊決議は、別の数え方</strong>: <code>heads</code> を持つ決議は、賛成した株主の頭数を数え、賛成の議決権を <strong>全体</strong> で割ります。議決権が 0 個の株主（単元未満株式だけを持つ株主）は、頭数に入れません</li>
 <li><code>assert kind.quorum is not None</code> は、型の検査（mypy）に「ここでは定足数がある」と伝える行です。<code>heads</code> を持たない決議は、必ず定足数を持ちます</li>
 </ul>
-<p>完成形のテストには、ここまでの 7 件に加えて、特殊決議の頭数と全体の割合、決議事項の表、少数株主権のテストがあります。この 2 つは、第 3 章と同じ「列挙型 + 表」と、ここまでと同じ「割合の比較」なので、完成形（<code>lib/chapter09/resolution.py</code>）を読みます。</p>
+<p>完成形のテストには、ここまでの 7 件に加えて、特殊決議の頭数と全体の割合、決議事項の表、少数株主権（全体が 0 ならエラー）のテストがあります。この 2 つは、第 3 章と同じ「列挙型 + 表」と、ここまでと同じ「割合の比較」なので、完成形（<code>lib/chapter09/resolution.py</code>）を読みます。</p>
 <ul>
 <li>決議事項は列挙型 <code>Matter</code> にし、9.3 節の表を <code>dict</code> の <code>RESOLUTION_FOR</code>（決議事項 → 決議の種類）にしました</li>
 <li>少数株主権は列挙型 <code>MinorityRight</code> の値に割合と個数の基準を持たせ、<code>has_right</code> で、公開会社なら保有の期間（<code>HOLDING_MONTHS</code> = 6 か月）を先に調べてから、個数、割合の順に調べます。議題の提案は「100 分の 1 以上 <strong>か</strong> 300 個以上」なので、どちらかに当たれば使えます</li>
@@ -5576,7 +5576,7 @@
 <p>完成形のテストには、ここまでの 4 件に加えて、メモリのリポジトリ、名簿にない株主の出席、ない会社と株主のいない会社のテストがあります。章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter09
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>22 passed
+<div class="highlight"><pre><span></span><code>23 passed
 </code></pre></div>
 <h3 id="_6">予想の答え合わせ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>次の内容を <code>practice/chapter09/answer.py</code> に保存して、<code>uv run python -m practice.chapter09.answer</code> で実行します。</p>
