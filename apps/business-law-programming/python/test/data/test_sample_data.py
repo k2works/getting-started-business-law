@@ -27,6 +27,14 @@ from lib.chapter14.dividends import (
     load_balance_sheet_sample,
 )
 from lib.chapter16.company_group import connect_group, load_group, load_group_sample
+from lib.chapter18.contract_types import (
+    Claim,
+    Guarantee,
+    GuaranteeKind,
+    connect_contracts,
+    guarantee_violations,
+    load_contract_sample,
+)
 
 
 def test_持株の合計は発行済株式の数を超えない() -> None:
@@ -107,3 +115,39 @@ def test_企業グループの木に循環がない() -> None:
     load_group_sample(connection)
     (count,) = connection.execute("SELECT COUNT(*) FROM group_company").fetchone()
     assert len(load_group(connection).companies) == count
+
+
+def test_取引先5社と契約8件() -> None:
+    connection = connect_contracts()
+    load_contract_sample(connection)
+    row = connection.execute(
+        "SELECT COUNT(DISTINCT counterparty_id), COUNT(*) FROM contract"
+    ).fetchone()
+    assert row == (5, 8)
+
+
+def test_共通データの保証はどれも効力を生じる() -> None:
+    connection = connect_contracts()
+    load_contract_sample(connection)
+    rows = connection.execute(
+        "SELECT guarantee.kind, claim.amount, claim.due_on, guarantee.individual,"
+        " guarantee.revolving, guarantee.max_amount, contract.concluded_on"
+        " FROM guarantee"
+        " JOIN claim ON claim.id = guarantee.claim_id"
+        " JOIN contract ON contract.id = claim.contract_id"
+    ).fetchall()
+    kinds = {kind.label: kind for kind in GuaranteeKind}
+    guarantees = [
+        Guarantee(
+            kinds[kind],
+            Claim("架空技研", "取引先", amount, date.fromisoformat(due)),
+            date.fromisoformat(on),
+            True,
+            bool(i),
+            bool(r),
+            cap,
+        )
+        for kind, amount, due, i, r, cap, on in rows
+    ]
+    assert len(guarantees) == 3
+    assert all(guarantee_violations(g) == [] for g in guarantees)

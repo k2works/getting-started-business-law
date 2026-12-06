@@ -109,6 +109,9 @@ nav:
           - 第 14 章 正規化と導出属性で分配可能額を求める: article/business-law-programming/14-normalization-and-dividends.md
           - 第 15 章 方針の差し替えで事業再編の 5 つの手法を比べる: article/business-law-programming/15-strategy-and-reorganization.md
           - 第 16 章 自己参照の関連と再帰で企業グループをたどる: article/business-law-programming/16-self-reference-and-company-group.md
+          - 第 17 章 ガードのある状態機械で契約の成立から解除までを追う: article/business-law-programming/17-guarded-state-machine-and-contract.md
+          - 第 18 章 分類の軸と関連の多重度で典型契約と保証を整理する: article/business-law-programming/18-classification-axes-and-guarantee.md
+          - 第 19 章 期間の仕様と境界値で消滅時効を数える: article/business-law-programming/19-period-specification-and-limitation.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

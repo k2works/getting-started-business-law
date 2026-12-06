@@ -75,6 +75,21 @@ from lib.chapter16.company_group import (
     GroupCompany,
     connect_group,
 )
+from lib.chapter17.contract import (
+    CONTRACT_TRANSITIONS,
+    Contract,
+    ContractState,
+    Defect,
+    Validity,
+)
+from lib.chapter18.contract_types import (
+    Claim,
+    ClaimOrigin,
+    Guarantee,
+    GuaranteeKind,
+    connect_contracts,
+)
+from lib.chapter19.limitation import Limitation, LimitationRule
 
 # 第 2 章の「予想する」の畳める傘の特許権
 UMBRELLA = RegisteredRight(
@@ -201,5 +216,24 @@ DIAGRAMS: dict[str, str] = {
     "ch16-kaku-group": object_diagram(KAKU_GROUP, "架空技研の企業グループ（第 16 章）"),
     "ch16-group-table": er_diagram(
         connect_group(), ["group_company"], "グループの会社の表（第 16 章）"
+    ),
+    "ch17-contract": state_diagram(
+        CONTRACT_TRANSITIONS,
+        "契約の成立から解除まで（第 17 章）",
+        ContractState.OFFERED,
+    ),
+    "ch17-contract-class": class_diagram(
+        [Contract, Defect, Validity], "契約と効力を妨げる事情（第 17 章）"
+    ),
+    "ch18-guarantee": class_diagram(
+        [Guarantee, GuaranteeKind, Claim, ClaimOrigin], "保証と債権（第 18 章）"
+    ),
+    "ch18-contract-tables": er_diagram(
+        connect_contracts(),
+        ["counterparty", "contract", "claim", "guarantee"],
+        "取引先・契約・債権・保証の表（第 18 章）",
+    ),
+    "ch19-limitation": class_diagram(
+        [Limitation, LimitationRule], "時効の進行と期間の制限の規則（第 19 章）"
     ),
 }
