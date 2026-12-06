@@ -339,13 +339,17 @@ def _table_term(connection: sqlite3.Connection, table: str) -> str:
 
 
 def er_diagram(
-    connection: sqlite3.Connection, tables: Sequence[str], title: str
+    connection: sqlite3.Connection,
+    tables: Sequence[str],
+    title: str,
+    show_columns: bool = True,
 ) -> str:
     """SQLite のテーブルから、PlantUML の ER 図を生成する。
 
     主キーの列を区切り線の上に並べ、NOT NULL の列に * を付ける。外部キーは、
     参照の先が図にあれば、多重度つきの関連（NULL を許すと 0 か 1）にする。
     外部キーだけで主キーになる表は、参照の先の行 1 つに 0 か 1 行（1 対 1）にする。
+    show_columns を False にすると、列を省き、表の名前と関連だけを描く（全体図）。
     """
     boxes: list[str] = []
     links: list[str] = []
@@ -367,7 +371,11 @@ def er_diagram(
                 links.append(f"{target} {one}--{many} {table} : {name}")
         term = _table_term(connection, table)
         label = f"{table}「{term}」" if term else table
-        boxes.extend([f'entity "{label}" as {table} {{', *keys, "  --", *others, "}"])
+        if show_columns:
+            body = [f'entity "{label}" as {table} {{', *keys, "  --", *others, "}"]
+            boxes.extend(body)
+        else:
+            boxes.append(f'entity "{label}" as {table}')
     lines = ["@startuml", f"title {title}", "hide circle", *boxes, *links]
     return "\n".join([*lines, "@enduml"]) + "\n"
 

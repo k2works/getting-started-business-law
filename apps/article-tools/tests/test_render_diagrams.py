@@ -472,6 +472,15 @@ def test_ER図は主キーでないNOT_NULLの外部キーを1の関連にする
     assert "industry ||--o{ company : industry_id\n" in diagram
 
 
+def test_列を省いたER図は表の名前と関連だけを描く() -> None:
+    diagram = er_diagram(
+        _er_connection(), ["industry", "company"], title="企業", show_columns=False
+    )
+    assert 'entity "company" as company\n' in diagram
+    assert "industry_id : INTEGER" not in diagram
+    assert "industry ||--o{ company : industry_id\n" in diagram
+
+
 class Store(Protocol):
     """保管庫"""
 
