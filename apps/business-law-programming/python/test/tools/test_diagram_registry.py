@@ -10,7 +10,8 @@ def test_図の名前は章の番号で始まる() -> None:
     assert all(re.fullmatch(r"ch\d{2}-[a-z0-9-]+", name) for name in DIAGRAMS)
 
 
-def test_図はPlantUMLの本文になっている() -> None:
+def test_図はPlantUMLの本文か決定表のMarkdownの表になっている() -> None:
     for body in DIAGRAMS.values():
-        assert body.startswith("@startuml\n")
-        assert body.endswith("@enduml\n")
+        is_uml = body.startswith("@startuml\n") and body.endswith("@enduml\n")
+        is_table = all(line.startswith("| ") for line in body.splitlines())
+        assert is_uml or is_table

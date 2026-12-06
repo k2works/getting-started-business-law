@@ -104,7 +104,6 @@ DIAGRAMS: dict[str, str] = {
         required_organs,
         [("公開会社か", [True, False]), ("大会社か", [True, False])],
         "少なくとも置く機関",
-        "機関設計の決定表（第 10 章）",
     ),
     "ch10-organ-tables": er_diagram(
         connect_organs(),
