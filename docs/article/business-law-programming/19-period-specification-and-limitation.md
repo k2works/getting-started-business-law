@@ -98,12 +98,15 @@ generated: { by: claude-code, at: 2026-12-06T00:00:00Z }
 @startuml
 start
 :2 つの起算点から満了の日を求め、早いほうを取る;
-if (満了の日までに承認があった？) then (はい)
-  :承認の日から数え直す;
-endif
-if (満了の日までに催告があった？) then (はい)
-  :催告から 6 か月の満了の日と比べ、遅いほうを取る;
-endif
+while (承認と催告が、日付の順にまだ残っている？) is (はい)
+  if (その日が今の満了の日まで？) then (はい)
+    if (承認？) then (はい)
+      :承認の日から数え直す;
+    else (催告)
+      :催告から 6 か月の満了の日と比べ、遅いほうを取る;
+    endif
+  endif
+endwhile (いいえ)
 if (今日が満了の日より後？) then (はい)
   :時効が完成している;
 else (いいえ)
@@ -320,12 +323,14 @@ class Limitation:
     def deadline(self) -> date:
         """時効が完成する日（この日が過ぎると完成する）。"""
         end = limitation_deadline(self.rule, self.exercisable_on, self.known_on)
-        renewed = self.acknowledged_on
-        if renewed is not None and renewed <= end:
-            end = limitation_deadline(self.rule, renewed, renewed)
-        demanded = self.demanded_on
-        if demanded is not None and demanded <= end:
-            end = max(end, expiry_after_months(demanded, DEMAND_MONTHS))
+        events = [(self.acknowledged_on, True), (self.demanded_on, False)]
+        for day, renews in sorted((d, r) for d, r in events if d is not None):
+            if day > end:  # 完成した後の承認・催告は、何もしない
+                continue
+            if renews:
+                end = limitation_deadline(self.rule, day, day)
+            else:
+                end = max(end, expiry_after_months(day, DEMAND_MONTHS))
         return end
 
 
@@ -342,17 +347,17 @@ def is_time_barred(limitation: Limitation, today: date) -> bool:
 - **月で数える期間も、初日を数えない**: `expiry_after_months` は、翌日（`first`）から数えて、月を進めた日の前日を返します。3 月 31 日に催告すれば、4 月 1 日から数えて 6 か月、9 月 30 日に満了します
 - **応当する日がない月は、その月の末日**: 8 月 30 日に催告すると、8 月 31 日から数えます。6 か月後の 2 月には 31 日がないので、2 月の末日に満了します（民法 第 143 条 第 2 項。第 2 章のうるう年と同じ考え方）。`monthrange(年, 月)[1]` が、その月の日数です（第 18 章）
 - **時効の進行は、起算点と出来事の日を持つ値オブジェクト**: `Limitation` は、承認の日と催告の日を、既定値 `None` の属性で持ちます。出来事がなければ省けます
-- **出来事は、満了の日までに起きたときだけ効く**: `deadline` は、まず起算点から満了の日を求め、その日までに承認があれば数え直し、その日までに催告があれば 6 か月の満了の日と比べて遅いほうを取ります。`<=` なので、満了の日ちょうどの承認・催告も効きます
+- **出来事は、日付の順に、その時の満了の日までに起きたときだけ効く**: `deadline` は、まず起算点から満了の日を求め、承認と催告を日付の順に見ます。承認なら数え直し、催告なら 6 か月の満了の日と比べて遅いほうを取ります。催告で延びた猶予の間に承認があれば、延びた満了の日と比べるので、承認が効きます（`sorted` で、日付の早い出来事から見る）。満了の日ちょうどの承認・催告も効きます
 - **完成は、満了の日の翌日から**: `is_time_barred` は `today > deadline` です。満了の日は、まだ完成していません
 
-完成形のテストには、ここまでの 11 件に加えて、7 つの規則の年数、知らなければ数え始められない通知の期間、月で数える期間の応当日の境界、満了の日の承認、完成した後の承認と催告、早すぎる催告、表のテストがあります。章全体のテストは次のとおりです。
+完成形のテストには、ここまでの 11 件に加えて、7 つの規則の年数、知らなければ数え始められない通知の期間、月で数える期間の応当日の境界、満了の日の承認、催告の猶予の間の承認、完成した後の承認と催告、早すぎる催告、表のテストがあります。章全体のテストは次のとおりです。
 
 ```bash
 uv run pytest test/chapter19
 ```
 
 ```text
-24 passed
+25 passed
 ```
 
 ## 19.5 データモデル

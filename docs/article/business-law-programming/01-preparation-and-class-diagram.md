@@ -51,11 +51,7 @@ generated: { by: claude-code, at: 2026-12-05T00:00:00Z }
 | エディタ | コードを書くための道具。[VS Code](https://code.visualstudio.com/) などをお勧めします |
 | 紙と鉛筆 | 「予想する」で、図を手で描きます |
 
-Python 本体を、先に入れておく必要はありません。uv が、必要な版（Python 3.12）を、自動で用意します。初回は、ダウンロードのために、インターネットへの接続が必要で、時間がかかります。
-
-### コマンドの実行のしかた
-
-この記事のコマンドは、コードブロックの内容を、そのままターミナルに貼り付けて、Enter キーを押して実行します。`$` や `>` のようなプロンプトの記号は、書いていません。
+Python 本体を、先に入れておく必要はありません。uv が、必要な版（Python 3.12）を、自動で用意します。初回は、ダウンロードのために、インターネットへの接続が必要で、時間がかかります。この記事のコマンドは、コードブロックの内容を、そのままターミナルに貼り付けて、Enter キーを押して実行します。`$` や `>` のようなプロンプトの記号は、書いていません。
 
 ### uv をインストールする
 
@@ -442,7 +438,7 @@ def protection_purpose(kind: str) -> str:
 
 ここまでは、権利の種類を、毎回、関数に渡していました。けれども、実際の権利は「畳める傘の特許権を、架空技研が持つ」のように、名前・種類・権利者がひとまとまりです。そこで、この 3 つを 1 つにまとめた **知的財産権のクラス** を作ります。
 
-テストを先に書きます。`import` の行を書き換えて、末尾に足します。
+テストを先に書きます。1.4 の「生まれるきっかけ」を答えるメソッド `arises_by` のテストも、ここで書きます。`import` の行を書き換えて、末尾に足します。
 
 <!-- replay: imports practice/chapter01/test_intellectual_property.py -->
 ```python
@@ -468,6 +464,16 @@ def test_権利の分類と目的は関数と同じ値になる() -> None:
     right = IntellectualProperty(name="取扱説明書", kind="著作権", holder="架空技研")
     assert not right.is_industrial_property()
     assert right.purpose() == "文化の発展"
+
+
+def test_産業財産権は登録で生まれる() -> None:
+    right = IntellectualProperty(name="ロゴ", kind="商標権", holder="架空技研")
+    assert right.arises_by() == "登録"
+
+
+def test_著作権は創作した時に生まれる() -> None:
+    right = IntellectualProperty(name="取扱説明書", kind="著作権", holder="架空技研")
+    assert right.arises_by() == "創作"
 ```
 
 `IntellectualProperty(name="畳める傘", ...)` は、クラスから、具体的な 1 つの権利を作る書き方です。作ったもの（ここでは `right`）を **インスタンス** と呼びます。`right.name` で、そのインスタンスの属性を読みます。`right.purpose()` で、操作を呼び出します。
@@ -499,74 +505,6 @@ class IntellectualProperty:
 
     def purpose(self) -> str:
         return protection_purpose(self.kind)
-```
-
-<!-- replay: run -->
-```text
-8 passed
-```
-
-メソッドの中の `is_industrial_property(self.kind)` は、メソッド自身ではなく、ファイルの上で作った関数 `is_industrial_property` を呼びます（メソッドは、`self.is_industrial_property()` と書かないと呼べません）。名前が同じなのは、どちらも同じ「産業財産権かどうか」を表すからです。
-
-クラスの直後の `"""知的財産権"""` は、**docstring**（説明の文）です。この連載では、1 行目に法律の用語を書きます。クラス図の「`IntellectualProperty「知的財産権」`」は、この 1 行目から作ります。
-
-### 権利が生まれるきっかけを答える
-
-最後に、1.4 の「登録で生まれるか、創作で生まれるか」を、メソッド `arises_by` にします。テストを末尾に足します。
-
-<!-- replay: add practice/chapter01/test_intellectual_property.py -->
-```python
-def test_産業財産権は登録で生まれる() -> None:
-    right = IntellectualProperty(name="ロゴ", kind="商標権", holder="架空技研")
-    assert right.arises_by() == "登録"
-
-
-def test_著作権は創作した時に生まれる() -> None:
-    right = IntellectualProperty(name="取扱説明書", kind="著作権", holder="架空技研")
-    assert right.arises_by() == "創作"
-```
-
-<!-- replay: run -->
-```text
-2 failed, 8 passed
-```
-
-`arises_by` がまだないので、2 つのテストが失敗します。クラスの最後にメソッドを足すので、ここではファイル全体を書き直します。
-
-<!-- replay: set practice/chapter01/intellectual_property.py -->
-```python
-from dataclasses import dataclass
-
-INDUSTRIAL_PROPERTY_RIGHTS = ("特許権", "実用新案権", "意匠権", "商標権")
-
-
-def is_industrial_property(kind: str) -> bool:
-    if kind in INDUSTRIAL_PROPERTY_RIGHTS:
-        return True
-    if kind == "著作権":
-        return False
-    raise ValueError(f"この連載で扱わない権利: {kind}")
-
-
-def protection_purpose(kind: str) -> str:
-    if is_industrial_property(kind):
-        return "産業の発達"
-    return "文化の発展"
-
-
-@dataclass
-class IntellectualProperty:
-    """知的財産権"""
-
-    name: str
-    kind: str
-    holder: str
-
-    def is_industrial_property(self) -> bool:
-        return is_industrial_property(self.kind)
-
-    def purpose(self) -> str:
-        return protection_purpose(self.kind)
 
     def arises_by(self) -> str:
         if self.is_industrial_property():
@@ -579,14 +517,17 @@ class IntellectualProperty:
 10 passed
 ```
 
+`arises_by` は、1.4 の「登録で生まれるか、創作で生まれるか」です。メソッドの中からほかのメソッドを呼ぶときは、`self.is_industrial_property()` と書きます。
+
+メソッドの中の `is_industrial_property(self.kind)` は、メソッド自身ではなく、ファイルの上で作った関数 `is_industrial_property` を呼びます。名前が同じなのは、どちらも同じ「産業財産権かどうか」を表すからです。
+
+クラスの直後の `"""知的財産権"""` は、**docstring**（説明の文）です。この連載では、1 行目に法律の用語を書きます。クラス図の「`IntellectualProperty「知的財産権」`」は、この 1 行目から作ります。
+
 ### Refactor: 完成した実装
 
-テストがすべて通ったら、読みやすく整えます。ここでは、定数に何の組かを説明するコメントを、2 つの関数に何を返すかを説明する docstring を足します。`#` から行の終わりまでは、**コメント**（プログラムとしては実行されない、人のためのメモ）です。完成した `intellectual_property.py` です。
+テストがすべて通ったら、読みやすく整えます。ここでは、定数に何の組かを説明するコメントを、2 つの関数に何を返すかを説明する docstring を足します。クラスは変えません。`#` から行の終わりまでは、**コメント**（プログラムとしては実行されない、人のためのメモ）です。書き換えた部分です。
 
-<!-- replay: set practice/chapter01/intellectual_property.py -->
 ```python
-from dataclasses import dataclass
-
 # 産業財産権（産業の発達を目的とし、特許庁への登録で生まれる 4 つの権利）
 INDUSTRIAL_PROPERTY_RIGHTS = ("特許権", "実用新案権", "意匠権", "商標権")
 
@@ -605,26 +546,6 @@ def protection_purpose(kind: str) -> str:
     if is_industrial_property(kind):
         return "産業の発達"
     return "文化の発展"
-
-
-@dataclass
-class IntellectualProperty:
-    """知的財産権"""
-
-    name: str
-    kind: str
-    holder: str
-
-    def is_industrial_property(self) -> bool:
-        return is_industrial_property(self.kind)
-
-    def purpose(self) -> str:
-        return protection_purpose(self.kind)
-
-    def arises_by(self) -> str:
-        if self.is_industrial_property():
-            return "登録"
-        return "創作"
 ```
 
 テストを実行して、件数が変わらないことを確かめます。
@@ -756,36 +677,9 @@ print(manual.name, manual.is_industrial_property(), manual.purpose(), manual.ari
 
     `kind.removesuffix("権")` は、文字列の終わりの「権」を取り除きます。
 
-    **多様**: デザインは意匠権なので、産業財産権で、目的は産業の発達、登録で生まれます。イラストは著作権なので、産業財産権ではなく、目的は文化の発展、創作した時に生まれます。
+    **多様**: デザインは意匠権なので、産業財産権で、目的は産業の発達、登録で生まれます。イラストは著作権なので、産業財産権ではなく、目的は文化の発展、創作した時に生まれます。`IntellectualProperty(name="傘のデザイン", kind="意匠権", holder="架空技研")` のように作り、3 つの操作の結果を `assert` で確かめます。
 
-    ```python
-    def test_多様の解答() -> None:
-        design = IntellectualProperty(name="傘のデザイン", kind="意匠権", holder="架空技研")
-        illustration = IntellectualProperty(name="広告のイラスト", kind="著作権", holder="架空技研")
-        assert design.is_industrial_property()
-        assert design.purpose() == "産業の発達"
-        assert design.arises_by() == "登録"
-        assert not illustration.is_industrial_property()
-        assert illustration.arises_by() == "創作"
-    ```
-
-    **図**: 操作に `governing_law(): str` を足します。法律の名前は種類から決まるので、属性にはしません。
-
-    <!-- diagram: manual -->
-    ```plantuml
-    @startuml
-    hide empty members
-    class "IntellectualProperty「知的財産権」" as IntellectualProperty {
-      + name: str
-      + kind: str
-      + holder: str
-      + is_industrial_property(): bool
-      + purpose(): str
-      + arises_by(): str
-      + governing_law(): str
-    }
-    @enduml
-    ```
+    **図**: 1.5 の答え合わせのクラス図の操作の段に、`+ governing_law(): str` を 1 行足します。法律の名前は種類から決まるので、属性にはしません。
 
 ## 1.8 振り返り
 
