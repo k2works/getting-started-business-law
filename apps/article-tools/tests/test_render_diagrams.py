@@ -472,6 +472,15 @@ def test_ER図は主キーでないNOT_NULLの外部キーを1の関連にする
     assert "industry ||--o{ company : industry_id\n" in diagram
 
 
+def test_列を省いたER図は表の名前と関連だけを描く() -> None:
+    diagram = er_diagram(
+        _er_connection(), ["industry", "company"], title="企業", show_columns=False
+    )
+    assert 'entity "company" as company\n' in diagram
+    assert "industry_id : INTEGER" not in diagram
+    assert "industry ||--o{ company : industry_id\n" in diagram
+
+
 class Store(Protocol):
     """保管庫"""
 
@@ -638,6 +647,33 @@ def test_目印の付いた表を生成した表に置き換える() -> None:
     assert check_markdown(TABLE_ARTICLE, {"ch01-table": new}) == [
         "図 ch01-table が生成した図と違う（render_diagrams で作り直す）"
     ]
+
+
+EMPTY_ARTICLE = """# 例
+
+<!-- diagram: ch01-table -->
+
+後の文
+"""
+
+
+def test_中身のない目印に生成した表を入れる() -> None:
+    new = "| a | b |\n| :--- | :--- |\n| 3 | 4 |\n"
+    replaced = replace_blocks(EMPTY_ARTICLE, {"ch01-table": new})
+    assert "<!-- diagram: ch01-table -->\n" + new + "\n後の文" in replaced
+    assert check_markdown(replaced, {"ch01-table": new}) == []
+
+
+def test_中身のない目印を報告する() -> None:
+    assert check_markdown(EMPTY_ARTICLE, {"ch01-table": "| a |\n"}) == [
+        "図 ch01-table の目印の後に図も表もない（render_diagrams で作り直す）"
+    ]
+
+
+def test_生成した図が表でなければ中身のない目印に入れない() -> None:
+    assert replace_blocks(EMPTY_ARTICLE, {"ch01-table": "@startuml\n"}) == (
+        EMPTY_ARTICLE
+    )
 
 
 def test_予想する節に生成した表を置けない() -> None:

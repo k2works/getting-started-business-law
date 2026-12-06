@@ -204,3 +204,12 @@ def test_20章以上の記事も照合の対象になる(
     (tmp_path / "outline.md").write_text("# 計画", encoding="utf-8")
     monkeypatch.setattr(check_articles, "DOCS_DIR", tmp_path)
     assert [p.name for p in check_articles._article_files()] == [name]
+
+
+def test_700行を超える章を報告する(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "01-a.md").write_text("行\n" * 700, encoding="utf-8")
+    (tmp_path / "02-b.md").write_text("行\n" * 701, encoding="utf-8")
+    monkeypatch.setattr(check_articles, "DOCS_DIR", tmp_path)
+    assert check_articles.check_lengths() == ["02-b.md: 701 行（上限は 700 行）"]

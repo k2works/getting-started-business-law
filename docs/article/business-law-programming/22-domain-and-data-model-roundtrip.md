@@ -55,7 +55,7 @@ generated: { by: claude-code, at: 2026-12-06T00:00:00Z }
 
 ### ウィーン売買条約とインコタームズ
 
-**ウィーン売買条約**（国際物品売買契約に関する国際連合条約、CISG）は、営業所が別の締約国にある当事者どうしの物品の売買に当てはまります。日本では 2009 年 8 月 1 日に発効しました。当事者は、契約で条約を当てはめないことにできます。
+**ウィーン売買条約**（国際物品売買契約に関する国際連合条約、CISG）は、営業所が別の締約国にある当事者どうしの物品の売買に当てはまります。日本では 2009 年 8 月 1 日に発効しました（2026 年 12 月 6 日に、外務省の発表で確かめました）。当事者は、契約で条約を当てはめないことにできます。
 
 **インコタームズ** は法律ではなく、ICC の規則です（この章は 2020 年版で書きました）。契約に「FOB 横浜（インコタームズ 2020）」のように書いて、はじめて当事者を拘束します。11 の規則があり、費用と危険を、売主と買主のどちらが、どこまで負うかを決めます。この章では 4 つを扱います。危険が買主に移るのは、EXW（工場渡し）は売主の施設で引き取れる状態にした時、FOB（本船渡し）と CIF（運賃保険料込み）は積地の港で本船の船上に置いた時、DAP（仕向地持込渡し）は仕向地で荷卸しの準備ができた時です（22.4 の表）。主な運送の費用は CIF と DAP で売主、保険は CIF だけ売主が負います。
 
@@ -198,6 +198,20 @@ def risk_bearer(term: Incoterm, passed: Point | None) -> Party:
 取引条件ごとの結果を、すべての組み合わせで呼んだ表です（実装から生成）。
 
 <!-- diagram: ch22-risk -->
+| 取引条件 | 滅失の前に過ぎた地点 | 危険を負う当事者 |
+| :--- | :--- | :--- |
+| EXW（工場渡し） | 売主の施設で、引き取れる状態にした | 買主 |
+| EXW（工場渡し） | 積地の港で、本船の船上に置いた | 買主 |
+| EXW（工場渡し） | 仕向地で、荷卸しの準備ができた | 買主 |
+| FOB（本船渡し） | 売主の施設で、引き取れる状態にした | 売主 |
+| FOB（本船渡し） | 積地の港で、本船の船上に置いた | 買主 |
+| FOB（本船渡し） | 仕向地で、荷卸しの準備ができた | 買主 |
+| CIF（運賃保険料込み） | 売主の施設で、引き取れる状態にした | 売主 |
+| CIF（運賃保険料込み） | 積地の港で、本船の船上に置いた | 買主 |
+| CIF（運賃保険料込み） | 仕向地で、荷卸しの準備ができた | 買主 |
+| DAP（仕向地持込渡し） | 売主の施設で、引き取れる状態にした | 売主 |
+| DAP（仕向地持込渡し） | 積地の港で、本船の船上に置いた | 売主 |
+| DAP（仕向地持込渡し） | 仕向地で、荷卸しの準備ができた | 買主 |
 
 ### Red: 連載全体の表のテストを書く
 
@@ -368,150 +382,32 @@ uv run pytest test/chapter22
 
 ## 22.5 データモデル
 
-連載のすべての表の ER 図です（`connect_all` のスキーマから生成）。
+連載のすべての表の ER 図です（`connect_all` のスキーマから生成）。表が 19 あるので、列は省き、表の名前と外部キーの関連だけを描きます。列は、各章の ER 図にあります。
 
 <!-- diagram: ch22-all-tables -->
 ```plantuml
 @startuml
 title 連載のすべての表（第 22 章）
 hide circle
-entity "company「株式会社」" as company {
-  * id : INTEGER <<PK>>
-  --
-  * name : TEXT
-  * issued_shares : INTEGER
-  * share_unit : INTEGER
-}
-entity "shareholder「株主」" as shareholder {
-  * id : INTEGER <<PK>>
-  --
-  * code : TEXT
-  * kind : TEXT
-}
-entity "shareholding「株式の保有」" as shareholding {
-  * company_id : INTEGER <<PK>> <<FK>>
-  * shareholder_id : INTEGER <<PK>> <<FK>>
-  --
-  * shares : INTEGER
-}
-entity "company_profile「会社の分類」" as company_profile {
-  * company_id : INTEGER <<PK>> <<FK>>
-  --
-  * public : INTEGER
-  * capital : INTEGER
-  * liabilities : INTEGER
-  * directors : INTEGER
-  * auditors : INTEGER
-  * outside_auditors : INTEGER
-}
-entity "organ「機関の設置」" as organ {
-  * company_id : INTEGER <<PK>> <<FK>>
-  * name : TEXT <<PK>>
-  --
-}
-entity "officer「役員等」" as officer {
-  * id : INTEGER <<PK>>
-  --
-  * code : TEXT
-}
-entity "appointment「就任」" as appointment {
-  * id : INTEGER <<PK>>
-  --
-  * company_id : INTEGER <<FK>>
-  * officer_id : INTEGER <<FK>>
-  * role : TEXT
-  * valid_from : TEXT
-  valid_to : TEXT
-}
-entity "share_class「株式の種類」" as share_class {
-  * id : INTEGER <<PK>>
-  --
-  * company_id : INTEGER <<FK>>
-  * name : TEXT
-}
-entity "share_class_feature「種類株式の内容の定め」" as share_class_feature {
-  * share_class_id : INTEGER <<PK>> <<FK>>
-  * feature : TEXT <<PK>>
-  --
-  * detail : TEXT
-}
-entity "balance_sheet「純資産の部」" as balance_sheet {
-  * company_id : INTEGER <<PK>> <<FK>>
-  * closing_date : TEXT <<PK>>
-  --
-  * capital : INTEGER
-  * capital_reserve : INTEGER
-  * other_capital_surplus : INTEGER
-  * retained_reserve : INTEGER
-  * other_retained_earnings : INTEGER
-  * treasury_stock : INTEGER
-}
-entity "group_company「グループの会社」" as group_company {
-  * id : INTEGER <<PK>>
-  --
-  * code : TEXT
-  * name : TEXT
-  parent_id : INTEGER <<FK>>
-  * votes_held : INTEGER
-  * total_votes : INTEGER
-}
-entity "counterparty「取引先」" as counterparty {
-  * id : INTEGER <<PK>>
-  --
-  * code : TEXT
-}
-entity "contract「契約」" as contract {
-  * id : INTEGER <<PK>>
-  --
-  * counterparty_id : INTEGER <<FK>>
-  * contract_type : TEXT
-  * concluded_on : TEXT
-}
-entity "claim「債権と債務」" as claim {
-  * id : INTEGER <<PK>>
-  --
-  * contract_id : INTEGER <<FK>>
-  * direction : TEXT
-  * amount : INTEGER
-  * due_on : TEXT
-}
-entity "guarantee「保証」" as guarantee {
-  * id : INTEGER <<PK>>
-  --
-  * claim_id : INTEGER <<FK>>
-  * guarantor : TEXT
-  * kind : TEXT
-  * individual : INTEGER
-  * revolving : INTEGER
-  max_amount : INTEGER
-}
-entity "consumer_transaction「消費者との取引」" as consumer_transaction {
-  * id : INTEGER <<PK>>
-  --
-  * kind : TEXT
-  * concluded_on : TEXT
-  document_received_on : TEXT
-  * misrepresented : INTEGER
-  known_on : TEXT
-}
-entity "person「人」" as person {
-  * id : INTEGER <<PK>>
-  --
-  * code : TEXT
-  * alive : INTEGER
-  * renounced : INTEGER
-}
-entity "parentage「親子」" as parentage {
-  * child_id : INTEGER <<PK>> <<FK>>
-  * parent_id : INTEGER <<PK>> <<FK>>
-  --
-}
-entity "marriage「婚姻」" as marriage {
-  * id : INTEGER <<PK>>
-  --
-  * partner_id : INTEGER <<FK>>
-  * other_id : INTEGER <<FK>>
-}
+entity "company「株式会社」" as company
+entity "shareholder「株主」" as shareholder
+entity "shareholding「株式の保有」" as shareholding
+entity "company_profile「会社の分類」" as company_profile
+entity "organ「機関の設置」" as organ
+entity "officer「役員等」" as officer
+entity "appointment「就任」" as appointment
+entity "share_class「株式の種類」" as share_class
+entity "share_class_feature「種類株式の内容の定め」" as share_class_feature
+entity "balance_sheet「純資産の部」" as balance_sheet
+entity "group_company「グループの会社」" as group_company
+entity "counterparty「取引先」" as counterparty
+entity "contract「契約」" as contract
+entity "claim「債権と債務」" as claim
+entity "guarantee「保証」" as guarantee
+entity "consumer_transaction「消費者との取引」" as consumer_transaction
+entity "person「人」" as person
+entity "parentage「親子」" as parentage
+entity "marriage「婚姻」" as marriage
 company ||--o{ shareholding : company_id
 shareholder ||--o{ shareholding : shareholder_id
 company ||--o| company_profile : company_id
@@ -574,7 +470,8 @@ print(cross_domain_references(connection))
 - 1 つ目の問い: 売主です。FOB の危険は、本船の船上に置いた時に移ります。つり上げている最中は、まだ移っていません
 - 2 つ目の問い: 買主です。運賃と保険料を払ったのが売主でも、危険は積地で移っています
 - 3 つ目の問い: 売主です。DAP の危険は、仕向地で移ります
-- 4 つ目の問い: 表は 19 で、外部キーの違反は出ません（空の一覧）。共通データは全部で 101 行です。5 つ目の問い: `share_class` と `balance_sheet` から `company` への 2 本です
+- 4 つ目の問い: 表は 19 で、外部キーの違反は出ません（空の一覧）。共通データは全部で 101 行です
+- 5 つ目の問い: `share_class` と `balance_sheet` から `company` への 2 本です
 
 連載全体のパッケージ図です。外部キーの依存は `cross_domain_references` の結果から、関数の依存は各章の `import` の行から描きました（手で描いた図）。
 
@@ -603,17 +500,19 @@ package "消費者保護・倒産・相続（第 20〜22 章）" as consumer {
   class "Family「家族」" as Family
 }
 finance ..> organ : 外部キーと関数
-contract ..> organ : 関数（違反）
+contract ..> organ : 関数（違反・CSV の読み込み）
 contract ..> ip : 関数（期間の満了の日）
-consumer ..> contract : 関数（期間の規則）
-consumer ..> organ : 関数（違反）
+consumer ..> contract : 関数（期間の規則）とスキーマ
+consumer ..> organ : 関数（違反・CSV の読み込み）とスキーマ
+consumer ..> finance : スキーマ（連載全体の表）
 @enduml
 ```
 
 見比べる観点です。
 
 - **依存の向きは、後の部から前の部へ**: 矢印は、どれも後の部から前の部に向きます。前の部は、後の部を知りません。連載の順に読めるのは、この向きのおかげです
-- **汎用の部品が、ドメインに置かれている**: 期間の満了の日（`expiry_date`）は知的財産権に、違反（`Violation`）は株式会社の機関に置かれ、ほかのドメインから使われています。どちらもそのドメインの言葉ではありません。共通の部品（共有カーネル）のパッケージに移すと、契約のドメインが知的財産権に依存しなくなります。練習問題で扱います
+- **汎用の部品が、ドメインに置かれている**: 期間の満了の日（`expiry_date`）は知的財産権に、違反（`Violation`）と CSV の読み込み（`load_csv`・`DATA_DIR`）は株式会社の機関に置かれ、ほかのドメインから使われています。どれもそのドメインの言葉ではありません。共通の部品（共有カーネル）のパッケージに移すと、契約のドメインが知的財産権にも株式会社の機関にも依存しなくなります。練習問題で扱います
+- **全体を集めるものは、すべてに依存する**: 消費者保護のドメインから設立・資金調達への矢印は、この章の `connect_all` が、すべてのドメインのスキーマを集めるためのものです。全体を組み立てる部分は、ドメインの外（連載全体）に置くのが本来の形です
 
 ## 22.7 規則で言うと
 
@@ -627,7 +526,7 @@ consumer ..> organ : 関数（違反）
 | :--- | :--- | :--- |
 | 1 | 用語を集め、クラス図を描く（第 1 章） | — |
 | 2 | 値オブジェクトとエンティティ、集約の境界を決める（第 2・6 章） | 集約ごとに表を作り、主キーを決める（第 8 章） |
-| 3 | 関連と多重度を描く（第 9・18 章） | 外部キーと、多対多の関連の表を作る（第 13・21 章） |
+| 3 | 関連と多重度を描く（第 9・18 章） | 外部キーと、多対多の関連の表を作る（第 8・11・21 章） |
 | 4 | 規則を、判定の関数と列挙型の属性にする（第 3・10・19 章） | 規則から作れる制約だけを CHECK にし、規則そのものは表に持たない（第 10・14 章） |
 | 5 | 表の行から値オブジェクトを組み立て、判定する（第 16・21 章） | 期間の重なりや再帰の問い合わせなど、集合の操作は SQL に任せる（第 11・16 章） |
 | 6 | パッケージの依存を描く（この章） | ドメインごとに表を割り当て、境界をまたぐ外部キーを数える（この章） |
@@ -641,7 +540,7 @@ consumer ..> organ : 関数（違反）
 | 想起 | 本文を閉じて、4 つの取引条件の、危険の移る地点・運賃・保険の表を書いてください |
 | 生成 | 輸出の契約の表 `export_contract`（`contract_id` は第 18 章の `contract` への外部キー、`incoterm`、`port`）を足すとき、どのドメインに割り当てますか。`SERIES_DOMAINS` に足し、`cross_domain_references` のテストがどう変わるかを、テストから書いて確かめてください |
 | 交互 | 第 15 章の事業再編の方針の表と、この章の取引条件の列挙型を比べて、「規則の違いを属性の値に置き、計算は 1 つの関数にする」形が、どちらにも使われていることを説明してください |
-| 図 | 期間の満了の日と違反を、共通の部品のパッケージ（`shared`）に移したパッケージ図を描いてください。矢印の数がどう変わるかを数えます |
+| 図 | 期間の満了の日・違反・CSV の読み込みを、共通の部品のパッケージ（`shared`）に移したパッケージ図を描いてください。矢印の数がどう変わるかを数えます |
 
 ??? note "解答（先に自分で取り組んでから、開いてください）"
 
@@ -656,7 +555,7 @@ consumer ..> organ : 関数（違反）
     <!-- diagram: manual -->
     ```plantuml
     @startuml
-    package "共通の部品（expiry_date・Violation）" as shared
+    package "共通の部品（expiry_date・Violation・load_csv）" as shared
     package "知的財産権" as ip
     package "株式会社の機関" as organ
     package "設立・資金調達・事業再編" as finance
@@ -665,17 +564,20 @@ consumer ..> organ : 関数（違反）
     ip ..> shared
     organ ..> shared
     finance ..> organ
+    finance ..> shared
     contract ..> shared
     consumer ..> contract
+    consumer ..> organ
+    consumer ..> finance
     consumer ..> shared
     @enduml
     ```
 
-    ドメインどうしの矢印は 5 本から 2 本に減り、契約は知的財産権にも株式会社の機関にも依存しなくなります。共通の部品への矢印が増えますが、共通の部品は、どのドメインにも依存しません。
+    ドメインどうしの矢印は 6 本から 4 本に減り、契約はどのドメインにも依存しなくなります。残る 4 本のうち、消費者保護から株式会社の機関と設立・資金調達への 2 本は、連載全体の表（`connect_all`）がスキーマを集めるためのもので、それをドメインの外に出せば、さらに 2 本減ります。共通の部品への矢印が増えますが、共通の部品は、どのドメインにも依存しません（`import` の行から数えた結果。手で描いた図）。
 
 ## 22.9 到達チェック（第 4・5 部）
 
-第 17〜22 章で学んだことを、**本文を見ずに、白紙に書き出して** 確かめます。書き終えてから、カッコの中の節と見比べてください。
+第 17〜22 章で学んだことを、**本文を見ずに、白紙に書き出して** 確かめます。書き終えてから、右の列の節と見比べてください。
 
 | # | 白紙に書き出すこと | 見比べる節 |
 | :--- | :--- | :--- |

@@ -203,9 +203,9 @@ def test_欠席した株主は賛成できない() -> None:
 
 
 def test_出席が過半数で賛成が出席の過半数なら普通決議は成立する() -> None:
-    ballots = [Ballot(300, True, True), Ballot(200, True), Ballot(500, False)]
+    ballots = [Ballot(300, True, True), Ballot(300, True), Ballot(400, False)]
     assert is_passed(ORDINARY, ballots) is False
-    ballots = [Ballot(301, True, True), Ballot(200, True), Ballot(499, False)]
+    ballots = [Ballot(301, True, True), Ballot(299, True), Ballot(400, False)]
     assert is_passed(ORDINARY, ballots) is True
 
 
@@ -293,7 +293,7 @@ def is_passed(kind: ResolutionKind, ballots: list[Ballot]) -> bool:
 - **特殊決議は、別の数え方**: `heads` を持つ決議は、賛成した株主の頭数を数え、賛成の議決権を **全体** で割ります。議決権が 0 個の株主（単元未満株式だけを持つ株主）は、頭数に入れません
 - `assert kind.quorum is not None` は、型の検査（mypy）に「ここでは定足数がある」と伝える行です。`heads` を持たない決議は、必ず定足数を持ちます
 
-完成形のテストには、ここまでの 7 件に加えて、特殊決議の頭数と全体の割合、決議事項の表、少数株主権のテストがあります。この 2 つは、第 3 章と同じ「列挙型 + 表」と、ここまでと同じ「割合の比較」なので、完成形（`lib/chapter09/resolution.py`）を読みます。
+完成形のテストには、ここまでの 7 件に加えて、特殊決議の頭数と全体の割合、決議事項の表、少数株主権（全体が 0 ならエラー）のテストがあります。この 2 つは、第 3 章と同じ「列挙型 + 表」と、ここまでと同じ「割合の比較」なので、完成形（`lib/chapter09/resolution.py`）を読みます。
 
 - 決議事項は列挙型 `Matter` にし、9.3 節の表を `dict` の `RESOLUTION_FOR`（決議事項 → 決議の種類）にしました
 - 少数株主権は列挙型 `MinorityRight` の値に割合と個数の基準を持たせ、`has_right` で、公開会社なら保有の期間（`HOLDING_MONTHS` = 6 か月）を先に調べてから、個数、割合の順に調べます。議題の提案は「100 分の 1 以上 **か** 300 個以上」なので、どちらかに当たれば使えます
@@ -490,7 +490,7 @@ uv run pytest test/chapter09
 ```
 
 ```text
-22 passed
+23 passed
 ```
 
 ### 予想の答え合わせ

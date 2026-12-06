@@ -389,15 +389,17 @@ def load_group_sample(connection: sqlite3.Connection) -> None:
 
 
 SUBSIDIARIES = """
-WITH RECURSIVE subsidiary (id, code, depth) AS (
-    SELECT id, code, 1 FROM group_company
+WITH RECURSIVE subsidiary (id, code, depth, path) AS (
+    SELECT id, code, 1, '/' || :code || '/' || code || '/' FROM group_company
     WHERE parent_id = (SELECT id FROM group_company WHERE code = :code)
         AND votes_held * 2 > total_votes
     UNION ALL
-    SELECT child.id, child.code, subsidiary.depth + 1
+    SELECT child.id, child.code, subsidiary.depth + 1,
+        subsidiary.path || child.code || '/'
     FROM group_company AS child
     JOIN subsidiary ON child.parent_id = subsidiary.id
     WHERE child.votes_held * 2 > child.total_votes
+        AND instr(subsidiary.path, '/' || child.code || '/') = 0  -- 循環で止める
 )
 SELECT code, depth FROM subsidiary ORDER BY depth, code
 """
@@ -413,9 +415,8 @@ def subsidiaries_in_table(
 `WITH RECURSIVE` は、2 つの部分を `UNION ALL` でつないだ、名前付きの一時的な表（`subsidiary`）を作ります。
 
 1. **最初の部分**: 頂点の会社の直接の子のうち、過半数を持たれている会社を、深さ 1 として選びます
-2. **繰り返す部分**: すでに `subsidiary` に入った会社を親とする会社のうち、過半数を持たれている会社を、深さを 1 つ増やして足します。新しい行が足されなくなったら終わります
-
-Python の `subsidiaries` が自分を呼ぶのと同じ形です。深さ（`depth`）は親から何代目かで、子会社の子会社の G4 架空物流は 2 です。
+2. **繰り返す部分**: すでに `subsidiary` に入った会社を親とする会社のうち、過半数を持たれている会社を、深さを 1 つ増やして足します。新しい行が足されなくなったら終わります。Python の `subsidiaries` が自分を呼ぶのと同じ形です。深さ（`depth`）は親から何代目かで、子会社の子会社の G4 架空物流は 2 です
+3. **循環で止める**: たどった会社のコードを `path`（`/G1/G3/G4/`）に積み、すでに `path` にある会社は足しません。`CHECK` で防げない輪が表にあっても、繰り返しが終わります
 
 ### 頂点から読み込んで、値オブジェクトを作る
 
@@ -452,7 +453,7 @@ uv run pytest test/chapter16
 ```
 
 ```text
-13 passed
+14 passed
 ```
 
 ## 16.6 予想の答え合わせ
@@ -674,7 +675,7 @@ group_company |o--o{ group_company : parent_id
 
 ## 16.9 到達チェック（第 3 部）
 
-第 12〜16 章で学んだことを、**本文を見ずに、白紙に書き出して** 確かめます。書き終えてから、カッコの中の節と見比べてください。
+第 12〜16 章で学んだことを、**本文を見ずに、白紙に書き出して** 確かめます。書き終えてから、右の列の節と見比べてください。
 
 | # | 白紙に書き出すこと | 見比べる節 |
 | :--- | :--- | :--- |

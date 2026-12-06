@@ -13,6 +13,7 @@
 2. 目印の名前が、登録にない
 3. 目印のない図がある
 4. 生成する図が「予想する」の節にある（読者が手で描く前に、答えを見せない）
+5. 目印の後に図も表もない（作り直しでは、生成した表を入れる）
 
 使い方（`apps/<シリーズ名>/python/` で）:
 
@@ -41,6 +42,8 @@ _BLOCK = re.compile(r"<!-- diagram: (\S+) -->\n(\s*)```plantuml\n(.*?)\2```", re
 _ANY_BLOCK = re.compile(r"```plantuml\n(.*?)```", re.S)
 # 目印の直後の Markdown の表（決定表）。PlantUML の salt はサイトで正しく描けなかった
 _TABLE_BLOCK = re.compile(r"<!-- diagram: (\S+) -->\n((?:\|.*\n)+)")
+# 図も表も続かない目印（表の目印を置いただけで、まだ生成していない）
+_EMPTY = re.compile(r"<!-- diagram: (\S+) -->\n(?!\s*```plantuml\n|\|)")
 _PREDICT = re.compile(r"^## [\d.]* ?予想する\n(.*?)(?=^## |\Z)", re.S | re.M)
 # 関連の行: 端、（多重度）、矢印、（多重度）、端、（: ラベル）
 _RELATION = re.compile(
@@ -336,13 +339,17 @@ def _table_term(connection: sqlite3.Connection, table: str) -> str:
 
 
 def er_diagram(
-    connection: sqlite3.Connection, tables: Sequence[str], title: str
+    connection: sqlite3.Connection,
+    tables: Sequence[str],
+    title: str,
+    show_columns: bool = True,
 ) -> str:
     """SQLite のテーブルから、PlantUML の ER 図を生成する。
 
     主キーの列を区切り線の上に並べ、NOT NULL の列に * を付ける。外部キーは、
     参照の先が図にあれば、多重度つきの関連（NULL を許すと 0 か 1）にする。
     外部キーだけで主キーになる表は、参照の先の行 1 つに 0 か 1 行（1 対 1）にする。
+    show_columns を False にすると、列を省き、表の名前と関連だけを描く（全体図）。
     """
     boxes: list[str] = []
     links: list[str] = []
@@ -364,7 +371,11 @@ def er_diagram(
                 links.append(f"{target} {one}--{many} {table} : {name}")
         term = _table_term(connection, table)
         label = f"{table}「{term}」" if term else table
-        boxes.extend([f'entity "{label}" as {table} {{', *keys, "  --", *others, "}"])
+        if show_columns:
+            body = [f'entity "{label}" as {table} {{', *keys, "  --", *others, "}"]
+            boxes.extend(body)
+        else:
+            boxes.append(f'entity "{label}" as {table}')
     lines = ["@startuml", f"title {title}", "hide circle", *boxes, *links]
     return "\n".join([*lines, "@enduml"]) + "\n"
 
@@ -408,7 +419,14 @@ def replace_blocks(markdown: str, generated: Mapping[str, str]) -> str:
             return match.group(0)
         return f"<!-- diagram: {name} -->\n{generated[name]}"
 
-    return _TABLE_BLOCK.sub(replace_table, _BLOCK.sub(replace, markdown))
+    def fill(match: re.Match[str]) -> str:
+        body = generated.get(match.group(1), "")
+        if not body.startswith("|"):
+            return match.group(0)
+        return f"<!-- diagram: {match.group(1)} -->\n{body}"
+
+    replaced = _TABLE_BLOCK.sub(replace_table, _BLOCK.sub(replace, markdown))
+    return _EMPTY.sub(fill, replaced)
 
 
 def _relation_problems(markdown: str) -> list[str]:
@@ -437,6 +455,11 @@ def check_markdown(markdown: str, generated: Mapping[str, str]) -> list[str]:
             problems.append(
                 f"図 {block.name} が生成した図と違う（render_diagrams で作り直す）"
             )
+    problems.extend(
+        f"図 {name} の目印の後に図も表もない（render_diagrams で作り直す）"
+        for name in _EMPTY.findall(markdown)
+        if name != MANUAL
+    )
     for body in _ANY_BLOCK.findall(_BLOCK.sub("", markdown)):
         first = body.strip().split("\n")[0]
         problems.append(

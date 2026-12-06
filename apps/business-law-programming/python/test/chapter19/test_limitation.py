@@ -125,6 +125,17 @@ def test_完成した後の催告では猶予しない() -> None:
     assert late.deadline() == date(2025, 4, 1)
 
 
+def test_催告の猶予の間の承認でも更新する() -> None:
+    in_grace = Limitation(
+        GENERAL,
+        date(2020, 4, 1),
+        date(2020, 4, 1),
+        acknowledged_on=date(2025, 6, 1),
+        demanded_on=date(2025, 3, 1),
+    )
+    assert in_grace.deadline() == date(2030, 6, 1)
+
+
 def test_表の債権のうち時効が完成したもの() -> None:
     connection = connect_contracts()
     load_contract_sample(connection)
