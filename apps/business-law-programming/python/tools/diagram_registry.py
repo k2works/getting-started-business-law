@@ -90,6 +90,22 @@ from lib.chapter18.contract_types import (
     connect_contracts,
 )
 from lib.chapter19.limitation import Limitation, LimitationRule
+from lib.chapter20.consumer import ConsumerTransaction, Remedy, TransactionType
+from lib.chapter21.inheritance import (
+    FAMILY_TABLES,
+    KAKU_FAMILY,
+    Debtor,
+    InsolvencyAim,
+    classify_procedure,
+    connect_family,
+)
+from lib.chapter22.overview import (
+    ALL_TABLES,
+    Incoterm,
+    Point,
+    connect_all,
+    risk_bearer,
+)
 
 # 第 2 章の「予想する」の畳める傘の特許権
 UMBRELLA = RegisteredRight(
@@ -235,5 +251,26 @@ DIAGRAMS: dict[str, str] = {
     ),
     "ch19-limitation": class_diagram(
         [Limitation, LimitationRule], "時効の進行と期間の制限の規則（第 19 章）"
+    ),
+    "ch20-consumer": class_diagram(
+        [ConsumerTransaction, TransactionType, Remedy],
+        "消費者との取引と使える手段（第 20 章）",
+    ),
+    "ch21-kaku-family": object_diagram(KAKU_FAMILY, "創業者の家族（第 21 章）"),
+    "ch21-family-tables": er_diagram(
+        connect_family(), list(FAMILY_TABLES), "人・親子・婚姻の表（第 21 章）"
+    ),
+    "ch21-insolvency": decision_table(
+        classify_procedure,
+        [("目的", list(InsolvencyAim)), ("使える債務者", list(Debtor))],
+        "手続き",
+    ),
+    "ch22-risk": decision_table(
+        risk_bearer,
+        [("取引条件", list(Incoterm)), ("滅失の前に過ぎた地点", list(Point))],
+        "危険を負う当事者",
+    ),
+    "ch22-all-tables": er_diagram(
+        connect_all(), list(ALL_TABLES), "連載のすべての表（第 22 章）"
     ),
 }

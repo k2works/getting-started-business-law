@@ -35,6 +35,12 @@ from lib.chapter18.contract_types import (
     guarantee_violations,
     load_contract_sample,
 )
+from lib.chapter20.consumer import connect_consumer, load_consumer_sample
+from lib.chapter21.inheritance import (
+    connect_family,
+    descendants_in_table,
+    load_family_sample,
+)
 
 
 def test_持株の合計は発行済株式の数を超えない() -> None:
@@ -151,3 +157,22 @@ def test_共通データの保証はどれも効力を生じる() -> None:
     ]
     assert len(guarantees) == 3
     assert all(guarantee_violations(g) == [] for g in guarantees)
+
+
+def test_消費者との取引は4件() -> None:
+    connection = connect_consumer()
+    load_consumer_sample(connection)
+    (count,) = connection.execute(
+        "SELECT COUNT(*) FROM consumer_transaction"
+    ).fetchone()
+    assert count == 4
+
+
+def test_家系図は3世代8人で循環がない() -> None:
+    connection = connect_family()
+    load_family_sample(connection)
+    codes = [code for (code,) in connection.execute("SELECT code FROM person")]
+    assert len(codes) == 8
+    for code in codes:
+        assert code not in [d for d, _ in descendants_in_table(connection, code)]
+    assert max(g for _, g in descendants_in_table(connection, "F")) == 2
