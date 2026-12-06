@@ -122,4 +122,4 @@ def has_right(
         return False
     if right.votes is not None and votes >= right.votes:
         return True
-    return Fraction(votes, total) >= right.ratio
+    return Threshold(right.ratio, inclusive=True).is_met(votes, total)

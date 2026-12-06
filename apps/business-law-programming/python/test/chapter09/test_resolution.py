@@ -135,3 +135,8 @@ def test_議題の提案は1パーセント以上か300個以上() -> None:
     assert has_right(right, votes=300, total=100000, months_held=6) is True
     assert has_right(right, votes=299, total=100000, months_held=6) is False
     assert has_right(right, votes=100, total=10100, months_held=6) is False
+
+
+def test_全体の議決権が0なら少数株主権は判定できない() -> None:
+    with pytest.raises(ValueError, match="全体"):
+        has_right(MinorityRight.CALL_MEETING, 0, 0, months_held=6)
