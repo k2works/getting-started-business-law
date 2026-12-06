@@ -1,0 +1,5691 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="13 種類の典型契約を有償・無償、双務・片務、諾成・要物の 3 つの軸で分け、請負と委任、相殺の要件、保証と連帯保証、個人根保証の極度額を題材に、属性を持つ列挙型と、債権と保証の関連の多重度をクラス図と ER 図で描く。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../17-guarded-state-machine-and-contract/">
+      
+      
+        <link rel="next" href="../19-period-specification-and-limitation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 18 章: 分類の軸と関連の多重度で典型契約と保証を整理する - 経営法務入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#18" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="経営法務入門" class="md-header__button md-logo" aria-label="経営法務入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            経営法務入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 18 章: 分類の軸と関連の多重度で典型契約と保証を整理する
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-business-law" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-law
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="経営法務入門" class="md-nav__button md-logo" aria-label="経営法務入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    経営法務入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-business-law" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-law
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営法務のためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    経営法務のためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-class-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのクラス図
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-value-object-and-term/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 値オブジェクトと存続期間
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-enum-and-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 列挙型とコレクションで権利を比べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ordered-guards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 順序のある判定で登録の要件を調べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 状態機械で出願の手続きを表す
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-entity-and-aggregate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 エンティティと集約で特許権と実施権を守る
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 仕様の組み合わせで著作権と不正競争を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-er-diagram-and-shareholders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 ER 図とテーブルで株主名簿を作る
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-repository-and-resolutions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 リポジトリと集計で株主総会の決議を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-constraints-and-organ-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 制約と決定表で機関設計を確かめる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-history-and-officers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 履歴と有効期間で役員の任期を追う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-incorporation-procedure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 例外とアクティビティ図で株式会社の設立の手続きを進める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-share-classes-and-financing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 多対多と関連クラスで種類株式と資金調達を表す
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-normalization-and-dividends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 正規化と導出属性で分配可能額を求める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-strategy-and-reorganization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 方針の差し替えで事業再編の 5 つの手法を比べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-self-reference-and-company-group/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章 自己参照の関連と再帰で企業グループをたどる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-guarded-state-machine-and-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章 ガードのある状態機械で契約の成立から解除までを追う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章 分類の軸と関連の多重度で典型契約と保証を整理する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章 分類の軸と関連の多重度で典型契約と保証を整理する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#181" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.1 この章の地図
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18.1 この章の地図">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語とコードの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#182" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#183" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.3 契約の種類と保証
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18.3 契約の種類と保証">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        典型契約の 3 つの軸
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        請負と委任
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相殺
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保証と連帯保証
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#184" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.4 ドメインモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18.4 ドメインモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 分類の軸のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 属性を持つ列挙型と、軸で分ける関数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 保証のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 債権と保証
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#185" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.5 データモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18.5 データモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多重度を表にする
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保証の数を数える
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#186" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.6 予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#187" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.7 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#188" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.8 練習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#189" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.9 振り返り・まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19-period-specification-and-limitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章 期間の仕様と境界値で消滅時効を数える
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="18">第 18 章: 分類の軸と関連の多重度で典型契約と保証を整理する<a class="headerlink" href="#18" title="Permanent link">&para;</a></h1>
+<h2 id="181">18.1 この章の地図<a class="headerlink" href="#181" title="Permanent link">&para;</a></h2>
+<p>第 17 章では、1 つの契約の一生を追いました。この章では、契約の <strong>種類</strong> と、契約から生まれる <strong>債権</strong> と、債権を支える <strong>保証</strong> を扱います。</p>
+<p>民法には、名前の付いた 13 種類の契約（典型契約）があります。13 種類を覚えるより、<strong>分類の軸</strong>（対価があるか、両方が債務を負うか、合意だけで成立するか）で並べると、性質の違いが見えます。軸は、列挙型の値の <strong>属性</strong> にします。</p>
+<p>後半は、債権と保証の関連です。1 つの債権に、保証はいくつ付けられるか。保証は、どの債権を支えるか。この <strong>多重度</strong> を、クラス図と ER 図の両方で描きます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">経営法務の題材</td>
+<td style="text-align: left;">典型契約 13 種類（有償と無償・双務と片務・諾成と要物）、請負と委任、相殺の要件、保証（書面、催告の抗弁・検索の抗弁）と連帯保証、個人根保証の極度額、事業のための貸金の個人保証と公正証書</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;">新出なし（第 7 章の <code>lambda</code> と型引数つきの関数、第 9 章の値が組の列挙型を、分類の軸に使う）。f 文字列でスキーマの <code>CHECK</code> を列挙型から作る</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使うモデリング</td>
+<td style="text-align: left;">分類の軸（列挙型の属性）、関連の多重度（クラス図の <code>1</code> と ER 図の <code>\|\|--o{</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">完成形</td>
+<td style="text-align: left;">列挙型 <code>ContractType</code>「典型契約」・<code>GuaranteeKind</code>「保証の種類」、値オブジェクト <code>Claim</code>「金銭の債権」・<code>Guarantee</code>「保証」、<code>by_axis</code>・<code>can_set_off</code>・<code>guarantee_violations</code>・<code>guarantor_liability</code>、表 <code>counterparty</code>・<code>contract</code>・<code>claim</code>・<code>guarantee</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;">実装: <code>lib/chapter18/contract_types.py</code>／テスト: <code>test/chapter18/</code>（自分で書くときは <code>practice/chapter18/</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;">第 7 章（<code>lambda</code>）、第 9 章（値が組の列挙型）、第 10 章（違反の一覧）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">用語とコードの対応<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">経営法務の言葉</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">典型契約</td>
+<td style="text-align: left;">民法に名前と規定がある 13 種類の契約</td>
+<td style="text-align: left;"><code>ContractType</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">有償・無償</td>
+<td style="text-align: left;">互いに対価を払うか</td>
+<td style="text-align: left;"><code>Onerosity</code>、<code>ContractType.onerosity</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">双務・片務</td>
+<td style="text-align: left;">両方の当事者が債務を負うか</td>
+<td style="text-align: left;"><code>ContractType.bilateral</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">諾成・要物</td>
+<td style="text-align: left;">合意だけで成立するか、物の引渡しも要るか</td>
+<td style="text-align: left;"><code>ContractType.consensual</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">自働債権・受働債権</td>
+<td style="text-align: left;">相殺する側の債権・相殺される側の債権</td>
+<td style="text-align: left;"><code>can_set_off(active, passive, on)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">主たる債務</td>
+<td style="text-align: left;">保証が支える、債務者自身の債務</td>
+<td style="text-align: left;"><code>Guarantee.principal</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">根保証</td>
+<td style="text-align: left;">一定の範囲に属する不特定の債務の保証</td>
+<td style="text-align: left;"><code>Guarantee.revolving</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">極度額</td>
+<td style="text-align: left;">根保証で保証人が負う額の上限</td>
+<td style="text-align: left;"><code>Guarantee.max_amount</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="182">18.2 予想する<a class="headerlink" href="#182" title="Permanent link">&para;</a></h2>
+<ol>
+<li>贈与・売買・消費貸借・委任を、有償か無償か、双務か片務か、諾成か要物かで分けてください（報酬や利息の特約がない形で考えます）</li>
+<li>請負と委任で、仕事が完成しなかったときの責任の違いを、一言で書いてください</li>
+<li>架空技研は C2 に 100 万円の債権（6 月 1 日が弁済期）を持ち、C2 は架空技研に 80 万円の債権（12 月 1 日が弁済期）を持ちます。6 月 1 日に、架空技研から相殺できますか。C2 からはどうですか</li>
+<li>個人が、極度額を定めずに根保証をしました。効力はありますか。極度額 500 万円を定め、主たる債務の残高が 800 万円なら、保証人はいくら負いますか</li>
+<li>個人が、事業のための借入れを保証します。保証契約の 2 か月前に作った公正証書があります。保証は効力を生じますか</li>
+<li><strong>図を描く</strong>: 債権・保証・保証の種類のクラス図を描いてください。債権と保証の間の多重度（両端）を書きます</li>
+</ol>
+<h2 id="183">18.3 契約の種類と保証<a class="headerlink" href="#183" title="Permanent link">&para;</a></h2>
+<h3 id="3">典型契約の 3 つの軸<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>民法の典型契約は、贈与（第 549 条）から和解（第 695 条）までの 13 種類です。3 つの軸で分けます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">軸</th>
+<th style="text-align: left;">一方</th>
+<th style="text-align: left;">もう一方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">対価</td>
+<td style="text-align: left;">有償（互いに対価を払う）</td>
+<td style="text-align: left;">無償（一方だけが給付する）</td>
+</tr>
+<tr>
+<td style="text-align: left;">債務</td>
+<td style="text-align: left;">双務（両方が債務を負う）</td>
+<td style="text-align: left;">片務（一方だけが債務を負う）</td>
+</tr>
+<tr>
+<td style="text-align: left;">成立</td>
+<td style="text-align: left;">諾成（合意だけで成立する）</td>
+<td style="text-align: left;">要物（物の引渡しも要る）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>この記事では、<strong>報酬・利息の特約がない形</strong> で分類します。委任・寄託・消費貸借は、特約がなければ無償で、特約があれば有償になります</li>
+<li>消費貸借は、物を受け取ることで成立する要物契約です。ただし、書面でする消費貸借は、合意だけで成立します（第 587 条の 2）</li>
+<li>学説で分類が分かれる契約（使用貸借・組合・終身定期金など）は、この記事の分類（「この記事の定義」）として扱います</li>
+</ul>
+<h3 id="_2">請負と委任<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">契約</th>
+<th style="text-align: left;">責任を負う対象</th>
+<th style="text-align: left;">条文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">請負</td>
+<td style="text-align: left;">仕事の完成（結果）。報酬は、仕事の結果に対して払う</td>
+<td style="text-align: left;">第 632 条</td>
+</tr>
+<tr>
+<td style="text-align: left;">委任</td>
+<td style="text-align: left;">委任事務の処理（過程）。善良な管理者の注意をもって処理する</td>
+<td style="text-align: left;">第 643 条、第 644 条</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">相殺<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>2 人が互いに同種の債務を負い、双方の債務が弁済期にあるときは、対当額で相殺できます（第 505 条 第 1 項）。</p>
+<ul>
+<li>相殺する側の債権（<strong>自働債権</strong>）は、弁済期になければなりません。相殺される側の債権（<strong>受働債権</strong>）は、弁済期の前でも、その債務者が期限の利益を放棄すれば相殺できるので、この記事のモデルは弁済期を問いません</li>
+<li>悪意による不法行為に基づく損害賠償の債務と、人の生命又は身体の侵害による損害賠償の債務は、債務者から相殺できません（第 509 条）</li>
+</ul>
+<h3 id="_4">保証と連帯保証<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>保証人は、主たる債務者が債務を履行しないときに、その履行をする責任を負います。保証契約は、<strong>書面</strong> でしなければ効力を生じません。電磁的記録でも構いません（第 446 条）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">催告の抗弁</th>
+<th style="text-align: left;">検索の抗弁</th>
+<th style="text-align: left;">条文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">保証</td>
+<td style="text-align: left;">ある（まず主たる債務者に催告せよ、と言える）</td>
+<td style="text-align: left;">ある（まず主たる債務者の財産に執行せよ、と言える）</td>
+<td style="text-align: left;">第 452 条、第 453 条</td>
+</tr>
+<tr>
+<td style="text-align: left;">連帯保証</td>
+<td style="text-align: left;">ない</td>
+<td style="text-align: left;">ない</td>
+<td style="text-align: left;">第 454 条</td>
+</tr>
+</tbody>
+</table>
+<p>保証は、主たる債務に従います（<strong>附従性</strong>）。主たる債務が弁済で減れば、保証人が負う額も減り、なくなれば、保証もなくなります。</p>
+<p>個人の保証人には、さらに 2 つの規則があります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">規則</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">条文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">個人根保証の極度額</td>
+<td style="text-align: left;">個人の根保証は、極度額を定めなければ効力を生じない。保証人は極度額を限度に責任を負う</td>
+<td style="text-align: left;">第 465 条の 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">事業のための貸金の保証</td>
+<td style="text-align: left;">個人が、事業のための貸金等の債務を保証するときは、契約の締結の日前 1 か月以内に作った公正証書で、保証する意思を表示しなければ効力を生じない</td>
+<td style="text-align: left;">第 465 条の 6</td>
+</tr>
+</tbody>
+</table>
+<p>公正証書が要らない場合（主たる債務者の取締役が保証するなど。第 465 条の 9）は、この記事では扱いません。「1 か月以内」は、この記事では、締結の日の前の月の同じ日（その日がなければ月末）から、締結の日までとします。</p>
+<h2 id="184">18.4 ドメインモデル<a class="headerlink" href="#184" title="Permanent link">&para;</a></h2>
+<h3 id="red">Red: 分類の軸のテストを書く<a class="headerlink" href="#red" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter18/test_contract_types.py</code> に書きます。</p>
+<!-- replay: set practice/chapter18/test_contract_types.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter18.contract_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContractType</span><span class="p">,</span> <span class="n">Onerosity</span><span class="p">,</span> <span class="n">by_axis</span>
+
+<span class="n">T</span> <span class="o">=</span> <span class="n">ContractType</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_典型契約は13種類</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">ContractType</span><span class="p">)</span> <span class="o">==</span> <span class="mi">13</span>
+    <span class="k">assert</span> <span class="n">T</span><span class="o">.</span><span class="n">WORK</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="s2">"請負"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_有償と無償で分ける</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="n">by_axis</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">onerosity</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">groups</span><span class="p">[</span><span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">GIFT</span><span class="p">,</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">LOAN_FOR_CONSUMPTION</span><span class="p">,</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">LOAN_FOR_USE</span><span class="p">,</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">MANDATE</span><span class="p">,</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">DEPOSIT</span><span class="p">,</span>
+        <span class="n">T</span><span class="o">.</span><span class="n">LIFE_ANNUITY</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">groups</span><span class="p">[</span><span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">])</span> <span class="o">==</span> <span class="mi">7</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_要物契約は消費貸借だけ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">by_axis</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">consensual</span><span class="p">)[</span><span class="kc">False</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="n">T</span><span class="o">.</span><span class="n">LOAN_FOR_CONSUMPTION</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_双務契約はすべて有償</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">bilateral</span> <span class="o">=</span> <span class="n">by_axis</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">bilateral</span><span class="p">)[</span><span class="kc">True</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">bilateral</span> <span class="o">==</span> <span class="n">by_axis</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">onerosity</span><span class="p">)[</span><span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">T</span><span class="o">.</span><span class="n">GIFT</span><span class="o">.</span><span class="n">bilateral</span> <span class="ow">is</span> <span class="kc">False</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError
+</code></pre></div>
+<h3 id="green">Green: 属性を持つ列挙型と、軸で分ける関数<a class="headerlink" href="#green" title="Permanent link">&para;</a></h3>
+<!-- replay: set practice/chapter18/contract_types.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">calendar</span><span class="w"> </span><span class="kn">import</span> <span class="n">monthrange</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter08.shareholders</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">load_csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="n">Violation</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Onerosity</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""対価の有無"""</span>
+
+    <span class="n">ONEROUS</span> <span class="o">=</span> <span class="s2">"有償"</span>
+    <span class="n">GRATUITOUS</span> <span class="o">=</span> <span class="s2">"無償"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ContractType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""典型契約（特約のない形で分類する）"""</span>
+
+    <span class="n">GIFT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"贈与"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">SALE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"売買"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">EXCHANGE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"交換"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">LOAN_FOR_CONSUMPTION</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"消費貸借"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">LOAN_FOR_USE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"使用貸借"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">LEASE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"賃貸借"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">EMPLOYMENT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"雇用"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">WORK</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"請負"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">MANDATE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"委任"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">DEPOSIT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"寄託"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">PARTNERSHIP</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"組合"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">LIFE_ANNUITY</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"終身定期金"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">SETTLEMENT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"和解"</span><span class="p">,</span> <span class="n">Onerosity</span><span class="o">.</span><span class="n">ONEROUS</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">onerosity</span><span class="p">:</span> <span class="n">Onerosity</span><span class="p">,</span> <span class="n">bilateral</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">consensual</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">onerosity</span> <span class="o">=</span> <span class="n">onerosity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bilateral</span> <span class="o">=</span> <span class="n">bilateral</span>  <span class="c1"># 双務（両方が債務を負う）か片務か</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">consensual</span> <span class="o">=</span> <span class="n">consensual</span>  <span class="c1"># 諾成（合意だけで成立する）か要物か</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">by_axis</span><span class="p">[</span><span class="n">V</span><span class="p">](</span><span class="n">axis</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ContractType</span><span class="p">],</span> <span class="n">V</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">ContractType</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""分類の軸の値ごとに、典型契約を定義の順に分ける。"""</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">ContractType</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">contract_type</span> <span class="ow">in</span> <span class="n">ContractType</span><span class="p">:</span>
+        <span class="n">groups</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">axis</span><span class="p">(</span><span class="n">contract_type</span><span class="p">),</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">contract_type</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">groups</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>4 passed
+</code></pre></div>
+<ul>
+<li><strong>軸は、列挙型の値の属性</strong>: <code>ContractType.SALE.onerosity</code> は <code>Onerosity.ONEROUS</code> です。13 の値の定義を 1 行ずつ読めば、表と同じ情報があります。<code>__init__</code> は、値の組を属性に分けます（第 9 章と同じ形）</li>
+<li><strong>2 値の軸は <code>bool</code>、名前を付けたい軸は列挙型</strong>: 双務と諾成は、はい・いいえの 2 値なので <code>bool</code> にしました。対価の軸は、有償・無償という名前で表に出したいので、列挙型にしました</li>
+<li><strong><code>by_axis</code> は、どの軸でも分けられる</strong>: 軸を、典型契約を受け取って値を返す関数（<code>lambda t: t.onerosity</code>）として渡します。軸ごとに関数を書きません。<code>[V]</code> は、軸の値の型（<code>Onerosity</code> や <code>bool</code>）です。返す辞書の型が、軸に合わせて決まります</li>
+<li><strong>テストが、分類の事実を確かめる</strong>: 「双務契約はすべて有償」「要物契約は消費貸借だけ」は、13 の定義から導かれる性質です。定義の 1 か所を書き誤ると、どちらかのテストが落ちます</li>
+</ul>
+<h3 id="red_1">Red: 保証のテストを書く<a class="headerlink" href="#red_1" title="Permanent link">&para;</a></h3>
+<p><code>import</code> の行を書き換えて、テストを足します。</p>
+<!-- replay: imports practice/chapter18/test_contract_types.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="n">Violation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter18.contract_types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Claim</span><span class="p">,</span>
+    <span class="n">ContractType</span><span class="p">,</span>
+    <span class="n">Guarantee</span><span class="p">,</span>
+    <span class="n">GuaranteeKind</span><span class="p">,</span>
+    <span class="n">Onerosity</span><span class="p">,</span>
+    <span class="n">by_axis</span><span class="p">,</span>
+    <span class="n">guarantee_violations</span><span class="p">,</span>
+    <span class="n">guarantor_liability</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">T</span> <span class="o">=</span> <span class="n">ContractType</span>
+<span class="n">DAY</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">JOINT</span> <span class="o">=</span> <span class="n">GuaranteeKind</span><span class="o">.</span><span class="n">JOINT</span>
+<span class="n">LOAN</span> <span class="o">=</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"銀行"</span><span class="p">,</span> <span class="s2">"架空技研"</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="n">DAY</span><span class="p">)</span>
+</code></pre></div>
+<!-- replay: add practice/chapter18/test_contract_types.py -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_連帯保証には抗弁がない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">GuaranteeKind</span><span class="o">.</span><span class="n">ORDINARY</span><span class="o">.</span><span class="n">has_defenses</span> <span class="ow">is</span> <span class="kc">True</span>
+    <span class="k">assert</span> <span class="n">JOINT</span><span class="o">.</span><span class="n">has_defenses</span> <span class="ow">is</span> <span class="kc">False</span>
+    <span class="k">assert</span> <span class="n">JOINT</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="s2">"連帯保証"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_書面でない保証は効力を生じない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">oral</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span><span class="n">GuaranteeKind</span><span class="o">.</span><span class="n">ORDINARY</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">,</span> <span class="n">in_writing</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">oral</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="n">Violation</span><span class="p">(</span><span class="s2">"第 446 条 第 2 項"</span><span class="p">,</span> <span class="s2">"書面でしていない"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">assert</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">Guarantee</span><span class="p">(</span><span class="n">GuaranteeKind</span><span class="o">.</span><span class="n">ORDINARY</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">))</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_個人根保証は極度額がなければ効力を生じない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">no_cap</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span><span class="n">JOINT</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">,</span> <span class="n">individual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">revolving</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">article</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">no_cap</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="s2">"第 465 条の 2 第 2 項"</span>
+    <span class="p">]</span>
+    <span class="n">capped</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span><span class="n">JOINT</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">,</span> <span class="n">individual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">revolving</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_amount</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">capped</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+    <span class="n">company</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span><span class="n">JOINT</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">,</span> <span class="n">revolving</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">company</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_保証人は主たる債務の残高と極度額の小さいほうを負う</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">capped</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span>
+        <span class="n">JOINT</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">,</span> <span class="n">individual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">revolving</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_amount</span><span class="o">=</span><span class="mi">500</span>
+    <span class="p">)</span>
+    <span class="k">assert</span> <span class="n">guarantor_liability</span><span class="p">(</span><span class="n">capped</span><span class="p">)</span> <span class="o">==</span> <span class="mi">500</span>
+    <span class="n">small</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">capped</span><span class="p">,</span> <span class="n">principal</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">LOAN</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mi">300</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">guarantor_liability</span><span class="p">(</span><span class="n">small</span><span class="p">)</span> <span class="o">==</span> <span class="mi">300</span>
+    <span class="k">assert</span> <span class="n">guarantor_liability</span><span class="p">(</span><span class="n">Guarantee</span><span class="p">(</span><span class="n">JOINT</span><span class="p">,</span> <span class="n">LOAN</span><span class="p">,</span> <span class="n">DAY</span><span class="p">))</span> <span class="o">==</span> <span class="mi">800</span>
+    <span class="n">repaid</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span><span class="n">JOINT</span><span class="p">,</span> <span class="n">replace</span><span class="p">(</span><span class="n">LOAN</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">DAY</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">guarantor_liability</span><span class="p">(</span><span class="n">repaid</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'Claim'
+</code></pre></div>
+<h3 id="green_1">Green: 債権と保証<a class="headerlink" href="#green_1" title="Permanent link">&para;</a></h3>
+<p>末尾に足します。</p>
+<!-- replay: add practice/chapter18/contract_types.py -->
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ClaimOrigin</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""債権が生じた原因"""</span>
+
+    <span class="n">CONTRACT</span> <span class="o">=</span> <span class="s2">"契約"</span>
+    <span class="n">MALICIOUS_TORT</span> <span class="o">=</span> <span class="s2">"悪意による不法行為"</span>
+    <span class="n">BODILY_INJURY</span> <span class="o">=</span> <span class="s2">"人の生命又は身体の侵害"</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Claim</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""金銭の債権"""</span>
+
+    <span class="n">creditor</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">debtor</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">due_on</span><span class="p">:</span> <span class="n">date</span>
+    <span class="n">origin</span><span class="p">:</span> <span class="n">ClaimOrigin</span> <span class="o">=</span> <span class="n">ClaimOrigin</span><span class="o">.</span><span class="n">CONTRACT</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GuaranteeKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""保証の種類"""</span>
+
+    <span class="n">ORDINARY</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"保証"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">JOINT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"連帯保証"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">has_defenses</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_defenses</span> <span class="o">=</span> <span class="n">has_defenses</span>  <span class="c1"># 催告の抗弁・検索の抗弁があるか</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Guarantee</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""保証"""</span>
+
+    <span class="n">kind</span><span class="p">:</span> <span class="n">GuaranteeKind</span>
+    <span class="n">principal</span><span class="p">:</span> <span class="n">Claim</span>  <span class="c1"># 主たる債務（債権者から見た債権）</span>
+    <span class="n">concluded_on</span><span class="p">:</span> <span class="n">date</span>
+    <span class="n">in_writing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">individual</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># 保証人が個人か</span>
+    <span class="n">revolving</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># 根保証（一定の範囲の不特定の債務の保証）か</span>
+    <span class="n">max_amount</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 極度額</span>
+    <span class="n">business_loan</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># 事業のための貸金等の債務を含むか</span>
+    <span class="n">notarized_on</span><span class="p">:</span> <span class="n">date</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 保証意思を表示した公正証書の作成日</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_month_before</span><span class="p">(</span><span class="n">day</span><span class="p">:</span> <span class="n">date</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">date</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""前の月の同じ日（その日がなければ月末）。"""</span>
+    <span class="n">year</span><span class="p">,</span> <span class="n">month</span> <span class="o">=</span> <span class="p">(</span><span class="n">day</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">day</span><span class="o">.</span><span class="n">month</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">day</span><span class="o">.</span><span class="n">month</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">day</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">day</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">monthrange</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">)[</span><span class="mi">1</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">guarantee_violations</span><span class="p">(</span><span class="n">guarantee</span><span class="p">:</span> <span class="n">Guarantee</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""保証が効力を生じない理由の一覧。"""</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">in_writing</span><span class="p">:</span>
+        <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 446 条 第 2 項"</span><span class="p">,</span> <span class="s2">"書面でしていない"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">individual</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">found</span>
+    <span class="k">if</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">revolving</span> <span class="ow">and</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">max_amount</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 465 条の 2 第 2 項"</span><span class="p">,</span> <span class="s2">"極度額を定めていない"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">business_loan</span><span class="p">:</span>
+        <span class="n">made</span> <span class="o">=</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">notarized_on</span>
+        <span class="n">earliest</span> <span class="o">=</span> <span class="n">_month_before</span><span class="p">(</span><span class="n">guarantee</span><span class="o">.</span><span class="n">concluded_on</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">made</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">earliest</span> <span class="o">&lt;=</span> <span class="n">made</span> <span class="o">&lt;=</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">concluded_on</span><span class="p">:</span>
+            <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"第 465 条の 6"</span><span class="p">,</span> <span class="s2">"1 か月以内の公正証書がない"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">found</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">guarantor_liability</span><span class="p">(</span><span class="n">guarantee</span><span class="p">:</span> <span class="n">Guarantee</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""保証人が負う額。主たる債務の残高を超えず、極度額も超えない。"""</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">principal</span><span class="o">.</span><span class="n">amount</span>
+    <span class="k">if</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">max_amount</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">balance</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">guarantee</span><span class="o">.</span><span class="n">max_amount</span><span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>8 passed
+</code></pre></div>
+<ul>
+<li><strong>保証は、主たる債務を 1 つ持つ</strong>: <code>Guarantee.principal</code> は <code>Claim</code> です。保証から債権への関連の多重度は <code>1</code> です。保証は、支える債権なしには存在しません</li>
+<li><strong>附従性は、残高から計算する</strong>: <code>guarantor_liability</code> は、主たる債務の残高（<code>principal.amount</code>）を読みます。残高が 0 なら、保証人が負う額も 0 です。保証の側に「負う額」を値として持たせないので、債権の弁済と食い違いません</li>
+<li><strong>連帯保証は、抗弁を持たない種類</strong>: 保証と連帯保証の違いは、<code>has_defenses</code> の 1 つの属性です。債権との多重度は同じです</li>
+<li><strong>違反の一覧は、第 10 章と同じ形</strong>: 書面・極度額・公正証書の規則を順に確かめ、違反を <code>Violation</code> の一覧で返します。法人の保証人なら、個人の規則（極度額・公正証書）は確かめません</li>
+</ul>
+<p>完成形のテストには、ここまでの 8 件に加えて、請負と委任の責任の対象、相殺の要件（互いの債権か、自働債権の弁済期、受働債権の原因の 3 通り）、事業のための貸金の公正証書の境界（9 通り）、法人の保証人、表のテストがあります。相殺の判定 <code>can_set_off</code> は、18.3 の 3 つの要件（互いの債権か、自働債権の弁済期、受働債権の原因）を順に確かめる関数です。章全体のテストは次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter18
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>28 passed
+</code></pre></div>
+<h2 id="185">18.5 データモデル<a class="headerlink" href="#185" title="Permanent link">&para;</a></h2>
+<h3 id="_5">多重度を表にする<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>取引先・契約・債権・保証を、表にします。クラス図の「保証 → 債権 <code>1</code>」は、保証の表の外部キー <code>claim_id</code>（<code>NOT NULL</code>）になります。反対向きの「債権 → 保証 <code>0..*</code>」は、クラス図には描いていませんが、表では、同じ <code>claim_id</code> を持つ保証の行の数として現れます。</p>
+<div class="highlight"><pre><span></span><code><span class="n">CONTRACT_SCHEMA</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">CREATE TABLE counterparty (  -- 取引先</span>
+<span class="s2">    id INTEGER PRIMARY KEY,</span>
+<span class="s2">    code TEXT NOT NULL UNIQUE</span>
+<span class="s2">);</span>
+<span class="s2">CREATE TABLE contract (  -- 契約</span>
+<span class="s2">    id INTEGER PRIMARY KEY,</span>
+<span class="s2">    counterparty_id INTEGER NOT NULL REFERENCES counterparty (id),</span>
+<span class="s2">    contract_type TEXT NOT NULL</span>
+<span class="s2">        CHECK (contract_type IN (</span><span class="si">{</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">label</span><span class="si">}</span><span class="s2">'"</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">ContractType</span><span class="p">)</span><span class="si">}</span><span class="s2">)),</span>
+<span class="s2">    concluded_on TEXT NOT NULL</span>
+<span class="s2">);</span>
+<span class="s2">CREATE TABLE claim (  -- 債権と債務</span>
+<span class="s2">    id INTEGER PRIMARY KEY,</span>
+<span class="s2">    contract_id INTEGER NOT NULL REFERENCES contract (id),</span>
+<span class="s2">    direction TEXT NOT NULL CHECK (direction IN ('債権', '債務')),</span>
+<span class="s2">    amount INTEGER NOT NULL CHECK (amount &gt; 0),</span>
+<span class="s2">    due_on TEXT NOT NULL</span>
+<span class="s2">);</span>
+<span class="s2">CREATE TABLE guarantee (  -- 保証</span>
+<span class="s2">    id INTEGER PRIMARY KEY,</span>
+<span class="s2">    claim_id INTEGER NOT NULL REFERENCES claim (id),</span>
+<span class="s2">    guarantor TEXT NOT NULL,</span>
+<span class="s2">    kind TEXT NOT NULL CHECK (kind IN ('保証', '連帯保証')),</span>
+<span class="s2">    individual INTEGER NOT NULL CHECK (individual IN (0, 1)),</span>
+<span class="s2">    revolving INTEGER NOT NULL CHECK (revolving IN (0, 1)),</span>
+<span class="s2">    max_amount INTEGER,</span>
+<span class="s2">    CHECK (NOT (individual = 1 AND revolving = 1 AND max_amount IS NULL))</span>
+<span class="s2">);</span>
+<span class="s2">"""</span>
+<span class="n">CONTRACT_TABLES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"counterparty"</span><span class="p">,</span> <span class="s2">"contract"</span><span class="p">,</span> <span class="s2">"claim"</span><span class="p">,</span> <span class="s2">"guarantee"</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong><code>CHECK</code> を列挙型から作る</strong>: 契約の種類の <code>CHECK</code> は、<code>ContractType</code> のラベルを f 文字列で並べて作ります。13 の値を、コードと表に二重に書きません。種類を足すときは、列挙型だけを変えます</li>
+<li><strong>個人根保証の極度額を、表の制約にする</strong>: <code>CHECK (NOT (individual = 1 AND revolving = 1 AND max_amount IS NULL))</code> は、第 465 条の 2 第 2 項を表で表したものです。極度額のない個人根保証は、表に入りません。ドメインモデルの <code>guarantee_violations</code> と、同じ規則を 2 か所に持つことになります。表の制約は「入れてはいけないデータ」を止め、ドメインモデルは「なぜだめか」を報告します</li>
+</ul>
+<h3 id="_6">保証の数を数える<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">connect_contracts</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""取引先・契約・債権・保証の表を持つデータベースを作る。"""</span>
+    <span class="n">connection</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
+    <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"PRAGMA foreign_keys = ON"</span><span class="p">)</span>
+    <span class="n">connection</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">CONTRACT_SCHEMA</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">connection</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_contract_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""共通データ（契約と債権）を入れる。"""</span>
+    <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">CONTRACT_TABLES</span><span class="p">:</span>
+        <span class="n">load_csv</span><span class="p">(</span><span class="n">connection</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">DATA_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">table</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+
+
+<span class="n">GUARANTEES_PER_CLAIM</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">SELECT claim.id, claim.direction, COUNT(guarantee.id)</span>
+<span class="s2">FROM claim LEFT JOIN guarantee ON guarantee.claim_id = claim.id</span>
+<span class="s2">GROUP BY claim.id</span>
+<span class="s2">ORDER BY claim.id</span>
+<span class="s2">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">guarantees_per_claim</span><span class="p">(</span>
+    <span class="n">connection</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""債権・債務ごとの保証の数（保証のない債権も 0 件として並べる）。"""</span>
+    <span class="k">return</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">GUARANTEES_PER_CLAIM</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</code></pre></div>
+<p><code>LEFT JOIN</code> にするので、保証のない債権も、保証の数 0 として並びます。<code>JOIN</code> にすると、保証のない債権は結果から消えます。多重度の <code>0..*</code> の「0」を落とさないための選び方です。</p>
+<h2 id="186">18.6 予想の答え合わせ<a class="headerlink" href="#186" title="Permanent link">&para;</a></h2>
+<p>次の内容を <code>practice/chapter18/answer.py</code> に保存して、<code>uv run python -m practice.chapter18.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter18.contract_types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">SERVICE_DUTIES</span><span class="p">,</span>
+    <span class="n">Claim</span><span class="p">,</span>
+    <span class="n">ContractType</span><span class="p">,</span>
+    <span class="n">Guarantee</span><span class="p">,</span>
+    <span class="n">GuaranteeKind</span><span class="p">,</span>
+    <span class="n">can_set_off</span><span class="p">,</span>
+    <span class="n">connect_contracts</span><span class="p">,</span>
+    <span class="n">guarantee_violations</span><span class="p">,</span>
+    <span class="n">guarantees_per_claim</span><span class="p">,</span>
+    <span class="n">guarantor_liability</span><span class="p">,</span>
+    <span class="n">load_contract_sample</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">T</span> <span class="o">=</span> <span class="n">ContractType</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[</span><span class="n">T</span><span class="o">.</span><span class="n">GIFT</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">SALE</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">LOAN_FOR_CONSUMPTION</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">MANDATE</span><span class="p">]:</span>
+    <span class="n">bilateral</span> <span class="o">=</span> <span class="s2">"双務"</span> <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">bilateral</span> <span class="k">else</span> <span class="s2">"片務"</span>
+    <span class="n">consensual</span> <span class="o">=</span> <span class="s2">"諾成"</span> <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">consensual</span> <span class="k">else</span> <span class="s2">"要物"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">onerosity</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">bilateral</span><span class="p">,</span> <span class="n">consensual</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">SERVICE_DUTIES</span><span class="p">[</span><span class="n">T</span><span class="o">.</span><span class="n">WORK</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">SERVICE_DUTIES</span><span class="p">[</span><span class="n">T</span><span class="o">.</span><span class="n">MANDATE</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<span class="n">ours</span> <span class="o">=</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"架空技研"</span><span class="p">,</span> <span class="s2">"C2"</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">theirs</span> <span class="o">=</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"C2"</span><span class="p">,</span> <span class="s2">"架空技研"</span><span class="p">,</span> <span class="mi">800_000</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">can_set_off</span><span class="p">(</span><span class="n">ours</span><span class="p">,</span> <span class="n">theirs</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+    <span class="n">can_set_off</span><span class="p">(</span><span class="n">theirs</span><span class="p">,</span> <span class="n">ours</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+<span class="p">)</span>
+<span class="n">JOINT</span> <span class="o">=</span> <span class="n">GuaranteeKind</span><span class="o">.</span><span class="n">JOINT</span>
+<span class="n">loan</span> <span class="o">=</span> <span class="n">Claim</span><span class="p">(</span><span class="s2">"架空技研"</span><span class="p">,</span> <span class="s2">"C5"</span><span class="p">,</span> <span class="mi">8_000_000</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span>
+<span class="n">no_cap</span> <span class="o">=</span> <span class="n">Guarantee</span><span class="p">(</span><span class="n">JOINT</span><span class="p">,</span> <span class="n">loan</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="n">individual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">revolving</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">v</span><span class="o">.</span><span class="n">message</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">no_cap</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guarantor_liability</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">no_cap</span><span class="p">,</span> <span class="n">max_amount</span><span class="o">=</span><span class="mi">5_000_000</span><span class="p">)))</span>
+<span class="n">early</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">no_cap</span><span class="p">,</span> <span class="n">revolving</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">business_loan</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">notarized_on</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">v</span><span class="o">.</span><span class="n">message</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">guarantee_violations</span><span class="p">(</span><span class="n">early</span><span class="p">)])</span>
+<span class="n">connection</span> <span class="o">=</span> <span class="n">connect_contracts</span><span class="p">()</span>
+<span class="n">load_contract_sample</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">guarantees_per_claim</span><span class="p">(</span><span class="n">connection</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>贈与 無償 片務 諾成
+売買 有償 双務 諾成
+消費貸借 無償 片務 要物
+委任 無償 片務 諾成
+仕事の完成（結果） 善良な管理者の注意（過程）
+True False
+['極度額を定めていない']
+5000000
+['1 か月以内の公正証書がない']
+[(1, '債権', 0), (2, '債権', 0), (3, '債務', 0), (4, '債務', 0), (5, '債務', 0), (6, '債権', 2), (7, '債務', 0), (8, '債権', 1)]
+</code></pre></div>
+<ul>
+<li>1 つ目の問い: 贈与は無償・片務・諾成、売買は有償・双務・諾成、消費貸借は無償・片務・要物、委任は無償・片務・諾成です（特約のない形）</li>
+<li>2 つ目の問い: 請負は仕事の完成（結果）に、委任は事務の処理（過程）に責任を負います</li>
+<li>3 つ目の問い: 架空技研からは相殺できます（自働債権が弁済期にある）。C2 からは、6 月 1 日にはできません（C2 の債権の弁済期は 12 月 1 日）</li>
+<li>4 つ目の問い: 極度額がなければ効力を生じません。極度額 500 万円なら、残高 800 万円のうち 500 万円を負います</li>
+<li>5 つ目の問い: 生じません。公正証書は、締結の日前 1 か月以内に作らなければなりません</li>
+</ul>
+<p>クラス図と ER 図は、実装とスキーマから生成したものです。</p>
+<!-- diagram: ch18-guarantee -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjUyNnB4O2hlaWdodDo1NjFweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTI2cHgiIGhlaWdodD0iNTYxcHgiIHZpZXdCb3g9IjAgMCA1MjYgNTYxIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjE4Mi4xODUiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTU1LjIzIiBmb250LXdlaWdodD0iNzAwIj7kv53oqLzjgajlgrXmqKnvvIjnrKwgMTgg56ug77yJPC90ZXh0PjwvZz48IS0tY2xhc3MgR3VhcmFudGVlLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iR3VhcmFudGVlIiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iMyI+PHJlY3QgeD0iOTYuODciIHk9IjQ0LjI5NyIgd2lkdGg9IjIwNy4zMTYiIGhlaWdodD0iMTU0LjA3OCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjEzMi4xNjEiIGN5PSI2MC4yOTciIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjQUREMUIyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTEzNS4xMyw2NS45MzggUTEzNC41NTIsNjYuMjM0IDEzMy45MTEsNjYuMzc1IFExMzMuMjcxLDY2LjUzMSAxMzIuNTY4LDY2LjUzMSBRMTMwLjA2OCw2Ni41MzEgMTI4Ljc0LDY0Ljg5MSBRMTI3LjQyNyw2My4yMzQgMTI3LjQyNyw2MC4xMDkgUTEyNy40MjcsNTYuOTg0IDEyOC43NCw1NS4zMjggUTEzMC4wNjgsNTMuNjcyIDEzMi41NjgsNTMuNjcyIFExMzMuMjcxLDUzLjY3MiAxMzMuOTExLDUzLjgyOCBRMTM0LjU2OCw1My45ODQgMTM1LjEzLDU0LjI4MSBMMTM1LjEzLDU3IFExMzQuNTA1LDU2LjQyMiAxMzMuOTExLDU2LjE1NiBRMTMzLjMxOCw1NS44NzUgMTMyLjY5Myw1NS44NzUgUTEzMS4zNDksNTUuODc1IDEzMC42NjEsNTYuOTUzIFExMjkuOTc0LDU4LjAxNiAxMjkuOTc0LDYwLjEwOSBRMTI5Ljk3NCw2Mi4yMDMgMTMwLjY2MSw2My4yODEgUTEzMS4zNDksNjQuMzQ0IDEzMi42OTMsNjQuMzQ0IFExMzMuMzE4LDY0LjM0NCAxMzMuOTExLDY0LjA3OCBRMTM0LjUwNSw2My43OTcgMTM1LjEzLDYzLjIxOSBMMTM1LjEzLDY1LjkzOCBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjE1MC42NzEiIHk9IjY1LjE0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTMwLjIyNCI+R3VhcmFudGVl44CM5L+d6Ki844CNPC90ZXh0PjxsaW5lIHgxPSI5Ny44NyIgeTE9Ijc2LjI5NyIgeDI9IjMwMy4xODYiIHkyPSI3Ni4yOTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTA3Ljg3IiBjeT0iODkuOTQ1IiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMTE2Ljg3IiB5PSI5My4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEzNy4xNTYiPmNvbmNsdWRlZF9vbjogZGF0ZTwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjEwNy44NyIgY3k9IjEwNi4yNDIiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIxMTYuODciIHk9IjEwOS41ODkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEwNy4wNzEiPmluX3dyaXRpbmc6IGJvb2w8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfRklFTEQiPjxlbGxpcHNlIGN4PSIxMDcuODciIGN5PSIxMjIuNTM5IiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMTE2Ljg3IiB5PSIxMjUuODg2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMDcuMDE3Ij5pbmRpdmlkdWFsOiBib29sPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTA3Ljg3IiBjeT0iMTM4LjgzNiIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjExNi44NyIgeT0iMTQyLjE4MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTA0LjExOCI+cmV2b2x2aW5nOiBib29sPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTA3Ljg3IiBjeT0iMTU1LjEzMyIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjExNi44NyIgeT0iMTU4LjQ3OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTY5LjA4Ij5tYXhfYW1vdW50OiBpbnQgfCBOb25lPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTA3Ljg3IiBjeT0iMTcxLjQzIiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMTE2Ljg3IiB5PSIxNzQuNzc2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzYuOTk5Ij5idXNpbmVzc19sb2FuOiBib29sPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMTA3Ljg3IiBjeT0iMTg3LjcyNyIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjExNi44NyIgeT0iMTkxLjA3MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTgxLjMxNiI+bm90YXJpemVkX29uOiBkYXRlIHwgTm9uZTwvdGV4dD48L2c+PCEtLWNsYXNzIEd1YXJhbnRlZUtpbmQtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJHdWFyYW50ZWVLaW5kIiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iMTIiPjxyZWN0IHg9IjciIHk9IjI5MS42NzciIHdpZHRoPSIyMzUuMDU0IiBoZWlnaHQ9IjcyLjU5NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PGVsbGlwc2UgY3g9IjIyIiBjeT0iMzA3LjY3NyIgcng9IjExIiByeT0iMTEiIGZpbGw9IiNFQjkzN0YiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cGF0aCBkPSJNMjYuMTA5LDMxMy42NzcgTDE4LjM5MSwzMTMuNjc3IEwxOC4zOTEsMzAxLjI4NiBMMjYuMTA5LDMwMS4yODYgTDI2LjEwOSwzMDMuNDQzIEwyMC44NDQsMzAzLjQ0MyBMMjAuODQ0LDMwNi4xMTQgTDI1LjYwOSwzMDYuMTE0IEwyNS42MDksMzA4LjI3MSBMMjAuODQ0LDMwOC4yNzEgTDIwLjg0NCwzMTEuNTIxIEwyNi4xMDksMzExLjUyMSBMMjYuMTA5LDMxMy42NzcgWiAiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSIzNiIgeT0iMzEyLjUyNCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjAzLjA1NCI+R3VhcmFudGVlS2luZOOAjOS/neiovOOBrueorumhnuOAjTwvdGV4dD48bGluZSB4MT0iOCIgeTE9IjMyMy42NzciIHgyPSIyNDEuMDU0IiB5Mj0iMzIzLjY3NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMTMiIHk9IjM0MC42NzIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyOS45ODUiPk9SRElOQVJZ44CM5L+d6Ki844CNPC90ZXh0Pjx0ZXh0IHg9IjEzIiB5PSIzNTYuOTY5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjIuMzAxIj5KT0lOVOOAjOmAo+W4r+S/neiovOOAjTwvdGV4dD48L2c+PCEtLWNsYXNzIENsYWltLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iQ2xhaW0iIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSIxNiI+PHJlY3QgeD0iMjc2LjY0IiB5PSIyNzUuMzc3IiB3aWR0aD0iMTY5Ljc3MSIgaGVpZ2h0PSIxMDUuMTg4IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48ZWxsaXBzZSBjeD0iMjkxLjY0IiBjeT0iMjkxLjM3NyIgcng9IjExIiByeT0iMTEiIGZpbGw9IiNBREQxQjIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48cGF0aCBkPSJNMjk0LjYwOSwyOTcuMDE4IFEyOTQuMDMxLDI5Ny4zMTQgMjkzLjM5LDI5Ny40NTUgUTI5Mi43NDksMjk3LjYxMSAyOTIuMDQ2LDI5Ny42MTEgUTI4OS41NDYsMjk3LjYxMSAyODguMjE4LDI5NS45NzEgUTI4Ni45MDYsMjk0LjMxNCAyODYuOTA2LDI5MS4xODkgUTI4Ni45MDYsMjg4LjA2NCAyODguMjE4LDI4Ni40MDggUTI4OS41NDYsMjg0Ljc1MiAyOTIuMDQ2LDI4NC43NTIgUTI5Mi43NDksMjg0Ljc1MiAyOTMuMzksMjg0LjkwOCBRMjk0LjA0NiwyODUuMDY0IDI5NC42MDksMjg1LjM2MSBMMjk0LjYwOSwyODguMDggUTI5My45ODQsMjg3LjUwMiAyOTMuMzksMjg3LjIzNiBRMjkyLjc5NiwyODYuOTU1IDI5Mi4xNzEsMjg2Ljk1NSBRMjkwLjgyOCwyODYuOTU1IDI5MC4xNCwyODguMDMzIFEyODkuNDUzLDI4OS4wOTYgMjg5LjQ1MywyOTEuMTg5IFEyODkuNDUzLDI5My4yODMgMjkwLjE0LDI5NC4zNjEgUTI5MC44MjgsMjk1LjQyNCAyOTIuMTcxLDI5NS40MjQgUTI5Mi43OTYsMjk1LjQyNCAyOTMuMzksMjk1LjE1OCBRMjkzLjk4NCwyOTQuODc3IDI5NC42MDksMjk0LjI5OSBMMjk0LjYwOSwyOTcuMDE4IFogIiBmaWxsPSIjMDAwIi8+PHRleHQgeD0iMzA1LjY0IiB5PSIyOTYuMjI0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzcuNzcxIj5DbGFpbeOAjOmHkemKreOBruWCteaoqeOAjTwvdGV4dD48bGluZSB4MT0iMjc3LjY0IiB5MT0iMzA3LjM3NyIgeDI9IjQ0NS40MTEiIHkyPSIzMDcuMzc3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjI4Ny42NCIgY3k9IjMyMS4wMjUiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyOTYuNjQiIHk9IjMyNC4zNzIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjgyLjM1OSI+Y3JlZGl0b3I6IHN0cjwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IlBVQkxJQ19GSUVMRCI+PGVsbGlwc2UgY3g9IjI4Ny42NCIgY3k9IjMzNy4zMjIiIHJ4PSIzIiByeT0iMyIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMDM4MDQ4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyOTYuNjQiIHk9IjM0MC42NjkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjczLjkwMyI+ZGVidG9yOiBzdHI8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJQVUJMSUNfRklFTEQiPjxlbGxpcHNlIGN4PSIyODcuNjQiIGN5PSIzNTMuNjE5IiByeD0iMyIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzAzODA0ODtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjk2LjY0IiB5PSIzNTYuOTY2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4MS40MzciPmFtb3VudDogaW50PC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iUFVCTElDX0ZJRUxEIj48ZWxsaXBzZSBjeD0iMjg3LjY0IiBjeT0iMzY5LjkxNiIgcng9IjMiIHJ5PSIzIiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMwMzgwNDg7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI5Ni42NCIgeT0iMzczLjI2MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTEuNTQ3Ij5kdWVfb246IGRhdGU8L3RleHQ+PC9nPjwhLS1jbGFzcyBDbGFpbU9yaWdpbi0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9IkNsYWltT3JpZ2luIiBpZD0iZW50MDAwNCIgZGF0YS1zb3VyY2UtbGluZT0iMjIiPjxyZWN0IHg9IjIxMS40NiIgeT0iNDU3LjU2NyIgd2lkdGg9IjMwMC4xNDEiIGhlaWdodD0iODguODkxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48ZWxsaXBzZSBjeD0iMjQ3LjE4NSIgY3k9IjQ3My41NjciIHJ4PSIxMSIgcnk9IjExIiBmaWxsPSIjRUI5MzdGIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHBhdGggZD0iTTI1MS4yOTQsNDc5LjU2NyBMMjQzLjU3Niw0NzkuNTY3IEwyNDMuNTc2LDQ2Ny4xNzYgTDI1MS4yOTQsNDY3LjE3NiBMMjUxLjI5NCw0NjkuMzMzIEwyNDYuMDI5LDQ2OS4zMzMgTDI0Ni4wMjksNDcyLjAwNCBMMjUwLjc5NCw0NzIuMDA0IEwyNTAuNzk0LDQ3NC4xNjEgTDI0Ni4wMjksNDc0LjE2MSBMMjQ2LjAyOSw0NzcuNDExIEwyNTEuMjk0LDQ3Ny40MTEgTDI1MS4yOTQsNDc5LjU2NyBaICIgZmlsbD0iIzAwMCIvPjx0ZXh0IHg9IjI2NS43OTEiIHk9IjQ3OC40MTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIyMi4wODUiPkNsYWltT3JpZ2lu44CM5YK15qip44GM55Sf44GY44Gf5Y6f5Zug44CNPC90ZXh0PjxsaW5lIHgxPSIyMTIuNDYiIHkxPSI0ODkuNTY3IiB4Mj0iNTEwLjYwMSIgeTI9IjQ4OS41NjciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjIxNy40NiIgeT0iNTA2LjU2MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTMzLjQ1MSI+Q09OVFJBQ1TjgIzlpZHntITjgI08L3RleHQ+PHRleHQgeD0iMjE3LjQ2IiB5PSI1MjIuODU5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyNzYuNDkyIj5NQUxJQ0lPVVNfVE9SVOOAjOaCquaEj+OBq+OCiOOCi+S4jeazleihjOeCuuOAjTwvdGV4dD48dGV4dCB4PSIyMTcuNDYiIHk9IjUzOS4xNTYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjI4OC4xNDEiPkJPRElMWV9JTkpVUlnjgIzkurrjga7nlJ/lkb3lj4jjga/ouqvkvZPjga7kvrXlrrPjgI08L3RleHQ+PC9nPjwhLS1saW5rIEd1YXJhbnRlZSB0byBHdWFyYW50ZWVLaW5kLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDIiIGlkPSJsbms1IiBkYXRhLXNvdXJjZS1saW5lPSIyNyIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0xNzIuMTIsMTk4LjgyNyBDMTYwLjM2LDIzMC40OTcgMTQ5LjAyLDI2MS4wMiAxMzkuNTYsMjg2LjUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJHdWFyYW50ZWUtdG8tR3VhcmFudGVlS2luZCIgY29kZUxpbmU9IjI3Ii8+PHBvbHlnb24gcG9pbnRzPSIxMzcuODIsMjkxLjE4NywxNDQuNzAyLDI4NC4xNDIsMTM5LjU2LDI4Ni41LDEzNy4yMDMsMjgxLjM1NywxMzcuODIsMjkxLjE4NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIxNjEuMjUiIHk9IjI0MS40NDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjI3LjYzMSI+a2luZDwvdGV4dD48dGV4dCB4PSIxMzEuNDQxIiB5PSIyODAuNjUzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIj4xPC90ZXh0PjwvZz48IS0tbGluayBHdWFyYW50ZWUgdG8gQ2xhaW0tLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMyIgaWQ9ImxuazYiIGRhdGEtc291cmNlLWxpbmU9IjI4IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTI2MC43MSwxOTguODI3IEMyODAuNzEsMjI0LjI1NyAyOTkuNDE4LDI0OC4wMzcgMzE3LjYwOCwyNzEuMTU3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iR3VhcmFudGVlLXRvLUNsYWltIiBjb2RlTGluZT0iMjgiLz48cG9seWdvbiBwb2ludHM9IjMyMC43LDI3NS4wODcsMzE4LjI3OSwyNjUuNTQsMzE3LjYwOCwyNzEuMTU3LDMxMS45OTEsMjcwLjQ4NywzMjAuNywyNzUuMDg3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjI5Ni40NSIgeT0iMjQxLjQ0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNTYuMDM3Ij5wcmluY2lwYWw8L3RleHQ+PHRleHQgeD0iMzA2Ljk3NCIgeT0iMjY0LjQyNiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyI+MTwvdGV4dD48L2c+PCEtLWxpbmsgQ2xhaW0gdG8gQ2xhaW1PcmlnaW4tLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazciIGRhdGEtc291cmNlLWxpbmU9IjI5IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTM2MS41MywzODEuMDU3IEMzNjEuNTMsNDA1LjM4NyAzNjEuNTMsNDI5LjAyNyAzNjEuNTMsNDUyLjIxNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9IkNsYWltLXRvLUNsYWltT3JpZ2luIiBjb2RlTGluZT0iMjkiLz48cG9seWdvbiBwb2ludHM9IjM2MS41Myw0NTcuMjE3LDM2NS41Myw0NDguMjE3LDM2MS41Myw0NTIuMjE3LDM1Ny41Myw0NDguMjE3LDM2MS41Myw0NTcuMjE3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjM2Mi41MyIgeT0iNDIzLjYzNCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMzcuMDEzIj5vcmlnaW48L3RleHQ+PHRleHQgeD0iMzUyLjk2MiIgeT0iNDQ2LjYxMyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyI+MTwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgUlBCRFFqajA1OE50VWVnQmpvTUJ4OGVNMVRVMWVaSUxtN0tNTU9jbkRRSDNmMWFwNmhjXzBLaTR3aFBFV2NhQVhQOHdlSEpTRWRLTVFJME9mdHFPTVBRem9ZanFQRmI3UVJsSXBCYmR4azV5STExWE9uWi1GWHZ0MWc3VllPQkJLVVZScFEwSGR2dDF3YnM4a29TdFdwVkE0czlYbTR2TEYwUzdFc05DTlFMWTh6VTV0MENGU0tHNW5jNnpFVGpJdHl5MVNjNG5XUFZBN1FXbU1oNHoycmljZW9mT0k2MGY0Y2UtdktHR2tncjJjSjV4QWJjYUhZbUZzR2s5dW5ncFFyY0pXdndQbzY0VTVRZnk4RTBMdzhtYzJ5a1VJb1hzTlREY1kyeGliMGQ0b09qQ3pscDVoZUFmdnNIUUY5SnZvb1AtQi14cTlnVVZfd2NLczZHamV4WWN3VmRZTGhReGljdmVVYWFnYV9nTndFZnlnVV9FYUhMaUg5cDR5QmVyVVZqM1hnSkd2bzdKU1NnQ091aThuYkxtMVBUdDJ2U3BqbW8wUEVSWDlUYnZoVWFnV3ZEakdjTlVCQ1BsbmFWanFGeU8ta3RlZTFyekVoYUxkQmZiVkM3R0l5THk4TWFJVk10NUZfVUkzZV9vNnJmMUNwT1Zjb01aYzhuNm1WVkh0YzdlVHlFVzRHUmxYYlZ4ZXVpRnV6RGM3RkdKX3RyWkpUbE9DWkx6VkpFYnJFeWRLOF9RS1Vpd0VjbzRfbGN1dG5yVWx2Vll5RFRickJqOEdJcl9kUE1MVXYxUnBWcjVOZUtULVZjRkJNTWRHZktKTVk1TFAya2ZTY2ktZ3dXMmNueC0wMDAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<!-- diagram: ch18-contract-tables -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjMwOHB4O2hlaWdodDo3NTJweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iMzA4cHgiIGhlaWdodD0iNzUycHgiIHZpZXdCb3g9IjAgMCAzMDggNzUyIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjEwIiB5PSIyMi45OTUiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjI4MS4yMjkiIGZvbnQtd2VpZ2h0PSI3MDAiPuWPluW8leWFiOODu+Wlkee0hOODu+WCteaoqeODu+S/neiovOOBruihqO+8iOesrCAxOCDnq6DvvIk8L3RleHQ+PC9nPjwhLS1jbGFzcyBjb3VudGVycGFydHktLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJjb3VudGVycGFydHkiIGlkPSJlbnQwMDAxIiBkYXRhLXNvdXJjZS1saW5lPSIzIj48cmVjdCB4PSI2Ni42NzkiIHk9IjQ0LjI5NyIgd2lkdGg9IjE2Ni44NjMiIGhlaWdodD0iNzQuODkxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI2OS42NzkiIHk9IjYyLjI5MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTYwLjg2MyI+Y291bnRlcnBhcnR544CM5Y+W5byV5YWI44CNPC90ZXh0PjxsaW5lIHgxPSI2Ny42NzkiIHkxPSI3MC41OTQiIHgyPSIyMzIuNTQyIiB5Mj0iNzAuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9Ijc3LjY3OSIgY3k9Ijg0LjI0MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9Ijg2LjY3OSIgeT0iODcuNTg5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjcuMDE5Ij5pZCA6IElOVEVHRVIgwqtQS8K7PC90ZXh0PjxsaW5lIHgxPSI2Ny42NzkiIHkxPSI5NC44OTEiIHgyPSIyMzIuNTQyIiB5Mj0iOTQuODkxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI3Ny42NzkiIGN5PSIxMDguNTM5IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iODYuNjc5IiB5PSIxMTEuODg2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4Mi45MiI+Y29kZSA6IFRFWFQ8L3RleHQ+PC9nPjwhLS1jbGFzcyBjb250cmFjdC0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9ImNvbnRyYWN0IiBpZD0iZW50MDAwMiIgZGF0YS1zb3VyY2UtbGluZT0iOCI+PHJlY3QgeD0iMjQuODY5IiB5PSIxOTYuMTg3IiB3aWR0aD0iMjUwLjQ5MiIgaGVpZ2h0PSIxMDcuNDg0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI5My4wNDIiIHk9IjIxNC4xODIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjExNC4xNDYiPmNvbnRyYWN044CM5aWR57SE44CNPC90ZXh0PjxsaW5lIHgxPSIyNS44NjkiIHkxPSIyMjIuNDg0IiB4Mj0iMjc0LjM2MSIgeTI9IjIyMi40ODQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMzUuODY5IiBjeT0iMjM2LjEzMiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjQ0Ljg2OSIgeT0iMjM5LjQ3OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTI3LjAxOSI+aWQgOiBJTlRFR0VSIMKrUEvCuzwvdGV4dD48bGluZSB4MT0iMjUuODY5IiB5MT0iMjQ2Ljc4MSIgeDI9IjI3NC4zNjEiIHkyPSIyNDYuNzgxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIzNS44NjkiIGN5PSIyNjAuNDI5IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNDQuODY5IiB5PSIyNjMuNzc2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyMjQuNDkyIj5jb3VudGVycGFydHlfaWQgOiBJTlRFR0VSIMKrRkvCuzwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjM1Ljg2OSIgY3k9IjI3Ni43MjYiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI0NC44NjkiIHk9IjI4MC4wNzMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE0NS41NzgiPmNvbnRyYWN0X3R5cGUgOiBURVhUPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMzUuODY5IiBjeT0iMjkzLjAyMyIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjQ0Ljg2OSIgeT0iMjk2LjM2OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTQ1LjU3OCI+Y29uY2x1ZGVkX29uIDogVEVYVDwvdGV4dD48L2c+PCEtLWNsYXNzIGNsYWltLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iY2xhaW0iIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSIxNSI+PHJlY3QgeD0iNDEuMjI5IiB5PSIzODAuNjY3IiB3aWR0aD0iMjE3Ljc3NSIgaGVpZ2h0PSIxMjMuNzgxIiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI4Mi4yNyIgeT0iMzk4LjY2MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTM1LjY5MyI+Y2xhaW3jgIzlgrXmqKnjgajlgrXli5njgI08L3RleHQ+PGxpbmUgeDE9IjQyLjIyOSIgeTE9IjQwNi45NjQiIHgyPSIyNTguMDA0IiB5Mj0iNDA2Ljk2NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI1Mi4yMjkiIGN5PSI0MjAuNjEyIiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNjEuMjI5IiB5PSI0MjMuOTU5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjcuMDE5Ij5pZCA6IElOVEVHRVIgwqtQS8K7PC90ZXh0PjxsaW5lIHgxPSI0Mi4yMjkiIHkxPSI0MzEuMjYxIiB4Mj0iMjU4LjAwNCIgeTI9IjQzMS4yNjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjUyLjIyOSIgY3k9IjQ0NC45MDkiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI2MS4yMjkiIHk9IjQ0OC4yNTYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE5MS43NzUiPmNvbnRyYWN0X2lkIDogSU5URUdFUiDCq0ZLwrs8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI1Mi4yMjkiIGN5PSI0NjEuMjA2IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNjEuMjI5IiB5PSI0NjQuNTUzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMTAuODE3Ij5kaXJlY3Rpb24gOiBURVhUPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iNTIuMjI5IiBjeT0iNDc3LjUwMyIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjYxLjIyOSIgeT0iNDgwLjg0OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTI5LjA1NiI+YW1vdW50IDogSU5URUdFUjwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjUyLjIyOSIgY3k9IjQ5My44IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNjEuMjI5IiB5PSI0OTcuMTQ2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5OS45NjkiPmR1ZV9vbiA6IFRFWFQ8L3RleHQ+PC9nPjwhLS1jbGFzcyBndWFyYW50ZWUtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJndWFyYW50ZWUiIGlkPSJlbnQwMDA0IiBkYXRhLXNvdXJjZS1saW5lPSIyMyI+PHJlY3QgeD0iNTEuNDQ5IiB5PSI1ODEuNDQ3IiB3aWR0aD0iMTk3LjMyMiIgaGVpZ2h0PSIxNTYuMzc1IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI4NS45NzgiIHk9IjU5OS40NDIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyOC4yNjIiPmd1YXJhbnRlZeOAjOS/neiovOOAjTwvdGV4dD48bGluZSB4MT0iNTIuNDQ5IiB5MT0iNjA3Ljc0NCIgeDI9IjI0Ny43NzEiIHkyPSI2MDcuNzQ0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjYyLjQ0OSIgY3k9IjYyMS4zOTIiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI3MS40NDkiIHk9IjYyNC43MzkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyNy4wMTkiPmlkIDogSU5URUdFUiDCq1BLwrs8L3RleHQ+PGxpbmUgeDE9IjUyLjQ0OSIgeTE9IjYzMi4wNDEiIHgyPSIyNDcuNzcxIiB5Mj0iNjMyLjA0MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iNjIuNDQ5IiBjeT0iNjQ1LjY4OSIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjcxLjQ0OSIgeT0iNjQ5LjAzNiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTcxLjMyMiI+Y2xhaW1faWQgOiBJTlRFR0VSIMKrRkvCuzwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjYyLjQ0OSIgY3k9IjY2MS45ODYiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSI3MS40NDkiIHk9IjY2NS4zMzMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjExOC41MTUiPmd1YXJhbnRvciA6IFRFWFQ8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI2Mi40NDkiIGN5PSI2NzguMjgzIiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNzEuNDQ5IiB5PSI2ODEuNjI5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI3OC45MTQiPmtpbmQgOiBURVhUPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iNjIuNDQ5IiBjeT0iNjk0LjU4IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNzEuNDQ5IiB5PSI2OTcuOTI2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNDIuOTgiPmluZGl2aWR1YWwgOiBJTlRFR0VSPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iNjIuNDQ5IiBjeT0iNzEwLjg3NyIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjcxLjQ0OSIgeT0iNzE0LjIyMyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTQwLjA4MiI+cmV2b2x2aW5nIDogSU5URUdFUjwvdGV4dD48dGV4dCB4PSI3MS40NDkiIHk9IjczMC41MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTY2LjU1OCI+bWF4X2Ftb3VudCA6IElOVEVHRVI8L3RleHQ+PC9nPjwhLS1saW5rIGNvdW50ZXJwYXJ0eSB0byBjb250cmFjdC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rNSIgZGF0YS1zb3VyY2UtbGluZT0iMzMiIGRhdGEtbGluay10eXBlPSJjcm93Zm9vdCI+PHBhdGggZD0iTTE1MC4xMTksMTI3LjYyNyBDMTUwLjExOSwxNDkuOTk3IDE1MC4xMTksMTUyLjkyNyAxNTAuMTE5LDE3Ny43NTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJjb3VudGVycGFydHktY29udHJhY3QiIGNvZGVMaW5lPSIzMyIvPjxsaW5lIHgxPSIxNDYuMTE5IiB5MT0iMTIzLjYyNyIgeDI9IjE1NC4xMTkiIHkyPSIxMjMuNjI3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE0Ni4xMTkiIHkxPSIxMjYuNjI3IiB4Mj0iMTU0LjExOSIgeTI9IjEyNi42MjciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTUwLjExOSIgeTE9IjEyNy42MjciIHgyPSIxNTAuMTE5IiB5Mj0iMTE5LjYyNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxNTAuMTE5IiB5MT0iMTg3Ljc1NyIgeDI9IjE1Ni4xMTkiIHkyPSIxOTUuNzU3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE1MC4xMTkiIHkxPSIxODcuNzU3IiB4Mj0iMTQ0LjExOSIgeTI9IjE5NS43NTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTUwLjExOSIgeTE9IjE4Ny43NTciIHgyPSIxNTAuMTE5IiB5Mj0iMTk1Ljc1NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxlbGxpcHNlIGN4PSIxNTAuMTE5IiBjeT0iMTgxLjc1NyIgcng9IjQiIHJ5PSI0IiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgeD0iMTUxLjExOSIgeT0iMTYyLjI1NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMTAyLjczNyI+Y291bnRlcnBhcnR5X2lkPC90ZXh0PjwvZz48IS0tbGluayBjb250cmFjdCB0byBjbGFpbS0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAyIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rNiIgZGF0YS1zb3VyY2UtbGluZT0iMzQiIGRhdGEtbGluay10eXBlPSJjcm93Zm9vdCI+PHBhdGggZD0iTTE1MC4xMTksMzEyLjAyNyBDMTUwLjExOSwzMzUuNzE3IDE1MC4xMTksMzM3Ljc1NyAxNTAuMTE5LDM2Mi4zMjciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJjb250cmFjdC1jbGFpbSIgY29kZUxpbmU9IjM0Ii8+PGxpbmUgeDE9IjE0Ni4xMTkiIHkxPSIzMDguMDI3IiB4Mj0iMTU0LjExOSIgeTI9IjMwOC4wMjciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTQ2LjExOSIgeTE9IjMxMS4wMjciIHgyPSIxNTQuMTE5IiB5Mj0iMzExLjAyNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxNTAuMTE5IiB5MT0iMzEyLjAyNyIgeDI9IjE1MC4xMTkiIHkyPSIzMDQuMDI3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE1MC4xMTkiIHkxPSIzNzIuMzI3IiB4Mj0iMTU2LjExOSIgeTI9IjM4MC4zMjciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTUwLjExOSIgeTE9IjM3Mi4zMjciIHgyPSIxNDQuMTE5IiB5Mj0iMzgwLjMyNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxNTAuMTE5IiB5MT0iMzcyLjMyNyIgeDI9IjE1MC4xMTkiIHkyPSIzODAuMzI3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGVsbGlwc2UgY3g9IjE1MC4xMTkiIGN5PSIzNjYuMzI3IiByeD0iNCIgcnk9IjQiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSIxNTEuMTE5IiB5PSIzNDYuNzM0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI3Mi4zNTciPmNvbnRyYWN0X2lkPC90ZXh0PjwvZz48IS0tbGluayBjbGFpbSB0byBndWFyYW50ZWUtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMyIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazciIGRhdGEtc291cmNlLWxpbmU9IjM1IiBkYXRhLWxpbmstdHlwZT0iY3Jvd2Zvb3QiPjxwYXRoIGQ9Ik0xNTAuMTE5LDUxMi45MDcgQzE1MC4xMTksNTM2LjYxNyAxNTAuMTE5LDUzOC4wMzcgMTUwLjExOSw1NjMuMDg3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0iY2xhaW0tZ3VhcmFudGVlIiBjb2RlTGluZT0iMzUiLz48bGluZSB4MT0iMTQ2LjExOSIgeTE9IjUwOC45MDciIHgyPSIxNTQuMTE5IiB5Mj0iNTA4LjkwNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxNDYuMTE5IiB5MT0iNTExLjkwNyIgeDI9IjE1NC4xMTkiIHkyPSI1MTEuOTA3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE1MC4xMTkiIHkxPSI1MTIuOTA3IiB4Mj0iMTUwLjExOSIgeTI9IjUwNC45MDciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTUwLjExOSIgeTE9IjU3My4wODciIHgyPSIxNTYuMTE5IiB5Mj0iNTgxLjA4NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxNTAuMTE5IiB5MT0iNTczLjA4NyIgeDI9IjE0NC4xMTkiIHkyPSI1ODEuMDg3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE1MC4xMTkiIHkxPSI1NzMuMDg3IiB4Mj0iMTUwLjExOSIgeTI9IjU4MS4wODciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48ZWxsaXBzZSBjeD0iMTUwLjExOSIgY3k9IjU2Ny4wODciIHJ4PSI0IiByeT0iNCIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjx0ZXh0IHg9IjE1MS4xMTkiIHk9IjU0Ny41MTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjUzLjM2NSI+Y2xhaW1faWQ8L3RleHQ+PC9nPjw/cGxhbnR1bWwtc3JjIFhQQkZJV0NuNENSbFVPaEdPczRGdGNHZmxMS0hHS0h3eUJRNDlESldUaFY0eDY5ZjJ3cl9lQThZN1hHeTI3ZUdMWW9VekVJMjNyRk56alBOQ0Vja29SUE1VZmxDRHRwcGN2YTg5Ym1BYXdsUjlCdjlKbGwzdXVfYXdOaHFUZ0EyZV9WbHc1YTZOdl90dW9XVXpieDdaejRheGV5NjB4WW8yYVNsM3ZGdTNFbW5HWTVjN0JpS0s0eW1xT0c1eDBVVWVCbzFrNldFa25WNmxOalBXRVcwdmROTzBhTjgyQkpYbmJRcmlieFBXUU5JemNRdjMybkIyallOeFpRaUxkUWhlOUZwem1IN00yWmxiNU9SZnk4b0t6RlVjUWpRS3JMNVJVSThQYUMzSkRGTzNHV2Jaa3lqbTc4SGdva2NUNzZ6STBSOS1QczZLXzhvaWdwak9ZaDJFQ00yY1R2NVlFZmc2NUVpZ1dBdzRBeU04OHhhdTVHWVBZVkRvQklvWDR1RHkwelFQazVwV3hSRkY2OVV5aTUySFdCYXBpMW82bGZrb0JuUUJiajdYeXdWa0pmV3ZqVXFzdlJianlwMXhWY2gwWXR6YmF4TlItVHQzRDlTTGMyc09FakhWbTAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<p>見比べる観点です。</p>
+<ul>
+<li><strong>クラス図は片方向、ER 図は両方向</strong>: クラス図では、保証が債権を指す矢印（<code>1</code>）だけがあります。債権は、自分の保証を知りません。ER 図では、外部キーの線に、両端の多重度（債権側 <code>||</code> = ちょうど 1、保証側 <code>o{</code> = 0 以上）が付きます。表は、どちら向きにも <code>JOIN</code> で辿れるからです</li>
+<li><strong>保証人は、クラスではなく文字列</strong>: 表の <code>guarantor</code> は、保証人の記号（<code>P1</code>・<code>B1</code>）です。保証人の表を作ると、1 人が複数の債権を保証する多重度（保証人 1 対 保証 多）を描けます。練習問題で扱います</li>
+<li><strong>種類の値の置き場所が違う</strong>: クラス図の <code>GuaranteeKind</code> は列挙型で、ER 図の <code>kind</code> は <code>TEXT</code> の列（<code>CHECK</code> つき）です。抗弁の有無は、表には列がありません。種類から導けるので、ドメインモデルにだけ置きます</li>
+</ul>
+<h2 id="187">18.7 規則で言うと<a class="headerlink" href="#187" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>分類の軸は、列挙型の値の属性にする。</strong> 軸で分けるときは、軸を関数として渡す</li>
+<li><strong>関連の多重度は、参照する側から書く。</strong> 保証は債権を 1 つ参照し、債権は保証を参照しない。表では、参照する側に外部キーを置く</li>
+<li><strong>導ける値は持たない。</strong> 保証人の負う額は、主たる債務の残高と極度額から計算する</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">モデルの違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有償と双務</td>
+<td style="text-align: left;">2 つの別の軸です。典型契約の特約のない形では、双務契約はすべて有償ですが、利息付きの消費貸借のように、有償で片務の契約もあります</td>
+</tr>
+<tr>
+<td style="text-align: left;">請負と委任</td>
+<td style="text-align: left;">責任の対象の値の違いです。請負は仕事の完成、委任は善良な管理者の注意です</td>
+</tr>
+<tr>
+<td style="text-align: left;">保証と連帯保証</td>
+<td style="text-align: left;">種類の属性（抗弁の有無）の違いです。債権との多重度は同じです</td>
+</tr>
+<tr>
+<td style="text-align: left;">自働債権と受働債権</td>
+<td style="text-align: left;">相殺の関数の引数の位置の違いです。弁済期を問うのは自働債権、原因（不法行為）を問うのは受働債権です</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: 分類は特約のない形で行い、学説で分かれる分類は、この記事の分類です。書面による消費貸借（諾成）、売買の予約、混合契約・非典型契約（秘密保持契約・フランチャイズ契約など）は扱いません。相殺の禁止のうち、差押えを受けた債権や、当事者の意思表示による禁止は扱いません。保証のうち、随伴性、保証人の求償、分別の利益、共同保証、物上保証（自分の財産を担保に出すが、債務は負わない）、担保物権、主たる債務者の情報提供義務、公正証書が要らない保証人（第 465 条の 9）、根保証の元本の確定は扱いません。</p>
+<h2 id="188">18.8 練習問題<a class="headerlink" href="#188" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、要物契約と、片務契約をすべて書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">2 つの軸を組み合わせて分ける <code>by_axes(first, second)</code> を、テストから書いてください。キーは 2 つの値の組です</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">第 13 章の種類株式の内容（9 つ）は <code>CHECK (feature IN (...))</code> を手で書きました。この章は列挙型から作りました。それぞれの利点を 1 つずつ挙げてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">図</td>
+<td style="text-align: left;">保証人の表 <code>guarantor</code>（記号と、個人か法人か）を足し、<code>guarantee</code> から外部キーで指す ER 図を描いてください。保証人と保証の多重度を書きます</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: 要物契約は消費貸借です。片務契約は、贈与・消費貸借・使用貸借・委任・寄託・終身定期金です（特約のない形）。</p>
+<p><strong>生成</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter18.contract_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContractType</span><span class="p">,</span> <span class="n">Onerosity</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">by_axes</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">W</span><span class="p">](</span>
+    <span class="n">first</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ContractType</span><span class="p">],</span> <span class="n">V</span><span class="p">],</span> <span class="n">second</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ContractType</span><span class="p">],</span> <span class="n">W</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">W</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">ContractType</span><span class="p">]]:</span>
+    <span class="n">groups</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">V</span><span class="p">,</span> <span class="n">W</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">ContractType</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">contract_type</span> <span class="ow">in</span> <span class="n">ContractType</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">first</span><span class="p">(</span><span class="n">contract_type</span><span class="p">),</span> <span class="n">second</span><span class="p">(</span><span class="n">contract_type</span><span class="p">))</span>
+        <span class="n">groups</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">contract_type</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">groups</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_無償で要物の契約は消費貸借だけ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="n">by_axes</span><span class="p">(</span><span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">onerosity</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">consensual</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">groups</span><span class="p">[(</span><span class="n">Onerosity</span><span class="o">.</span><span class="n">GRATUITOUS</span><span class="p">,</span> <span class="kc">False</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span>
+        <span class="n">ContractType</span><span class="o">.</span><span class="n">LOAN_FOR_CONSUMPTION</span>
+    <span class="p">]</span>
+</code></pre></div>
+<p><strong>交互</strong>: 手で書くと、表の定義だけを読んで値が分かります（Python を読まなくてよい）。列挙型から作ると、値をコードと表に二重に書かないので、食い違いません。</p>
+<p><strong>図</strong>:</p>
+<p><!-- diagram: manual -->
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjI1MHB4O2hlaWdodDoyOTdweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iMjUwcHgiIGhlaWdodD0iMjk3cHgiIHZpZXdCb3g9IjAgMCAyNTAgMjk3IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48IS0tY2xhc3MgZ3VhcmFudG9yLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0iZ3VhcmFudG9yIiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iMiI+PHJlY3QgeD0iMzciIHk9IjciIHdpZHRoPSIxNjguOTgiIGhlaWdodD0iOTEuMTg4IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI1MS44MTIiIHk9IjI0Ljk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTM5LjM1NyI+Z3VhcmFudG9y44CM5L+d6Ki85Lq644CNPC90ZXh0PjxsaW5lIHgxPSIzOCIgeTE9IjMzLjI5NyIgeDI9IjIwNC45OCIgeTI9IjMzLjI5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI0OCIgY3k9IjQ2Ljk0NSIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjU3IiB5PSI1MC4yOTIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyNy4wMTkiPmlkIDogSU5URUdFUiDCq1BLwrs8L3RleHQ+PGxpbmUgeDE9IjM4IiB5MT0iNTcuNTk0IiB4Mj0iMjA0Ljk4IiB5Mj0iNTcuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSI0OCIgY3k9IjcxLjI0MiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjU3IiB5PSI3NC41ODkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjgyLjkyIj5jb2RlIDogVEVYVDwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjQ4IiBjeT0iODcuNTM5IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iNTciIHk9IjkwLjg4NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTQyLjk4Ij5pbmRpdmlkdWFsIDogSU5URUdFUjwvdGV4dD48L2c+PCEtLWNsYXNzIGd1YXJhbnRlZS0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Imd1YXJhbnRlZSIgaWQ9ImVudDAwMDIiIGRhdGEtc291cmNlLWxpbmU9IjgiPjxyZWN0IHg9IjciIHk9IjE3NS4xOSIgd2lkdGg9IjIyOC45ODYiIGhlaWdodD0iMTA3LjQ4NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iNTcuMzYyIiB5PSIxOTMuMTg1IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjguMjYyIj5ndWFyYW50ZWXjgIzkv53oqLzjgI08L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSIyMDEuNDg3IiB4Mj0iMjM0Ljk4NiIgeTI9IjIwMS40ODciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIyMTUuMTM1IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjIxOC40ODIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyNy4wMTkiPmlkIDogSU5URUdFUiDCq1BLwrs8L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSIyMjUuNzg0IiB4Mj0iMjM0Ljk4NiIgeTI9IjIyNS43ODQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjE4IiBjeT0iMjM5LjQzMiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjI3IiB5PSIyNDIuNzc5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxNzEuMzIyIj5jbGFpbV9pZCA6IElOVEVHRVIgwqtGS8K7PC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIyNTUuNzI5IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjI1OS4wNzYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjIwMi45ODYiPmd1YXJhbnRvcl9pZCA6IElOVEVHRVIgwqtGS8K7PC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTgiIGN5PSIyNzIuMDI2IiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMjciIHk9IjI3NS4zNzMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijc4LjkxNCI+a2luZCA6IFRFWFQ8L3RleHQ+PC9nPjwhLS1saW5rIGd1YXJhbnRvciB0byBndWFyYW50ZWUtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazMiIGRhdGEtc291cmNlLWxpbmU9IjE1IiBkYXRhLWxpbmstdHlwZT0iY3Jvd2Zvb3QiPjxwYXRoIGQ9Ik0xMjEuNDksMTA2LjQ5IEMxMjEuNDksMTI5Ljc5IDEyMS40OSwxMzIuNDIgMTIxLjQ5LDE1Ni44MiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Imd1YXJhbnRvci1ndWFyYW50ZWUiIGNvZGVMaW5lPSIxNSIvPjxsaW5lIHgxPSIxMTcuNDkiIHkxPSIxMDIuNDkiIHgyPSIxMjUuNDkiIHkyPSIxMDIuNDkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTE3LjQ5IiB5MT0iMTA1LjQ5IiB4Mj0iMTI1LjQ5IiB5Mj0iMTA1LjQ5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjEyMS40OSIgeTE9IjEwNi40OSIgeDI9IjEyMS40OSIgeTI9Ijk4LjQ5IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjEyMS40OSIgeTE9IjE2Ni44MiIgeDI9IjEyNy40OSIgeTI9IjE3NC44MiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxMjEuNDkiIHkxPSIxNjYuODIiIHgyPSIxMTUuNDkiIHkyPSIxNzQuODIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTIxLjQ5IiB5MT0iMTY2LjgyIiB4Mj0iMTIxLjQ5IiB5Mj0iMTc0LjgyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGVsbGlwc2UgY3g9IjEyMS40OSIgY3k9IjE2MC44MiIgcng9IjQiIHJ5PSI0IiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgeD0iMTIyLjQ5IiB5PSIxNDEuMjU3IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI4Mi43NjciPmd1YXJhbnRvcl9pZDwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgb3lYQ0lMTDhwWW5BcGFkYklpcWhvSW9mTDUxQUJxcWlJaW1ob0l6d3REM3BQRl9TNW9sc0ZEY3J3dDUzaHY5Mk9oNDJONUFYY2FqQjhKRDVtS2gxcW9fNHJUcXJJQzc2OWkzUnBldkJMblNlYVBtRkREVEE4U0dyOFdJYUIyeWJpb21wZkpHbjF3NlNnblJUbWpIS2s4TGVqZ01jNGgwajlwNHBEbnZEc1dxYWhPTG1DMHh2UkEzWk8yd2p2Szl1aHdQNkxwVV82aWE1TFlYNjBHMDA/PjwvZz48L3N2Zz4=" class="uml" alt="uml diagram" title="" /></p>
+</details>
+<h2 id="189">18.9 振り返り・まとめ<a class="headerlink" href="#189" title="Permanent link">&para;</a></h2>
+<ul>
+<li>予想の 6 で、債権の側の多重度を <code>1</code> にしましたか。1 つの債権に保証は何個でも付けられるので、債権から見た保証は <code>0..*</code> です</li>
+</ul>
+<p>この章では、次のことをしました。</p>
+<ul>
+<li>典型契約を、列挙型の値の属性（3 つの軸）で分け、軸を関数として渡して分類した</li>
+<li>保証から債権への関連を 1 つの参照にし、附従性を残高からの計算にした</li>
+<li>個人根保証の極度額を、ドメインモデルの違反の一覧と、表の <code>CHECK</code> の両方で表した</li>
+</ul>
+<p>次の第 19 章では、債権の <strong>時効</strong> を扱います。「知った時から 5 年」「行使できる時から 10 年」の 2 つの起算点、催告と承認による完成猶予と更新を、期間の計算と境界値のテストにします。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-business-law" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
