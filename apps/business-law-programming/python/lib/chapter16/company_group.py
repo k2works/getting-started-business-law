@@ -87,6 +87,8 @@ def liability_cap(
     liability: MemberLiability, contribution: int, paid: int
 ) -> int | None:
     """会社の債務を弁済する責任の上限（無限責任は上限がない）。"""
+    if paid > contribution:
+        raise ValueError("払込み済みの額が出資の価額を超えている")
     if liability is MemberLiability.UNLIMITED:
         return None
     return contribution - paid

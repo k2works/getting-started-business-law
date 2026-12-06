@@ -397,7 +397,7 @@ class ShareholderRegister:
         return sum(h.votes for h in self.holdings)
 
     def ballots(self, present: set[str], in_favor: set[str]) -> list[Ballot]:
-        unknown = sorted(present - {h.shareholder for h in self.holdings})
+        unknown = sorted((present | in_favor) - {h.shareholder for h in self.holdings})
         if unknown:
             raise ValueError(f"名簿にない株主: {', '.join(unknown)}")
         return [
@@ -483,14 +483,14 @@ def votes_by_kind(connection: sqlite3.Connection, company_id: int) -> dict[str, 
 
 `votes_by_kind` の `shares / company.share_unit` は、SQL の整数どうしの割り算（商）で、`voting_rights` と同じ計算を SQL に書いています。集計を 1 回の問い合わせで済ませるための重複で、規則を変えるときは 2 か所を直します（第 8 章の練習問題の交互）。
 
-完成形のテストには、ここまでの 4 件に加えて、メモリのリポジトリ、名簿にない株主の出席、ない会社と株主のいない会社のテストがあります。章全体のテストは次のとおりです。
+完成形のテストには、ここまでの 4 件に加えて、メモリのリポジトリ、名簿にない株主の出席と賛成、ない会社と株主のいない会社のテストがあります。章全体のテストは次のとおりです。
 
 ```bash
 uv run pytest test/chapter09
 ```
 
 ```text
-23 passed
+24 passed
 ```
 
 ### 予想の答え合わせ

@@ -48,7 +48,8 @@ def distributable_amount(sheet: BalanceSheet) -> Decimal:
 def reserve_to_set_aside(sheet: BalanceSheet, dividend: Decimal) -> Decimal:
     """配当のときに積み立てる準備金の額（円未満は切り上げる）。"""
     tenth = (dividend * RESERVE_RATE).quantize(YEN, rounding=ROUND_UP)
-    room = sheet.capital / RESERVE_CAP_DIVISOR - sheet.reserves
+    cap = (sheet.capital / RESERVE_CAP_DIVISOR).quantize(YEN, rounding=ROUND_UP)
+    room = cap - sheet.reserves
     return max(Decimal(0), min(tenth, room))
 
 

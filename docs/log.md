@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-06
+* **Update**: 「経営法務のためのプログラミング入門」の[全体レビュー](/review/business-law-programming_review_2026-12-06.md)で後回しにした指摘のうち、コード 5 件（責任の上限・任期のうるう年・準備金の端数・名簿にない賛成者・保証の整合テスト）と記事 6 件（ドメインと表の違い・集約の約束・値オブジェクト・[読み方](/article/business-law-programming/how-to-read.md)の手順の言葉・[索引](/article/business-law-programming/index.md)の見出し・テスト名）を修正。特定商取引法・消費者契約法・製造物責任法・独占禁止法・民法・会社法の未確認の条文の多くを照合（claude-code/claude-opus-5-5）
 * **Review**: 「経営法務のためのプログラミング入門」の[全体レビュー](/review/business-law-programming_review_2026-12-06.md)を作成し、高・中の指摘を修正（決定表の空の目印と章の行数を検査に追加、時効の猶予中の承認、子会社の検索の循環、第 1 章の短縮、第 22 章と[索引](/article/business-law-programming/index.md)のパッケージ図、[読み方](/article/business-law-programming/how-to-read.md)の章の構成）。民法の未確認の条文の一部を照合（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 20 章](/article/business-law-programming/20-rule-combination-and-consumer-protection.md)〜[第 22 章](/article/business-law-programming/22-domain-and-data-model-roundtrip.md)（第 5 部: 消費者保護・相続と倒産・国際取引と連載全体のドメイン）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 17 章](/article/business-law-programming/17-guarded-state-machine-and-contract.md)〜[第 19 章](/article/business-law-programming/19-period-specification-and-limitation.md)（第 4 部: 契約の成立から解除まで・典型契約と保証・消滅時効）を作成し、索引・ナビゲーションを更新（claude-code/claude-opus-5-5）

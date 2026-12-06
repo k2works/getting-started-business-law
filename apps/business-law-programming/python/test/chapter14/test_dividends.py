@@ -105,3 +105,8 @@ def test_ない決算日はエラー() -> None:
     load_balance_sheet_sample(connection)
     with pytest.raises(LookupError, match="会社 1 の 2024-03-31 の決算はない"):
         balance_sheet_on(connection, 1, "2024-03-31")
+
+
+def test_資本金の4分の1が割り切れなければ準備金の上限を円に切り上げる() -> None:
+    odd = BalanceSheet(Decimal(10_000_002), Decimal(2_500_000), 0 * M, 0 * M, 100 * M)
+    assert reserve_to_set_aside(odd, 10 * M) == Decimal(1)

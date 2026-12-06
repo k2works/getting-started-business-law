@@ -165,3 +165,7 @@ def test_終わりが始まりより前の就任は登録できない() -> None:
         connection.execute(
             "INSERT INTO appointment VALUES (16, 1, 6, '社長', '2026-12-01', NULL)"
         )
+
+
+def test_うるう年の2月末に終わる事業年度も任期に入る() -> None:
+    assert term_end(date(2023, 2, 28), 1, fiscal_year_end_month=2) == date(2024, 2, 29)

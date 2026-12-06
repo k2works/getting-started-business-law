@@ -91,7 +91,7 @@ officer ||--o{ appointment : ?
 
 この章のモデルでは、次のように数えます。
 
-1. 選ばれた日の、任期の年数後の応当日を求める（応当日がない 2 月 29 日は、その月の末日）
+1. 選ばれた日から、任期の年数の期間が満了する日を求める（第 2 章の `expiry_date`。初日を数えないので、多くは年数後の応当日）
 2. その日までに終わる事業年度の末日のうち、最後のものを求める
 3. 任期は、その事業年度の定時株主総会が終わる時まで（総会の日は会社が決めるので、事業年度の末日を返す）
 
@@ -180,6 +180,7 @@ import calendar
 from datetime import date
 from enum import Enum
 
+from lib.chapter02.term import expiry_date
 
 MAX_EXTENDED_YEARS = 10  # 公開会社でない会社が定款で伸ばせる任期の上限
 
@@ -227,12 +228,10 @@ def _month_end(year: int, month: int) -> date:
 def term_end(elected_on: date, years: int, fiscal_year_end_month: int = 3) -> date:
     """任期が終わる定時株主総会の、事業年度の末日。
 
-    選任の日から years 年後の応当日（なければその月の末日）までに終わる事業年度の
-    うち、最後のもの。任期は、この事業年度の定時株主総会が終わる時に終わる。
+    選任の日から years 年の期間が満了する日（第 2 章の expiry_date）までに終わる
+    事業年度のうち、最後のもの。任期は、この事業年度の定時株主総会が終わる時に終わる。
     """
-    year = elected_on.year + years
-    last_day = _month_end(year, elected_on.month).day
-    limit = date(year, elected_on.month, min(elected_on.day, last_day))
+    limit = expiry_date(elected_on, years)
     end = _month_end(limit.year, fiscal_year_end_month)
     if end > limit:
         end = _month_end(limit.year - 1, fiscal_year_end_month)
@@ -247,7 +246,7 @@ def term_end(elected_on: date, years: int, fiscal_year_end_month: int = 3) -> da
 - **役割ごとの違いは、列挙型の値に持たせる**（第 9 章の決議の種類と同じ）。年数・短縮できるか・伸長できるかの 3 つです
 - **`term_years` は、定款の年数を検査する**: 定款で定めなければ（`None`）既定の年数です。短くするなら、短縮できる役割か。長くするなら、公開会社でなく、伸長できる役割で、10 年以下か。この順にガードで調べます
 - **`calendar.monthrange(年, 月)`** は、（その月の 1 日の曜日, その月の日数）の組を返します。日数が、その月の末日です
-- **任期の終わりは、応当日 `limit` 以前の、最後の事業年度の末日**: 応当日の年の事業年度の末日が、応当日より後なら、1 年前の末日にします。予想の問い 2 は、この 1 行の境目です
+- **任期の終わりは、満了の日 `limit` 以前の、最後の事業年度の末日**: 満了の日は、第 2 章の `expiry_date` を使い回します（2023 年 2 月 28 日に 1 年なら、うるう年の 2024 年 2 月 29 日）。満了の日の年の事業年度の末日が、満了の日より後なら、1 年前の末日にします。予想の問い 2 は、この 1 行の境目です
 
 ### Red: 就任と兼任のテストを書く
 
@@ -331,6 +330,7 @@ from datetime import date
 from enum import Enum
 from itertools import combinations
 
+from lib.chapter02.term import expiry_date
 from lib.chapter10.organ_design import Violation
 ```
 
@@ -384,7 +384,7 @@ def concurrent_violations(appointments: list[Appointment]) -> list[Violation]:
 - **`is_active` と `overlaps` は、11.3 節の 2 つの条件をそのまま書いたもの**: 終わりが `None` なら、「終わりより前」はいつも成り立ちます
 - **`combinations(appointments, 2)`** は、並びから 2 つずつの組を、重ならずにすべて作ります。同じ人で、役割の組が {監査役, 取締役} で、期間が重なる組を、第 10 章の `Violation` にします
 
-完成形のテストには、ここまでの 10 件に加えて、事業年度の末日の月を変える場面、終わりが始まりより後であること、並びの順を逆にしても兼任にならないこと、ほかの人の就任とは兼任にならないことのテストがあります。
+完成形のテストには、ここまでの 10 件に加えて、事業年度の末日の月を変える場面（うるう年の 2 月末を含む）、終わりが始まりより後であること、並びの順を逆にしても兼任にならないこと、ほかの人の就任とは兼任にならないことのテストがあります。
 
 ## 11.5 データモデル
 
@@ -496,7 +496,7 @@ uv run pytest test/chapter11
 ```
 
 ```text
-16 passed
+17 passed
 ```
 
 ### 予想の答え合わせ

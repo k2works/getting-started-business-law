@@ -132,7 +132,9 @@ def test_取引先5社と契約8件() -> None:
     assert row == (5, 8)
 
 
-def test_共通データの保証はどれも効力を生じる() -> None:
+def test_共通データの保証は書面と極度額の規則を満たす() -> None:
+    # 表に「事業のための貸金等の債務か」の列はない。公正証書の規則（第 465 条の 6）は、
+    # この整合テストでは確かめない（Guarantee の business_loan は既定の False のまま）
     connection = connect_contracts()
     load_contract_sample(connection)
     rows = connection.execute(
