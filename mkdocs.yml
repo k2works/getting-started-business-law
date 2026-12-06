@@ -112,6 +112,9 @@ nav:
           - 第 17 章 ガードのある状態機械で契約の成立から解除までを追う: article/business-law-programming/17-guarded-state-machine-and-contract.md
           - 第 18 章 分類の軸と関連の多重度で典型契約と保証を整理する: article/business-law-programming/18-classification-axes-and-guarantee.md
           - 第 19 章 期間の仕様と境界値で消滅時効を数える: article/business-law-programming/19-period-specification-and-limitation.md
+          - 第 20 章 規則の組み合わせで消費者の救済を判定する: article/business-law-programming/20-rule-combination-and-consumer-protection.md
+          - 第 21 章 自己参照の木と分数で相続分を計算する: article/business-law-programming/21-self-reference-tree-and-inheritance.md
+          - 第 22 章 ドメインモデルとデータモデルを往復して連載をまとめる: article/business-law-programming/22-domain-and-data-model-roundtrip.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

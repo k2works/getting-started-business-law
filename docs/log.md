@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-06
+* **Creation**: 「経営法務のためのプログラミング入門」の[第 20 章](/article/business-law-programming/20-rule-combination-and-consumer-protection.md)〜[第 22 章](/article/business-law-programming/22-domain-and-data-model-roundtrip.md)（第 5 部: 消費者保護・相続と倒産・国際取引と連載全体のドメイン）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 17 章](/article/business-law-programming/17-guarded-state-machine-and-contract.md)〜[第 19 章](/article/business-law-programming/19-period-specification-and-limitation.md)（第 4 部: 契約の成立から解除まで・典型契約と保証・消滅時効）を作成し、索引・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 12 章](/article/business-law-programming/12-incorporation-procedure.md)〜[第 16 章](/article/business-law-programming/16-self-reference-and-company-group.md)（第 3 部: 設立の手続き・種類株式と資金調達・分配可能額・事業再編・企業グループと持分会社）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Update**: 「経営法務のためのプログラミング入門」の[第 10 章](/article/business-law-programming/10-constraints-and-organ-design.md)の決定表を、PlantUML の salt から Markdown の表に変更（claude-code/claude-opus-5-5）
