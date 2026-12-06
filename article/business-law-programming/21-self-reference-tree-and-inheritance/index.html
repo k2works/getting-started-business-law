@@ -1,0 +1,5702 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="相続人の順位（子・直系尊属・兄弟姉妹）と配偶者、代襲相続、相続放棄、法定相続分と遺留分、限定承認と熟慮期間、倒産の 4 つの手続きの 2 軸の分類を題材に、家系図を自分を参照する木として描き、相続分を分数で計算する。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../20-rule-combination-and-consumer-protection/">
+      
+      
+        <link rel="next" href="../22-domain-and-data-model-roundtrip/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 21 章: 自己参照の木と分数で相続分を計算する - 経営法務入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#21" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="経営法務入門" class="md-header__button md-logo" aria-label="経営法務入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            経営法務入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 21 章: 自己参照の木と分数で相続分を計算する
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-business-law" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-law
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="経営法務入門" class="md-nav__button md-logo" aria-label="経営法務入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    経営法務入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-business-law" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-business-law
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営法務のためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    経営法務のためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-class-diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのクラス図
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-value-object-and-term/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 値オブジェクトと存続期間
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-enum-and-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 列挙型とコレクションで権利を比べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ordered-guards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 順序のある判定で登録の要件を調べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-state-machine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 状態機械で出願の手続きを表す
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-entity-and-aggregate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 エンティティと集約で特許権と実施権を守る
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 仕様の組み合わせで著作権と不正競争を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-er-diagram-and-shareholders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 ER 図とテーブルで株主名簿を作る
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-repository-and-resolutions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 リポジトリと集計で株主総会の決議を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-constraints-and-organ-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 制約と決定表で機関設計を確かめる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-history-and-officers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 履歴と有効期間で役員の任期を追う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-incorporation-procedure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 例外とアクティビティ図で株式会社の設立の手続きを進める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-share-classes-and-financing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 多対多と関連クラスで種類株式と資金調達を表す
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-normalization-and-dividends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 正規化と導出属性で分配可能額を求める
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-strategy-and-reorganization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 方針の差し替えで事業再編の 5 つの手法を比べる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-self-reference-and-company-group/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章 自己参照の関連と再帰で企業グループをたどる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-guarded-state-machine-and-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章 ガードのある状態機械で契約の成立から解除までを追う
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-classification-axes-and-guarantee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章 分類の軸と関連の多重度で典型契約と保証を整理する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../19-period-specification-and-limitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章 期間の仕様と境界値で消滅時効を数える
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20-rule-combination-and-consumer-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章 規則の組み合わせで消費者の救済を判定する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章 自己参照の木と分数で相続分を計算する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章 自己参照の木と分数で相続分を計算する
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#211" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.1 この章の地図
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21.1 この章の地図">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語とコードの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.3 相続の規則
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21.3 相続の規則">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相続人の順位と法定相続分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代襲相続と相続放棄
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遺留分
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        承認と放棄
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        倒産の手続き
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.4 ドメインモデル
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21.4 ドメインモデル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 法定相続分のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 家族と相続人
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red: 遺留分と承認のテストを書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#green_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Green: 遺留分と承認の違反
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#215" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.5 データモデル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#216" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.6 予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#217" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.7 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#218" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.8 練習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#219" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.9 振り返り・まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22-domain-and-data-model-roundtrip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章 ドメインモデルとデータモデルを往復して連載をまとめる
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="21">第 21 章: 自己参照の木と分数で相続分を計算する<a class="headerlink" href="#21" title="Permanent link">&para;</a></h1>
+<h2 id="211">21.1 この章の地図<a class="headerlink" href="#211" title="Permanent link">&para;</a></h2>
+<p>第 16 章では、親会社と子会社を、自分を参照する木として描きました。この章では、同じ形を <strong>家系図</strong> に使います。人は、親（人）を参照します。親が 2 人いる点が、会社の木（親は 1 社）と違います。</p>
+<p>相続では、誰が相続人になり、どれだけ受けるかを、家系図から求めます。割合は 1/2・2/3・3/4 のような <strong>分数</strong> です。小数で計算すると、1/3 を 3 つ足しても 1 になりません。Python の <code>fractions.Fraction</code> で、割り切れない割合を正確に扱います（第 9 章の議決権の割合でも使いました）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">経営法務の題材</td>
+<td style="text-align: left;">相続人の順位と配偶者、代襲相続、相続放棄、法定相続分、遺留分、単純承認・限定承認・相続放棄と熟慮期間、倒産の手続き（破産・特別清算・民事再生・会社更生）、事業承継</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;">新出なし（第 9 章の <code>Fraction</code>、第 16 章の再帰と <code>WITH RECURSIVE</code> を使い回す）</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使うモデリング</td>
+<td style="text-align: left;">親が 2 人いる自己参照（多対多の親子の表）、分数の配分</td>
+</tr>
+<tr>
+<td style="text-align: left;">完成形</td>
+<td style="text-align: left;">値オブジェクト <code>Person</code>「人」・<code>Marriage</code>「婚姻」・<code>Family</code>「家族」、列挙型 <code>HeirRank</code>「血族の相続人の順位」・<code>InsolvencyProcedure</code>「法的整理の手続き」、<code>blood_heirs</code>・<code>statutory_shares</code>・<code>reserved_portions</code>・<code>acceptance_violations</code>・<code>classify_procedure</code>・<code>load_family</code>・<code>descendants_in_table</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;">実装: <code>lib/chapter21/inheritance.py</code>／テスト: <code>test/chapter21/</code>（自分で書くときは <code>practice/chapter21/</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;">第 10 章（<code>Violation</code>）、第 16 章（自己参照の木）、第 19 章（<code>expiry_after_months</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">用語とコードの対応<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">経営法務の言葉</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">血族相続人</td>
+<td style="text-align: left;">子・直系尊属・兄弟姉妹。先の順位の人がいれば、後の順位の人は相続人にならない</td>
+<td style="text-align: left;"><code>HeirRank</code>、<code>blood_heirs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">代襲相続</td>
+<td style="text-align: left;">相続人になるはずの子や兄弟姉妹が先に亡くなっていたとき、その子が代わりに相続すること</td>
+<td style="text-align: left;"><code>_line</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">法定相続分</td>
+<td style="text-align: left;">遺言がないときの、相続人ごとの割合</td>
+<td style="text-align: left;"><code>statutory_shares</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">遺留分</td>
+<td style="text-align: left;">一定の相続人に、遺言でも奪えない最低限の割合</td>
+<td style="text-align: left;"><code>reserved_portions</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="212">21.2 予想する<a class="headerlink" href="#212" title="Permanent link">&para;</a></h2>
+<p>架空技研の創業者 F が亡くなりました。家族は 3 世代 8 人です。F の配偶者 S、子の A と B（B は F より先に亡くなっています）、A の配偶者 AS、B の配偶者 BS、B の子の B1 と B2 です。</p>
+<ol>
+<li>相続人は誰で、法定相続分はそれぞれいくらですか</li>
+<li>A が相続を放棄したら、どう変わりますか</li>
+<li>別の家族で、亡くなった人に子がなく、配偶者と父母の 2 人がいたら、どう分けますか</li>
+<li>F の家族の遺留分は、それぞれいくらですか</li>
+<li>S が F の死亡を 2026 年 3 月 10 日に知りました。承認か放棄かを決める期間は、何日に満了しますか</li>
+<li>S と A の 2 人だけで、限定承認を申し述べました。どんな問題がありますか</li>
+<li>再建を目的とし、株式会社だけが使える倒産の手続きは何ですか</li>
+<li><strong>図を描く</strong>: F の家族を、オブジェクト図に描いてください。人から親への矢印と、婚姻を描きます</li>
+</ol>
+<h2 id="213">21.3 相続の規則<a class="headerlink" href="#213" title="Permanent link">&para;</a></h2>
+<h3 id="_2">相続人の順位と法定相続分<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>配偶者は、常に相続人になります（民法 第 890 条。2026 年 12 月 6 日に、第 900・915・923・1042 条の条文を確かめました。ほかの条文の番号は、執筆計画で未確認として管理しています）。血族は、次の順位の、最も先の順位の人だけが相続人になります（第 887 条・第 889 条）。配偶者の相続分は、ともに相続する血族の順位で決まり、残りを血族で等分します（第 900 条）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">順位</th>
+<th style="text-align: left;">血族</th>
+<th style="text-align: left;">配偶者の相続分</th>
+<th style="text-align: left;">血族の相続分（全体）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">第 1 順位</td>
+<td style="text-align: left;">子</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: left;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 2 順位</td>
+<td style="text-align: left;">直系尊属（父母。いなければ祖父母）</td>
+<td style="text-align: left;">2/3</td>
+<td style="text-align: left;">1/3</td>
+</tr>
+<tr>
+<td style="text-align: left;">第 3 順位</td>
+<td style="text-align: left;">兄弟姉妹</td>
+<td style="text-align: left;">3/4</td>
+<td style="text-align: left;">1/4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>配偶者がいなければ、血族がすべてを等分します。血族がいなければ、配偶者がすべてを受けます</li>
+<li>直系尊属は、親等の近い人が先です。父母が 1 人でもいれば、祖父母は相続人になりません</li>
+<li>父母の一方だけが同じ兄弟姉妹の相続分は、父母の両方が同じ兄弟姉妹の半分です（第 900 条 第 4 号）。この章のモデルでは扱いません</li>
+</ul>
+<h3 id="_3">代襲相続と相続放棄<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>子が、相続の開始の前に亡くなっていたときは、その子（被相続人の孫）が、亡くなった子の分を <strong>代わりに</strong> 受けます（第 887 条 第 2 項）。孫も亡くなっていれば、ひ孫が受けます（再代襲。同条 第 3 項）</li>
+<li>兄弟姉妹の代襲は、その子（おい・めい）までです（第 889 条 第 2 項）</li>
+<li>相続を放棄した人は、初めから相続人にならなかったものとみなされます（第 939 条）。放棄した人の子は、代わりに受けません</li>
+</ul>
+<h3 id="_4">遺留分<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>兄弟姉妹以外の相続人には、遺留分があります（第 1042 条）。全体の割合は、直系尊属だけが相続人なら 1/3、それ以外は 1/2 です。各自の遺留分は、全体の割合に各自の法定相続分を掛けます。遺留分を侵害された人は、侵害額に当たるお金を請求できます（第 1046 条）。</p>
+<h3 id="_5">承認と放棄<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>単純承認</strong> は、財産も債務も、すべて引き継ぎます（包括承継。第 896 条）。<strong>相続放棄</strong> は、初めから相続人にならなかったことにします。どちらも各自でします</li>
+<li>
+<p><strong>限定承認</strong> は、引き継いだ財産の限度で債務を払う選び方で、相続人の <strong>全員が共同で</strong> します（第 923 条）</p>
+</li>
+<li>
+<p>承認か放棄は、自分のために相続の開始があったことを知った時から <strong>3 か月以内</strong> にします（熟慮期間。第 915 条）。期間内に限定承認も放棄もしなければ、単純承認をしたものとみなされます（第 921 条）</p>
+</li>
+<li>限定承認と相続放棄は、家庭裁判所に申し述べます（第 924 条・第 938 条）</li>
+</ul>
+<h3 id="_6">倒産の手続き<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>債務を払えなくなった会社の整理には、裁判所の手続きによる <strong>法的整理</strong> と、債権者との話し合いによる <strong>私的整理</strong> があります。法的整理の 4 つの手続きは、2 つの軸で分かれます。</p>
+<p>清算型は財産をお金に換えて債権者に配り、再建型は事業を続けながら債務を減らします。特別清算は、解散した株式会社の手続きです。次の表は、21.4 の <code>classify_procedure</code> をすべての組み合わせで呼んだ結果です（実装から生成）。</p>
+<!-- diagram: ch21-insolvency -->
+
+<p>経営者の株式が相続人に分かれると、後継者が議決権を集められず、第 9 章の決議が成り立たなくなることがあります。株式を後継者に集めると、他の相続人の遺留分を侵害することがあり、遺留分の計算から株式を除く合意などの特例（経営承継円滑化法）があります。この章では説明だけにします。</p>
+<h2 id="214">21.4 ドメインモデル<a class="headerlink" href="#214" title="Permanent link">&para;</a></h2>
+<h3 id="red">Red: 法定相続分のテストを書く<a class="headerlink" href="#red" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter21/test_inheritance.py</code> に書きます。</p>
+<!-- replay: set practice/chapter21/test_inheritance.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter21.inheritance</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">KAKU_FAMILY</span><span class="p">,</span>
+    <span class="n">Family</span><span class="p">,</span>
+    <span class="n">Marriage</span><span class="p">,</span>
+    <span class="n">Person</span><span class="p">,</span>
+    <span class="n">statutory_shares</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">F</span> <span class="o">=</span> <span class="n">Fraction</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_family</span><span class="p">(</span><span class="o">*</span><span class="n">members</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">spouse</span><span class="p">:</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Family</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""members[0] を被相続人とする家族。"""</span>
+    <span class="k">if</span> <span class="n">spouse</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Family</span><span class="p">(</span><span class="n">members</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Family</span><span class="p">((</span><span class="o">*</span><span class="n">members</span><span class="p">,</span> <span class="n">spouse</span><span class="p">),</span> <span class="p">(</span><span class="n">Marriage</span><span class="p">(</span><span class="n">members</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">spouse</span><span class="p">),))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_配偶者と子なら配偶者が2分の1で子が残りを等分する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="n">alive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"S"</span><span class="p">)</span>
+    <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"C1"</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">)),</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"C2"</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+    <span class="n">shares</span> <span class="o">=</span> <span class="n">statutory_shares</span><span class="p">(</span><span class="n">_family</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">spouse</span><span class="o">=</span><span class="n">s</span><span class="p">),</span> <span class="n">d</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">shares</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"C1"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"C2"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_亡くなった子の分は孫が代わりに受ける</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">shares</span> <span class="o">=</span> <span class="n">statutory_shares</span><span class="p">(</span><span class="n">KAKU_FAMILY</span><span class="p">,</span> <span class="n">KAKU_FAMILY</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"F"</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">shares</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"A"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"B1"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"B2"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)}</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError
+</code></pre></div>
+<h3 id="green">Green: 家族と相続人<a class="headerlink" href="#green" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter21/inheritance.py</code> に書きます。</p>
+<!-- replay: set practice/chapter21/inheritance.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter08.shareholders</span><span class="w"> </span><span class="kn">import</span> <span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">load_csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="n">Violation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter19.limitation</span><span class="w"> </span><span class="kn">import</span> <span class="n">expiry_after_months</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Person</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""人"""</span>
+
+    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">parents</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="s2">"Person"</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">alive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">renounced</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># 相続を放棄した</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Marriage</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""婚姻"""</span>
+
+    <span class="n">partner</span><span class="p">:</span> <span class="n">Person</span>
+    <span class="n">other</span><span class="p">:</span> <span class="n">Person</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Family</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""家族"""</span>
+
+    <span class="n">members</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Person</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">marriages</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Marriage</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">members</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="n">code</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">person</span>
+        <span class="k">raise</span> <span class="ne">LookupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"家族に </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2"> はいない"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">children_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Person</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">members</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span> <span class="ow">is</span> <span class="n">person</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">parents</span><span class="p">)]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">siblings_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Person</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""父母の一方または両方が同じ人（自分を除く）。"""</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">m</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">members</span>
+            <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">person</span>
+            <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span> <span class="ow">is</span> <span class="n">q</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">parents</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">spouse_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">marriage</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">marriages</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">marriage</span><span class="o">.</span><span class="n">partner</span> <span class="ow">is</span> <span class="n">person</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">marriage</span><span class="o">.</span><span class="n">other</span>
+            <span class="k">if</span> <span class="n">marriage</span><span class="o">.</span><span class="n">other</span> <span class="ow">is</span> <span class="n">person</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">marriage</span><span class="o">.</span><span class="n">partner</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HeirRank</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""血族の相続人の順位"""</span>
+
+    <span class="n">CHILD</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"子"</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">ASCENDANT</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"直系尊属"</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">SIBLING</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"兄弟姉妹"</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">spouse_share</span><span class="p">:</span> <span class="n">Fraction</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="n">label</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">spouse_share</span> <span class="o">=</span> <span class="n">spouse_share</span>  <span class="c1"># ともに相続する配偶者の相続分</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_lines</span><span class="p">(</span>
+    <span class="n">family</span><span class="p">:</span> <span class="n">Family</span><span class="p">,</span> <span class="n">people</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Person</span><span class="p">],</span> <span class="n">generations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""people の系統ごとに等分した割合。相続する人のいない系統は数えない。"""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">found</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">people</span> <span class="k">if</span> <span class="p">(</span><span class="n">found</span> <span class="o">:=</span> <span class="n">_line</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">generations</span><span class="p">))]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">code</span><span class="p">:</span> <span class="n">part</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_line</span><span class="p">(</span>
+    <span class="n">family</span><span class="p">:</span> <span class="n">Family</span><span class="p">,</span> <span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">,</span> <span class="n">generations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""person の系統で相続する人と、系統の中の割合（合計 1）。いなければ空。</span>
+<span class="sd">    亡くなっていれば、その子が代わりに受ける（generations 代まで）。"""</span>
+    <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">renounced</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">alive</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">person</span><span class="o">.</span><span class="n">code</span><span class="p">:</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">generations</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{}</span>
+    <span class="n">deeper</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">generations</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">generations</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">_lines</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">family</span><span class="o">.</span><span class="n">children_of</span><span class="p">(</span><span class="n">person</span><span class="p">),</span> <span class="n">deeper</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ascendants</span><span class="p">(</span><span class="n">person</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Person</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""生きている直系尊属のうち、親等の近い人。"""</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">level</span><span class="p">:</span>
+        <span class="n">alive</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">level</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">alive</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">p</span><span class="o">.</span><span class="n">renounced</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">alive</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">alive</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">level</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">parents</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">blood_heirs</span><span class="p">(</span>
+    <span class="n">family</span><span class="p">:</span> <span class="n">Family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">:</span> <span class="n">Person</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">HeirRank</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""血族の相続人の順位と、順位の中の割合（合計 1）。"""</span>
+    <span class="n">children</span> <span class="o">=</span> <span class="n">_lines</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">family</span><span class="o">.</span><span class="n">children_of</span><span class="p">(</span><span class="n">decedent</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">children</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">HeirRank</span><span class="o">.</span><span class="n">CHILD</span><span class="p">,</span> <span class="n">children</span>
+    <span class="n">ascendants</span> <span class="o">=</span> <span class="n">_ascendants</span><span class="p">(</span><span class="n">decedent</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ascendants</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">HeirRank</span><span class="o">.</span><span class="n">ASCENDANT</span><span class="p">,</span> <span class="n">_lines</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">ascendants</span><span class="p">)</span>
+    <span class="n">siblings</span> <span class="o">=</span> <span class="n">_lines</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">family</span><span class="o">.</span><span class="n">siblings_of</span><span class="p">(</span><span class="n">decedent</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">siblings</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">HeirRank</span><span class="o">.</span><span class="n">SIBLING</span><span class="p">,</span> <span class="n">siblings</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_spouse_heir</span><span class="p">(</span><span class="n">family</span><span class="p">:</span> <span class="n">Family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Person</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">spouse</span> <span class="o">=</span> <span class="n">family</span><span class="o">.</span><span class="n">spouse_of</span><span class="p">(</span><span class="n">decedent</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">spouse</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">spouse</span><span class="o">.</span><span class="n">alive</span> <span class="ow">or</span> <span class="n">spouse</span><span class="o">.</span><span class="n">renounced</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">spouse</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">statutory_shares</span><span class="p">(</span><span class="n">family</span><span class="p">:</span> <span class="n">Family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""法定相続分。配偶者は常に相続人になり、血族の順位で割合が変わる。"""</span>
+    <span class="n">rank</span><span class="p">,</span> <span class="n">blood</span> <span class="o">=</span> <span class="n">blood_heirs</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">)</span>
+    <span class="n">spouse</span> <span class="o">=</span> <span class="n">_spouse_heir</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">spouse</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">blood</span>
+    <span class="k">if</span> <span class="n">rank</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">spouse</span><span class="o">.</span><span class="n">code</span><span class="p">:</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+    <span class="n">rest</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">rank</span><span class="o">.</span><span class="n">spouse_share</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">spouse</span><span class="o">.</span><span class="n">code</span><span class="p">:</span> <span class="n">rank</span><span class="o">.</span><span class="n">spouse_share</span><span class="p">,</span>
+        <span class="o">**</span><span class="p">{</span><span class="n">code</span><span class="p">:</span> <span class="n">rest</span> <span class="o">*</span> <span class="n">part</span> <span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">blood</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+    <span class="p">}</span>
+
+
+<span class="n">_F</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"F"</span><span class="p">,</span> <span class="n">alive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># 被相続人（創業者）</span>
+<span class="n">_S</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"S"</span><span class="p">)</span>
+<span class="n">_A</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="p">(</span><span class="n">_F</span><span class="p">,</span> <span class="n">_S</span><span class="p">))</span>
+<span class="n">_AS</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"AS"</span><span class="p">)</span>
+<span class="n">_B</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="p">(</span><span class="n">_F</span><span class="p">,</span> <span class="n">_S</span><span class="p">),</span> <span class="n">alive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">_BS</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"BS"</span><span class="p">)</span>
+<span class="n">KAKU_FAMILY</span> <span class="o">=</span> <span class="n">Family</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">_F</span><span class="p">,</span> <span class="n">_S</span><span class="p">,</span> <span class="n">_A</span><span class="p">,</span> <span class="n">_AS</span><span class="p">,</span> <span class="n">_B</span><span class="p">,</span> <span class="n">_BS</span><span class="p">,</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"B1"</span><span class="p">,</span> <span class="p">(</span><span class="n">_B</span><span class="p">,</span> <span class="n">_BS</span><span class="p">)),</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"B2"</span><span class="p">,</span> <span class="p">(</span><span class="n">_B</span><span class="p">,</span> <span class="n">_BS</span><span class="p">))),</span>
+    <span class="p">(</span><span class="n">Marriage</span><span class="p">(</span><span class="n">_F</span><span class="p">,</span> <span class="n">_S</span><span class="p">),</span> <span class="n">Marriage</span><span class="p">(</span><span class="n">_A</span><span class="p">,</span> <span class="n">_AS</span><span class="p">),</span> <span class="n">Marriage</span><span class="p">(</span><span class="n">_B</span><span class="p">,</span> <span class="n">_BS</span><span class="p">)),</span>
+<span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>2 passed
+</code></pre></div>
+<ul>
+<li><strong>人は親を参照する</strong>: <code>Person</code> は、親の組（<code>parents</code>）を持ちます。第 16 章の会社は親を 1 社だけ持ちましたが、人の親は 2 人まで（不明なら 0 人）です。親を先に作り、子を後に作るので、<code>frozen=True</code> のまま木を組み立てられます。子の一覧は持たず、<code>Family.children_of</code> が、家族の中から「親にこの人を含む人」を探します</li>
+<li><strong>婚姻は別の値オブジェクト</strong>: 配偶者を <code>Person</code> の属性にすると、2 人が互いを参照し合うので、先に作った人が後の人を参照できません。<code>Marriage</code>（2 人の組）を家族に持たせ、<code>spouse_of</code> で引きます</li>
+<li><strong>系統ごとに割合を求める</strong>: <code>_line</code> は、ある人の系統で相続する人と、系統の中の割合（合計 1）を返します。生きていれば本人が 1、放棄していれば空、亡くなっていれば子の系統を <code>_lines</code> で等分します。<code>_lines</code> は、相続する人のいない系統を数えずに等分します。2 つの関数が互いを呼ぶので、再代襲も同じ形で書けます。<code>generations</code> で、代襲を何代まで認めるかを決めます（兄弟姉妹は 1 代）</li>
+<li><strong>順位は、最初に見つかった順位</strong>: <code>blood_heirs</code> は、子 → 直系尊属 → 兄弟姉妹の順に <code>_lines</code> を呼び、相続する人が 1 人でもいれば、その順位で返します。代襲する孫しかいなくても、第 1 順位です</li>
+<li><strong>配偶者の割合は、順位の属性</strong>: <code>HeirRank</code> の値は、名前と配偶者の相続分の組です。<code>statutory_shares</code> は、配偶者に順位の割合を、血族に残りを系統の割合で掛けて配ります。<code>Fraction</code> どうしの計算は、等分（<code>part / len(lines)</code>）も含めて分数のままです</li>
+</ul>
+<h3 id="red_1">Red: 遺留分と承認のテストを書く<a class="headerlink" href="#red_1" title="Permanent link">&para;</a></h3>
+<p><code>import</code> の行を書き換えて、テストを足します。</p>
+<!-- replay: imports practice/chapter21/test_inheritance.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter21.inheritance</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">KAKU_FAMILY</span><span class="p">,</span>
+    <span class="n">Acceptance</span><span class="p">,</span>
+    <span class="n">Family</span><span class="p">,</span>
+    <span class="n">Marriage</span><span class="p">,</span>
+    <span class="n">Person</span><span class="p">,</span>
+    <span class="n">acceptance_deadline</span><span class="p">,</span>
+    <span class="n">acceptance_violations</span><span class="p">,</span>
+    <span class="n">reserved_portions</span><span class="p">,</span>
+    <span class="n">statutory_shares</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">F</span> <span class="o">=</span> <span class="n">Fraction</span>
+</code></pre></div>
+<!-- replay: add practice/chapter21/test_inheritance.py -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_遺留分は全体の2分の1に相続分を掛ける</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">portions</span> <span class="o">=</span> <span class="n">reserved_portions</span><span class="p">(</span><span class="n">KAKU_FAMILY</span><span class="p">,</span> <span class="n">KAKU_FAMILY</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"F"</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">portions</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"A"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"B1"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="s2">"B2"</span><span class="p">:</span> <span class="n">F</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_承認か放棄は知った時から3か月以内</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">acceptance_deadline</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span> <span class="o">==</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_限定承認は相続人の全員でする</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">heirs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B1"</span><span class="p">,</span> <span class="s2">"B2"</span><span class="p">}</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">acceptance_violations</span><span class="p">(</span>
+        <span class="n">Acceptance</span><span class="o">.</span><span class="n">LIMITED</span><span class="p">,</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">},</span> <span class="n">heirs</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">article</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">found</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"民法 第 923 条"</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">acceptance_violations</span><span class="p">(</span>
+        <span class="n">Acceptance</span><span class="o">.</span><span class="n">LIMITED</span><span class="p">,</span> <span class="n">heirs</span><span class="p">,</span> <span class="n">heirs</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="p">)</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'Acceptance'
+</code></pre></div>
+<h3 id="green_1">Green: 遺留分と承認の違反<a class="headerlink" href="#green_1" title="Permanent link">&para;</a></h3>
+<p>末尾に足します。</p>
+<!-- replay: add practice/chapter21/inheritance.py -->
+<div class="highlight"><pre><span></span><code><span class="n">RESERVED_RATIO</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># 遺留分の全体の割合</span>
+<span class="n">ASCENDANTS_ONLY_RATIO</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># 直系尊属だけが相続人のとき</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reserved_portions</span><span class="p">(</span><span class="n">family</span><span class="p">:</span> <span class="n">Family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">:</span> <span class="n">Person</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""遺留分。全体の割合に各自の法定相続分を掛ける。兄弟姉妹にはない。"""</span>
+    <span class="n">rank</span><span class="p">,</span> <span class="n">blood</span> <span class="o">=</span> <span class="n">blood_heirs</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">)</span>
+    <span class="n">shares</span> <span class="o">=</span> <span class="n">statutory_shares</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">decedent</span><span class="p">)</span>
+    <span class="n">only_ascendants</span> <span class="o">=</span> <span class="n">rank</span> <span class="ow">is</span> <span class="n">HeirRank</span><span class="o">.</span><span class="n">ASCENDANT</span> <span class="ow">and</span> <span class="n">shares</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">==</span> <span class="n">blood</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">ASCENDANTS_ONLY_RATIO</span> <span class="k">if</span> <span class="n">only_ascendants</span> <span class="k">else</span> <span class="n">RESERVED_RATIO</span>
+    <span class="n">excluded</span> <span class="o">=</span> <span class="n">blood</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">rank</span> <span class="ow">is</span> <span class="n">HeirRank</span><span class="o">.</span><span class="n">SIBLING</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">ratio</span> <span class="o">*</span> <span class="n">s</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">excluded</span><span class="p">}</span>
+
+
+<span class="n">ACCEPTANCE_MONTHS</span> <span class="o">=</span> <span class="mi">3</span>  <span class="c1"># 熟慮期間</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Acceptance</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""相続の承認と放棄"""</span>
+
+    <span class="n">SIMPLE</span> <span class="o">=</span> <span class="s2">"単純承認"</span>
+    <span class="n">LIMITED</span> <span class="o">=</span> <span class="s2">"限定承認"</span>
+    <span class="n">RENUNCIATION</span> <span class="o">=</span> <span class="s2">"相続放棄"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">acceptance_deadline</span><span class="p">(</span><span class="n">known_on</span><span class="p">:</span> <span class="n">date</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">date</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""相続の開始を知った日から 3 か月の期間が満了する日。"""</span>
+    <span class="k">return</span> <span class="n">expiry_after_months</span><span class="p">(</span><span class="n">known_on</span><span class="p">,</span> <span class="n">ACCEPTANCE_MONTHS</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">acceptance_violations</span><span class="p">(</span>
+    <span class="n">choice</span><span class="p">:</span> <span class="n">Acceptance</span><span class="p">,</span>
+    <span class="n">applicants</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">heirs</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">filed_on</span><span class="p">:</span> <span class="n">date</span><span class="p">,</span>
+    <span class="n">known_on</span><span class="p">:</span> <span class="n">date</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Violation</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""家庭裁判所への申述の違反。"""</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">filed_on</span> <span class="o">&gt;</span> <span class="n">acceptance_deadline</span><span class="p">(</span><span class="n">known_on</span><span class="p">):</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">"3 か月の期間を過ぎた（単純承認をしたとみなされる）"</span>
+        <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"民法 第 915 条"</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">choice</span> <span class="ow">is</span> <span class="n">Acceptance</span><span class="o">.</span><span class="n">LIMITED</span> <span class="ow">and</span> <span class="n">applicants</span> <span class="o">!=</span> <span class="n">heirs</span><span class="p">:</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">"限定承認は、相続人の全員が共同でしなければならない"</span>
+        <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Violation</span><span class="p">(</span><span class="s2">"民法 第 923 条"</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">found</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>5 passed
+</code></pre></div>
+<ul>
+<li><strong>遺留分は、法定相続分から導く</strong>: <code>reserved_portions</code> は、法定相続分に全体の割合を掛けるだけです。法定相続分を求め直しません。兄弟姉妹の順位なら、血族の人を結果から除きます。兄弟姉妹と配偶者なら、配偶者の遺留分は 1/2 × 3/4 = 3/8 です</li>
+<li><strong>「直系尊属だけ」の判定</strong>: 順位が直系尊属で、相続する人が血族だけ（配偶者がいない）ときに 1/3 にします。<code>shares.keys() == blood.keys()</code> は、配偶者がいないことを、結果の人の集まりで確かめています</li>
+<li><strong>限定承認は、人の集まりを比べる</strong>: <code>acceptance_violations</code> は、申し述べた人の集まり（<code>applicants</code>）と、相続人の集まり（<code>heirs</code>）が等しいかを見ます。相続放棄は各自でできるので、この比較をしません。放棄した人は初めから相続人でないので、相続人の集まりには入れません</li>
+</ul>
+<p>倒産の手続きは、<code>InsolvencyProcedure</code> の値が（名前, 目的, 使える債務者）の組を持ち、<code>classify_procedure</code> が 2 つの軸の組から手続きを 1 つ引きます（<code>lib/chapter21/inheritance.py</code>）。21.3 の表は、その結果から生成しました。</p>
+<p>完成形のテストには、ここまでの 5 件に加えて、配偶者と父母、祖父母、兄弟姉妹（配偶者の 3/4、等分、おい・めいまでの代襲、遺留分がないこと）、配偶者だけ、相続分の合計、子だけ・直系尊属だけの遺留分、期間を過ぎた申述、相続放棄（放棄した子の子は代わりに受けない、放棄は 1 人でできる）、倒産の 4 つの手続き、表と家族の往復のテストがあります。章全体のテストは次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter21
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>27 passed
+</code></pre></div>
+<h2 id="215">21.5 データモデル<a class="headerlink" href="#215" title="Permanent link">&para;</a></h2>
+<p>家系図を、人・親子・婚姻の 3 つの表にします（<code>FAMILY_SCHEMA</code>）。ER 図は、スキーマから生成したものです。子孫は、再帰の問い合わせで求めます。</p>
+<div class="highlight"><pre><span></span><code><span class="n">DESCENDANTS</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">WITH RECURSIVE descendant (id, generation) AS (</span>
+<span class="s2">    SELECT child_id, 1 FROM parentage</span>
+<span class="s2">    WHERE parent_id = (SELECT id FROM person WHERE code = :code)</span>
+<span class="s2">    UNION</span>
+<span class="s2">    SELECT parentage.child_id, descendant.generation + 1</span>
+<span class="s2">    FROM parentage JOIN descendant ON parentage.parent_id = descendant.id</span>
+<span class="s2">)</span>
+<span class="s2">SELECT person.code, descendant.generation</span>
+<span class="s2">FROM descendant JOIN person ON person.id = descendant.id</span>
+<span class="s2">ORDER BY descendant.generation, person.code</span>
+<span class="s2">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">descendants_in_table</span><span class="p">(</span>
+    <span class="n">connection</span><span class="p">:</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Connection</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""表から、子孫と世代（子が 1、孫が 2）を求める。"""</span>
+    <span class="k">return</span> <span class="n">connection</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">DESCENDANTS</span><span class="p">,</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="n">code</span><span class="p">})</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</code></pre></div>
+<!-- diagram: ch21-family-tables -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjUzMnB4O2hlaWdodDozMzRweDtiYWNrZ3JvdW5kOiNGRkZGRkY7IiB3aWR0aD0iNTMycHgiIGhlaWdodD0iMzM0cHgiIHZpZXdCb3g9IjAgMCA1MzIgMzM0IiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjE1Ny4wMzYiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjExLjIzIiBmb250LXdlaWdodD0iNzAwIj7kurrjg7vopqrlrZDjg7vlqZrlp7vjga7ooajvvIjnrKwgMjEg56ug77yJPC90ZXh0PjwvZz48IS0tY2xhc3MgcGVyc29uLS0+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0icGVyc29uIiBpZD0iZW50MDAwMSIgZGF0YS1zb3VyY2UtbGluZT0iMyI+PHJlY3QgeD0iMTczLjYyIiB5PSI0NC4yOTciIHdpZHRoPSIxNzUuNzg5IiBoZWlnaHQ9IjEwNy40ODQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjIxNi41MiIgeT0iNjIuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4OS45ODgiPnBlcnNvbuOAjOS6uuOAjTwvdGV4dD48bGluZSB4MT0iMTc0LjYyIiB5MT0iNzAuNTk0IiB4Mj0iMzQ4LjQwOSIgeTI9IjcwLjU5NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxODQuNjIiIGN5PSI4NC4yNDIiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIxOTMuNjIiIHk9Ijg3LjU4OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTI3LjAxOSI+aWQgOiBJTlRFR0VSIMKrUEvCuzwvdGV4dD48bGluZSB4MT0iMTc0LjYyIiB5MT0iOTQuODkxIiB4Mj0iMzQ4LjQwOSIgeTI9Ijk0Ljg5MSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTg0LjYyIiBjeT0iMTA4LjUzOSIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjE5My42MiIgeT0iMTExLjg4NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODIuOTIiPmNvZGUgOiBURVhUPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTg0LjYyIiBjeT0iMTI0LjgzNiIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjE5My42MiIgeT0iMTI4LjE4MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTA4LjI5NSI+YWxpdmUgOiBJTlRFR0VSPC90ZXh0PjxnIGRhdGEtdmlzaWJpbGl0eS1tb2RpZmllcj0iSUVfTUFOREFUT1JZIj48ZWxsaXBzZSBjeD0iMTg0LjYyIiBjeT0iMTQxLjEzMyIgcng9IjMiIHJ5PSIzIiBmaWxsPSIjMDAwIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjE7Ii8+PC9nPjx0ZXh0IHg9IjE5My42MiIgeT0iMTQ0LjQ3OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTQ5Ljc4OSI+cmVub3VuY2VkIDogSU5URUdFUjwvdGV4dD48L2c+PCEtLWNsYXNzIHBhcmVudGFnZS0tPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9InBhcmVudGFnZSIgaWQ9ImVudDAwMDIiIGRhdGEtc291cmNlLWxpbmU9IjEwIj48cmVjdCB4PSI3IiB5PSIyMzYuOTI3IiB3aWR0aD0iMjQ1LjAzIiBoZWlnaHQ9Ijc0Ljg5MSIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iNjUuMzc3IiB5PSIyNTQuOTIyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjguMjc2Ij5wYXJlbnRhZ2XjgIzopqrlrZDjgI08L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSIyNjMuMjI0IiB4Mj0iMjUxLjAzIiB5Mj0iMjYzLjIyNCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI3Ni44NzIiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMjgwLjIxOSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjA2LjA2OSI+Y2hpbGRfaWQgOiBJTlRFR0VSIMKrUEvCuyDCq0ZLwrs8L3RleHQ+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIxOCIgY3k9IjI5My4xNjkiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIyNyIgeT0iMjk2LjUxNiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMjE5LjAzIj5wYXJlbnRfaWQgOiBJTlRFR0VSIMKrUEvCuyDCq0ZLwrs8L3RleHQ+PGxpbmUgeDE9IjgiIHkxPSIzMDMuODE4IiB4Mj0iMjUxLjAzIiB5Mj0iMzAzLjgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjwvZz48IS0tY2xhc3MgbWFycmlhZ2UtLT48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJtYXJyaWFnZSIgaWQ9ImVudDAwMDMiIGRhdGEtc291cmNlLWxpbmU9IjE1Ij48cmVjdCB4PSIzMDUuNzIiIHk9IjIyOC43NzciIHdpZHRoPSIyMTEuNTgyIiBoZWlnaHQ9IjkxLjE4OCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMzUxLjY2MyIgeT0iMjQ2Ljc3MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTE5LjY5NyI+bWFycmlhZ2XjgIzlqZrlp7vjgI08L3RleHQ+PGxpbmUgeDE9IjMwNi43MiIgeTE9IjI1NS4wNzQiIHgyPSI1MTYuMzAyIiB5Mj0iMjU1LjA3NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PGcgZGF0YS12aXNpYmlsaXR5LW1vZGlmaWVyPSJJRV9NQU5EQVRPUlkiPjxlbGxpcHNlIGN4PSIzMTYuNzIiIGN5PSIyNjguNzIyIiByeD0iMyIgcnk9IjMiIGZpbGw9IiMwMDAiIHN0eWxlPSJzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MTsiLz48L2c+PHRleHQgeD0iMzI1LjcyIiB5PSIyNzIuMDY5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMjcuMDE5Ij5pZCA6IElOVEVHRVIgwqtQS8K7PC90ZXh0PjxsaW5lIHgxPSIzMDYuNzIiIHkxPSIyNzkuMzcxIiB4Mj0iNTE2LjMwMiIgeTI9IjI3OS4zNzEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjMxNi43MiIgY3k9IjI5My4wMTkiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIzMjUuNzIiIHk9IjI5Ni4zNjYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE4NS41ODIiPnBhcnRuZXJfaWQgOiBJTlRFR0VSIMKrRkvCuzwvdGV4dD48ZyBkYXRhLXZpc2liaWxpdHktbW9kaWZpZXI9IklFX01BTkRBVE9SWSI+PGVsbGlwc2UgY3g9IjMxNi43MiIgY3k9IjMwOS4zMTYiIHJ4PSIzIiByeT0iMyIgZmlsbD0iIzAwMCIgc3R5bGU9InN0cm9rZTojMDAwO3N0cm9rZS13aWR0aDoxOyIvPjwvZz48dGV4dCB4PSIzMjUuNzIiIHk9IjMxMi42NjMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjE3MC45MjYiPm90aGVyX2lkIDogSU5URUdFUiDCq0ZLwrs8L3RleHQ+PC9nPjwhLS1saW5rIHBlcnNvbiB0byBwYXJlbnRhZ2UtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazQiIGRhdGEtc291cmNlLWxpbmU9IjIxIiBkYXRhLWxpbmstdHlwZT0iY3Jvd2Zvb3QiPjxwYXRoIGQ9Ik0xNjYuNDM2LDEzNC4xMjMgQzE0My45MzYsMTQ2LjU0MyAxMjkuNDcsMTU5LjQ3NyAxMTYuNTIsMTgxLjc3NyBDMTA3LDE5OC4xNjcgMTA0LjE1NiwyMDEuNTc3IDEwOS4wOTYsMjE5LjE3NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9InBlcnNvbi1wYXJlbnRhZ2UiIGNvZGVMaW5lPSIyMSIvPjxsaW5lIHgxPSIxNjguMDA1IiB5MT0iMTI4LjY4OCIgeDI9IjE3MS44NzEiIHkyPSIxMzUuNjkyIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE2NS4zNzkiIHkxPSIxMzAuMTM4IiB4Mj0iMTY5LjI0NSIgeTI9IjEzNy4xNDIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTY2LjQzNiIgeTE9IjEzNC4xMjMiIHgyPSIxNzMuNDQiIHkyPSIxMzAuMjU3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjExMS43OTgiIHkxPSIyMjguODA1IiB4Mj0iMTE5LjczNyIgeTI9IjIzNC44ODUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTExLjc5OCIgeTE9IjIyOC44MDUiIHgyPSIxMDguMTgzIiB5Mj0iMjM4LjEyOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxMTEuNzk4IiB5MT0iMjI4LjgwNSIgeDI9IjExMy45NiIgeTI9IjIzNi41MDciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48ZWxsaXBzZSBjeD0iMTEwLjE3NyIgY3k9IjIyMy4wMjgiIHJ4PSI0IiByeT0iNCIgZmlsbD0ibm9uZSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjx0ZXh0IHg9IjExNy41MiIgeT0iMTk0Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNDkuMjI2Ij5jaGlsZF9pZDwvdGV4dD48L2c+PCEtLWxpbmsgcGVyc29uIHRvIHBhcmVudGFnZS0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rNSIgZGF0YS1zb3VyY2UtbGluZT0iMjIiIGRhdGEtbGluay10eXBlPSJjcm93Zm9vdCI+PHBhdGggZD0iTTIxNi43MjIsMTU4LjE5NiBDMTk2LjAxMiwxODUuNTU2IDE4Ni45MTQsMTk3LjU2NSAxNjguMjg0LDIyMi4xNzUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJwZXJzb24tcGFyZW50YWdlLTEiIGNvZGVMaW5lPSIyMiIvPjxsaW5lIHgxPSIyMTUuOTQ3IiB5MT0iMTUyLjU5MiIgeDI9IjIyMi4zMjUiIHkyPSIxNTcuNDIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMjE0LjEzNiIgeTE9IjE1NC45ODQiIHgyPSIyMjAuNTE1IiB5Mj0iMTU5LjgxMiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIyMTYuNzIyIiB5MT0iMTU4LjE5NiIgeDI9IjIyMS41NSIgeTI9IjE1MS44MTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMTYyLjI0OSIgeTE9IjIzMC4xNDgiIHgyPSIxNjIuMjA0IiB5Mj0iMjQwLjE0OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIxNjIuMjQ5IiB5MT0iMjMwLjE0OCIgeDI9IjE1Mi42MzYiIHkyPSIyMzIuOTA1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjE2Mi4yNDkiIHkxPSIyMzAuMTQ4IiB4Mj0iMTU3LjQyIiB5Mj0iMjM2LjUyNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxlbGxpcHNlIGN4PSIxNjUuODciIGN5PSIyMjUuMzY1IiByeD0iNCIgcnk9IjQiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSIxOTYuNTIiIHk9IjE5NC44NDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjYxLjI2MSI+cGFyZW50X2lkPC90ZXh0PjwvZz48IS0tbGluayBwZXJzb24gdG8gbWFycmlhZ2UtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMyIgaWQ9ImxuazYiIGRhdGEtc291cmNlLWxpbmU9IjIzIiBkYXRhLWxpbmstdHlwZT0iY3Jvd2Zvb3QiPjxwYXRoIGQ9Ik0yODUuMjU5LDE1OS4zMjUgQzI5Mi44MzksMTc1LjMwNSAyOTkuMDIsMTg1LjAwNyAzMTAuNTIsMTk4Ljc3NyBDMzE5LjM5LDIwOS40MDcgMzE2LjA4MywyMDguMDE4IDMyNy4xMzMsMjE2Ljk2OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9InBlcnNvbi1tYXJyaWFnZSIgY29kZUxpbmU9IjIzIi8+PGxpbmUgeDE9IjI3OS45MyIgeTE9IjE1Ny40MjUiIHgyPSIyODcuMTU4IiB5Mj0iMTUzLjk5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIyODEuMjE2IiB5MT0iMTYwLjEzNiIgeDI9IjI4OC40NDQiIHkyPSIxNTYuNzA3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjI4NS4yNTkiIHkxPSIxNTkuMzI1IiB4Mj0iMjgxLjgzIiB5Mj0iMTUyLjA5NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIzMzQuOTAzIiB5MT0iMjIzLjI2MiIgeDI9IjM0NC44OTYiIHkyPSIyMjMuNjM0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjMzNC45MDMiIHkxPSIyMjMuMjYyIiB4Mj0iMzM3LjM0NCIgeTI9IjIzMi45NTkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMzM0LjkwMyIgeTE9IjIyMy4yNjIiIHgyPSIzNDEuMTIiIHkyPSIyMjguMjk3IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGVsbGlwc2UgY3g9IjMzMC4yNDEiIGN5PSIyMTkuNDg1IiByeD0iNCIgcnk9IjQiIGZpbGw9Im5vbmUiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48dGV4dCB4PSIzMTEuNTIiIHk9IjE5NC44NDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjY2LjYwNiI+cGFydG5lcl9pZDwvdGV4dD48L2c+PCEtLWxpbmsgcGVyc29uIHRvIG1hcnJpYWdlLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDMiIGlkPSJsbms3IiBkYXRhLXNvdXJjZS1saW5lPSIyNCIgZGF0YS1saW5rLXR5cGU9ImNyb3dmb290Ij48cGF0aCBkPSJNMzU1LjkzOSwxNTMuNjk5IEMzNjguMTg5LDE2My40NDkgMzczLjQxLDE2OS41MTcgMzgyLjUyLDE4MS43NzcgQzM5Mi42NiwxOTUuNDM3IDM5NC41NjcsMTk1LjM5NiAzOTguOTE3LDIxMS4yODYiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJwZXJzb24tbWFycmlhZ2UtMSIgY29kZUxpbmU9IjI0Ii8+PGxpbmUgeDE9IjM1MC4zMTkiIHkxPSIxNTQuMzM4IiB4Mj0iMzU1LjMwMSIgeTI9IjE0OC4wNzgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iMzUyLjY2NiIgeTE9IjE1Ni4yMDYiIHgyPSIzNTcuNjQ4IiB5Mj0iMTQ5Ljk0NiIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSIzNTUuOTM5IiB5MT0iMTUzLjY5OSIgeDI9IjM0OS42OCIgeTI9IjE0OC43MTciIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiLz48bGluZSB4MT0iNDAxLjU1OCIgeTE9IjIyMC45MzEiIHgyPSI0MDkuNDU3IiB5Mj0iMjI3LjA2MyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxsaW5lIHgxPSI0MDEuNTU4IiB5MT0iMjIwLjkzMSIgeDI9IjM5Ny44ODMiIHkyPSIyMzAuMjMxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PGxpbmUgeDE9IjQwMS41NTgiIHkxPSIyMjAuOTMxIiB4Mj0iNDAzLjY3IiB5Mj0iMjI4LjY0NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIvPjxlbGxpcHNlIGN4PSIzOTkuOTczIiBjeT0iMjE1LjE0NCIgcng9IjQiIHJ5PSI0IiBmaWxsPSJub25lIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7Ii8+PHRleHQgeD0iMzkyLjk3IiB5PSIxOTQuODQ0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI1Mi45OTciPm90aGVyX2lkPC90ZXh0PjwvZz48P3BsYW50dW1sLXNyYyBBeWFpb0tiTFVCOWhyLUZjdEktTWhOZ3dUV0FHeU5KYmhBVkJUcHprTkZUWXVPaHRVcGdVaHJjWk82SWV5N3ByV2xUeEVoYW9DYkRJNVA4cFl2OXBLaGJJeXFlb0lvZUxiMGZJWXVocHludXR6ODBDUWtYTEthV2lMZTI4QUxIcFFJYmFmWVhPQU5ad1hSWXdrbU9mc0RXNFVEbFBTVWRnMFlNSXl1NWNNSWM0azRRNDA3YzlFUGJiZ0dZTEc5NllyQnB5cWhwYUwySnpOQks4TW5FMXlZTTl3UWIwWXc1a1h6YURhbTVSZHZvSGNQQ0laeUtIR0NlRHYxT2pnMFB5UWUza0hUWVNjclhLYjBjbjYxZk1LOGpYNGxZejNSSWo5Mi1yMkRxd2c1bG9JcDltb0RMb0dHRXJmYVBORHh5UW9Qak1TNF9ZS0dCdDk5ZVFrQUVqYTVvNk1tdENWRzAwPz48L2c+PC9zdmc+" class="uml" alt="uml diagram" title="" /></p>
+<ul>
+<li><strong>親が 2 人なので、親子を別の表にする</strong>: 第 16 章の <code>group_company</code> は、親を 1 つの列（<code>parent_id</code>）で持ちました。人の親は 2 人いるので、列を 2 つ（父・母）にすると、親が 1 人しか分からない人や、親の順番の意味が問題になります。親子の表（<code>parentage</code>）の 1 行を 1 つの親子の関係にし、主キーを（子, 親）の組にします。人の表への外部キーが 2 本ある、多対多の関連の表です。婚姻も、人の行を互いに指し合わないように、関連の表にします</li>
+<li><strong>表からドメインモデルへ</strong>: 完成形の <code>load_family</code> は、親を先に組み立てる再帰で、<code>Person</code> の木を作ります。表の行の順番に関わらず、親が先にできます。組み立てた家族は、コードで書いた <code>KAKU_FAMILY</code> と、属性まで等しくなります（テストで確かめます）</li>
+<li><strong>子孫は再帰の問い合わせで</strong>: <code>descendants_in_table</code> は、第 16 章と同じ <code>WITH RECURSIVE</code> で、子孫と世代を求めます。<code>UNION</code>（<code>UNION ALL</code> ではない）にしたので、2 人の親から同じ子にたどり着いても、行は 1 つです</li>
+<li><strong>放棄は人の列にした</strong>: 相続放棄は、本当は相続ごとの選択です。この連載の共通データは相続を 1 つしか扱わないので、<code>person.renounced</code> に置きました。相続を何度も扱うなら、相続の表と、相続ごとの選択の表に分けます</li>
+</ul>
+<h2 id="216">21.6 予想の答え合わせ<a class="headerlink" href="#216" title="Permanent link">&para;</a></h2>
+<p>次の内容を <code>practice/chapter21/answer.py</code> に保存して、<code>uv run python -m practice.chapter21.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter21.inheritance</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">KAKU_FAMILY</span><span class="p">,</span>
+    <span class="n">Acceptance</span><span class="p">,</span>
+    <span class="n">Debtor</span><span class="p">,</span>
+    <span class="n">Family</span><span class="p">,</span>
+    <span class="n">InsolvencyAim</span><span class="p">,</span>
+    <span class="n">Marriage</span><span class="p">,</span>
+    <span class="n">Person</span><span class="p">,</span>
+    <span class="n">acceptance_deadline</span><span class="p">,</span>
+    <span class="n">acceptance_violations</span><span class="p">,</span>
+    <span class="n">classify_procedure</span><span class="p">,</span>
+    <span class="n">reserved_portions</span><span class="p">,</span>
+    <span class="n">statutory_shares</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="n">KAKU_FAMILY</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"F"</span><span class="p">)</span>
+<span class="n">shares</span> <span class="o">=</span> <span class="n">statutory_shares</span><span class="p">(</span><span class="n">KAKU_FAMILY</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">share</span><span class="p">)</span> <span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">share</span> <span class="ow">in</span> <span class="n">shares</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">renounced</span> <span class="o">=</span> <span class="n">Family</span><span class="p">(</span>
+    <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">replace</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">renounced</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="s2">"A"</span> <span class="k">else</span> <span class="n">p</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">KAKU_FAMILY</span><span class="o">.</span><span class="n">members</span>
+    <span class="p">),</span>
+    <span class="n">KAKU_FAMILY</span><span class="o">.</span><span class="n">marriages</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">statutory_shares</span><span class="p">(</span><span class="n">renounced</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">father</span><span class="p">,</span> <span class="n">mother</span><span class="p">,</span> <span class="n">spouse</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"P1"</span><span class="p">),</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"P2"</span><span class="p">),</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"S2"</span><span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">"D"</span><span class="p">,</span> <span class="p">(</span><span class="n">father</span><span class="p">,</span> <span class="n">mother</span><span class="p">),</span> <span class="n">alive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">other</span> <span class="o">=</span> <span class="n">Family</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">father</span><span class="p">,</span> <span class="n">mother</span><span class="p">,</span> <span class="n">spouse</span><span class="p">),</span> <span class="p">(</span><span class="n">Marriage</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">spouse</span><span class="p">),))</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">statutory_shares</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">reserved_portions</span><span class="p">(</span><span class="n">KAKU_FAMILY</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">acceptance_deadline</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)))</span>
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">acceptance_violations</span><span class="p">(</span>
+    <span class="n">Acceptance</span><span class="o">.</span><span class="n">LIMITED</span><span class="p">,</span> <span class="p">{</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">},</span> <span class="nb">set</span><span class="p">(</span><span class="n">shares</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">article</span><span class="p">,</span> <span class="n">v</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classify_procedure</span><span class="p">(</span><span class="n">InsolvencyAim</span><span class="o">.</span><span class="n">REBUILDING</span><span class="p">,</span> <span class="n">Debtor</span><span class="o">.</span><span class="n">STOCK_COMPANY</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>{'S': '1/2', 'A': '1/4', 'B1': '1/8', 'B2': '1/8'}
+{'S': '1/2', 'B1': '1/4', 'B2': '1/4'}
+{'S2': '2/3', 'P1': '1/6', 'P2': '1/6'}
+{'S': '1/4', 'A': '1/8', 'B1': '1/16', 'B2': '1/16'}
+2026-06-10
+民法 第 923 条 限定承認は、相続人の全員が共同でしなければならない
+会社更生
+</code></pre></div>
+<ul>
+<li>1 つ目の問い: S が 1/2、A が 1/4、B1 と B2 が 1/8 ずつです。B の 1/4 を、B1 と B2 が代わりに受けて等分します。B の配偶者 BS と、A の配偶者 AS は相続人ではありません</li>
+<li>2 つ目の問い: S が 1/2、B1 と B2 が 1/4 ずつです。A は初めから相続人でなかったことになり、子の 1/2 を B の系統だけで受けます。A に子がいても、その子は代わりに受けません</li>
+<li>3 つ目の問い: 配偶者が 2/3、父母が 1/6 ずつです</li>
+<li>6 つ目の問い: 限定承認は、相続人の全員（S・A・B1・B2）が共同でしなければなりません</li>
+</ul>
+<p>オブジェクト図は、実装から生成したものです。</p>
+<!-- diagram: ch21-kaku-family -->
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIGRhdGEtZGlhZ3JhbS10eXBlPSJDTEFTUyIgc3R5bGU9IndpZHRoOjEzNThweDtoZWlnaHQ6NTkwcHg7YmFja2dyb3VuZDojRkZGRkZGOyIgd2lkdGg9IjEzNThweCIgaGVpZ2h0PSI1OTBweCIgdmlld0JveD0iMCAwIDEzNTggNTkwIiB6b29tQW5kUGFuPSJtYWduaWZ5IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBjb250ZW50U3R5bGVUeXBlPSJ0ZXh0L2NzcyI+PD9wbGFudHVtbCAxLjIwMjYuMTA/PjxkZWZzLz48ZyBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nIj48ZyBjbGFzcz0idGl0bGUiIGRhdGEtc291cmNlLWxpbmU9IjEiPjx0ZXh0IHg9IjU5MS4xMzIiIHk9IjIyLjk5NSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTY5LjIzIiBmb250LXdlaWdodD0iNzAwIj7libXmpa3ogIXjga7lrrbml4/vvIjnrKwgMjEg56ug77yJPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvMSIgaWQ9ImVudDAwMDEiIGRhdGEtc291cmNlLWxpbmU9IjIiPjxyZWN0IHg9IjYwNS42OSIgeT0iNDQuMjk3IiB3aWR0aD0iMTIxLjA1MSIgaGVpZ2h0PSIzNi4yOTciIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjYxMi42OSIgeT0iNTkuMjkyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMDcuMDUxIj46RmFtaWx544CM5a625peP44CNPC90ZXh0PjxsaW5lIHgxPSI2MDYuNjkiIHkxPSI2NC41OTQiIHgyPSI3MjUuNzQxIiB5Mj0iNjQuNTk0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0ibzIiIGlkPSJlbnQwMDAyIiBkYXRhLXNvdXJjZS1saW5lPSI0Ij48cmVjdCB4PSIzNTUuMzEiIHk9IjQ4Mi4yNjciIHdpZHRoPSIxNDMuODExIiBoZWlnaHQ9IjkzLjQ4NCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iMzgwLjA4NSIgeT0iNDk3LjI2MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTQuMjYxIj46UGVyc29u44CM5Lq644CNPC90ZXh0PjxsaW5lIHgxPSIzNTYuMzEiIHkxPSI1MDIuNTY0IiB4Mj0iNDk4LjEyMSIgeTI9IjUwMi41NjQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjM2MS4zMSIgeT0iNTE5LjU1OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNzAuMTQ0Ij5jb2RlID0gJ0YnPC90ZXh0Pjx0ZXh0IHg9IjM2MS4zMSIgeT0iNTM1Ljg1NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODUuMDQ2Ij5wYXJlbnRzID0gKCk8L3RleHQ+PHRleHQgeD0iMzYxLjMxIiB5PSI1NTIuMTUzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5MC4zMTYiPmFsaXZlID0gRmFsc2U8L3RleHQ+PHRleHQgeD0iMzYxLjMxIiB5PSI1NjguNDQ5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzEuODExIj5yZW5vdW5jZWQgPSBGYWxzZTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0ibzMiIGlkPSJlbnQwMDAzIiBkYXRhLXNvdXJjZS1saW5lPSIxMCI+PHJlY3QgeD0iODUxLjMxIiB5PSI0ODIuMjY3IiB3aWR0aD0iMTQzLjgxMSIgaGVpZ2h0PSI5My40ODQiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9Ijg3Ni4wODUiIHk9IjQ5Ny4yNjIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijk0LjI2MSI+OlBlcnNvbuOAjOS6uuOAjTwvdGV4dD48bGluZSB4MT0iODUyLjMxIiB5MT0iNTAyLjU2NCIgeDI9Ijk5NC4xMjEiIHkyPSI1MDIuNTY0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSI4NTcuMzEiIHk9IjUxOS41NTkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjcwLjk3OCI+Y29kZSA9ICdTJzwvdGV4dD48dGV4dCB4PSI4NTcuMzEiIHk9IjUzNS44NTYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijg1LjA0NiI+cGFyZW50cyA9ICgpPC90ZXh0Pjx0ZXh0IHg9Ijg1Ny4zMSIgeT0iNTUyLjE1MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODUuNjgyIj5hbGl2ZSA9IFRydWU8L3RleHQ+PHRleHQgeD0iODU3LjMxIiB5PSI1NjguNDQ5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzEuODExIj5yZW5vdW5jZWQgPSBGYWxzZTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0ibzQiIGlkPSJlbnQwMDA0IiBkYXRhLXNvdXJjZS1saW5lPSIxNiI+PHJlY3QgeD0iMTI3LjMxIiB5PSIzMTkuOTI3IiB3aWR0aD0iMTQzLjgxMSIgaGVpZ2h0PSI3Ny4xODgiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjE1Mi4wODUiIHk9IjMzNC45MjIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijk0LjI2MSI+OlBlcnNvbuOAjOS6uuOAjTwvdGV4dD48bGluZSB4MT0iMTI4LjMxIiB5MT0iMzQwLjIyNCIgeDI9IjI3MC4xMjEiIHkyPSIzNDAuMjI0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSIxMzMuMzEiIHk9IjM1Ny4yMTkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjcxLjY2OCI+Y29kZSA9ICdBJzwvdGV4dD48dGV4dCB4PSIxMzMuMzEiIHk9IjM3My41MTYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijg1LjY4MiI+YWxpdmUgPSBUcnVlPC90ZXh0Pjx0ZXh0IHg9IjEzMy4zMSIgeT0iMzg5LjgxMyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTMxLjgxMSI+cmVub3VuY2VkID0gRmFsc2U8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Im81IiBpZD0iZW50MDAwNSIgZGF0YS1zb3VyY2UtbGluZT0iMjEiPjxyZWN0IHg9IjMwNi4zMSIgeT0iMzExLjc3NyIgd2lkdGg9IjE0My44MTEiIGhlaWdodD0iOTMuNDg0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSIzMzEuMDg1IiB5PSIzMjYuNzcyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5NC4yNjEiPjpQZXJzb27jgIzkurrjgI08L3RleHQ+PGxpbmUgeDE9IjMwNy4zMSIgeTE9IjMzMi4wNzQiIHgyPSI0NDkuMTIxIiB5Mj0iMzMyLjA3NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7Ii8+PHRleHQgeD0iMzEyLjMxIiB5PSIzNDkuMDY5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4MC41NTUiPmNvZGUgPSAnQVMnPC90ZXh0Pjx0ZXh0IHg9IjMxMi4zMSIgeT0iMzY1LjM2NiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODUuMDQ2Ij5wYXJlbnRzID0gKCk8L3RleHQ+PHRleHQgeD0iMzEyLjMxIiB5PSIzODEuNjYzIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4NS42ODIiPmFsaXZlID0gVHJ1ZTwvdGV4dD48dGV4dCB4PSIzMTIuMzEiIHk9IjM5Ny45NTkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEzMS44MTEiPnJlbm91bmNlZCA9IEZhbHNlPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvNiIgaWQ9ImVudDAwMDYiIGRhdGEtc291cmNlLWxpbmU9IjI3Ij48cmVjdCB4PSI2NzkuMzEiIHk9IjMxOS45MjciIHdpZHRoPSIxNDMuODExIiBoZWlnaHQ9Ijc3LjE4OCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iNzA0LjA4NSIgeT0iMzM0LjkyMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTQuMjYxIj46UGVyc29u44CM5Lq644CNPC90ZXh0PjxsaW5lIHgxPSI2ODAuMzEiIHkxPSIzNDAuMjI0IiB4Mj0iODIyLjEyMSIgeTI9IjM0MC4yMjQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9IjY4NS4zMSIgeT0iMzU3LjIxOSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iNzEuNjk1Ij5jb2RlID0gJ0InPC90ZXh0Pjx0ZXh0IHg9IjY4NS4zMSIgeT0iMzczLjUxNiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTAuMzE2Ij5hbGl2ZSA9IEZhbHNlPC90ZXh0Pjx0ZXh0IHg9IjY4NS4zMSIgeT0iMzg5LjgxMyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTMxLjgxMSI+cmVub3VuY2VkID0gRmFsc2U8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Im83IiBpZD0iZW50MDAwNyIgZGF0YS1zb3VyY2UtbGluZT0iMzIiPjxyZWN0IHg9Ijg2Ni4zMSIgeT0iMzExLjc3NyIgd2lkdGg9IjE0My44MTEiIGhlaWdodD0iOTMuNDg0IiBmaWxsPSIjRjFGMUYxIiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiIHJ4PSIyLjUiIHJ5PSIyLjUiLz48dGV4dCB4PSI4OTEuMDg1IiB5PSIzMjYuNzcyIiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI5NC4yNjEiPjpQZXJzb27jgIzkurrjgI08L3RleHQ+PGxpbmUgeDE9Ijg2Ny4zMSIgeTE9IjMzMi4wNzQiIHgyPSIxMDA5LjEyMSIgeTI9IjMzMi4wNzQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9Ijg3Mi4zMSIgeT0iMzQ5LjA2OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODAuNTgyIj5jb2RlID0gJ0JTJzwvdGV4dD48dGV4dCB4PSI4NzIuMzEiIHk9IjM2NS4zNjYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijg1LjA0NiI+cGFyZW50cyA9ICgpPC90ZXh0Pjx0ZXh0IHg9Ijg3Mi4zMSIgeT0iMzgxLjY2MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODUuNjgyIj5hbGl2ZSA9IFRydWU8L3RleHQ+PHRleHQgeD0iODcyLjMxIiB5PSIzOTcuOTU5IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIxMzEuODExIj5yZW5vdW5jZWQgPSBGYWxzZTwvdGV4dD48L2c+PGcgY2xhc3M9ImVudGl0eSIgZGF0YS1xdWFsaWZpZWQtbmFtZT0ibzgiIGlkPSJlbnQwMDA4IiBkYXRhLXNvdXJjZS1saW5lPSIzOCI+PHJlY3QgeD0iNTk0LjMxIiB5PSIxNTcuNTg3IiB3aWR0aD0iMTQzLjgxMSIgaGVpZ2h0PSI3Ny4xODgiIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjYxOS4wODUiIHk9IjE3Mi41ODIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijk0LjI2MSI+OlBlcnNvbuOAjOS6uuOAjTwvdGV4dD48bGluZSB4MT0iNTk1LjMxIiB5MT0iMTc3Ljg4NCIgeDI9IjczNy4xMjEiIHkyPSIxNzcuODg0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48dGV4dCB4PSI2MDAuMzEiIHk9IjE5NC44NzkiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjgwLjYwMyI+Y29kZSA9ICdCMSc8L3RleHQ+PHRleHQgeD0iNjAwLjMxIiB5PSIyMTEuMTc2IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSI4NS42ODIiPmFsaXZlID0gVHJ1ZTwvdGV4dD48dGV4dCB4PSI2MDAuMzEiIHk9IjIyNy40NzMiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEzMS44MTEiPnJlbm91bmNlZCA9IEZhbHNlPC90ZXh0PjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvOSIgaWQ9ImVudDAwMDkiIGRhdGEtc291cmNlLWxpbmU9IjQzIj48cmVjdCB4PSI3NzMuMzEiIHk9IjE1Ny41ODciIHdpZHRoPSIxNDMuODExIiBoZWlnaHQ9Ijc3LjE4OCIgZmlsbD0iI0YxRjFGMSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDowLjU7IiByeD0iMi41IiByeT0iMi41Ii8+PHRleHQgeD0iNzk4LjA4NSIgeT0iMTcyLjU4MiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iOTQuMjYxIj46UGVyc29u44CM5Lq644CNPC90ZXh0PjxsaW5lIHgxPSI3NzQuMzEiIHkxPSIxNzcuODg0IiB4Mj0iOTE2LjEyMSIgeTI9IjE3Ny44ODQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjx0ZXh0IHg9Ijc3OS4zMSIgeT0iMTk0Ljg3OSIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iODAuNjAzIj5jb2RlID0gJ0IyJzwvdGV4dD48dGV4dCB4PSI3NzkuMzEiIHk9IjIxMS4xNzYiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9Ijg1LjY4MiI+YWxpdmUgPSBUcnVlPC90ZXh0Pjx0ZXh0IHg9Ijc3OS4zMSIgeT0iMjI3LjQ3MyIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTMxLjgxMSI+cmVub3VuY2VkID0gRmFsc2U8L3RleHQ+PC9nPjxnIGNsYXNzPSJlbnRpdHkiIGRhdGEtcXVhbGlmaWVkLW5hbWU9Im8xMCIgaWQ9ImVudDAwMTAiIGRhdGEtc291cmNlLWxpbmU9IjQ4Ij48cmVjdCB4PSIxMDQ0Ljc5IiB5PSIzNDAuMzc3IiB3aWR0aD0iMTM2Ljg1NSIgaGVpZ2h0PSIzNi4yOTciIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjEwNTEuNzkiIHk9IjM1NS4zNzIiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTQiIHRleHRMZW5ndGg9IjEyMi44NTUiPjpNYXJyaWFnZeOAjOWpmuWnu+OAjTwvdGV4dD48bGluZSB4MT0iMTA0NS43OSIgeTE9IjM2MC42NzQiIHgyPSIxMTgwLjY0NSIgeTI9IjM2MC42NzQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvMTEiIGlkPSJlbnQwMDExIiBkYXRhLXNvdXJjZS1saW5lPSI1MCI+PHJlY3QgeD0iMTU2Ljc5IiB5PSIxNzguMDM3IiB3aWR0aD0iMTM2Ljg1NSIgaGVpZ2h0PSIzNi4yOTciIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9IjE2My43OSIgeT0iMTkzLjAzMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTIyLjg1NSI+Ok1hcnJpYWdl44CM5ama5ae744CNPC90ZXh0PjxsaW5lIHgxPSIxNTcuNzkiIHkxPSIxOTguMzM0IiB4Mj0iMjkyLjY0NSIgeTI9IjE5OC4zMzQiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIvPjwvZz48ZyBjbGFzcz0iZW50aXR5IiBkYXRhLXF1YWxpZmllZC1uYW1lPSJvMTIiIGlkPSJlbnQwMDEyIiBkYXRhLXNvdXJjZS1saW5lPSI1MiI+PHJlY3QgeD0iOTUxLjc5IiB5PSIxNzguMDM3IiB3aWR0aD0iMTM2Ljg1NSIgaGVpZ2h0PSIzNi4yOTciIGZpbGw9IiNGMUYxRjEiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MC41OyIgcng9IjIuNSIgcnk9IjIuNSIvPjx0ZXh0IHg9Ijk1OC43OSIgeT0iMTkzLjAzMiIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxNCIgdGV4dExlbmd0aD0iMTIyLjg1NSI+Ok1hcnJpYWdl44CM5ama5ae744CNPC90ZXh0PjxsaW5lIHgxPSI5NTIuNzkiIHkxPSIxOTguMzM0IiB4Mj0iMTA4Ny42NDUiIHkyPSIxOTguMzM0IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjAuNTsiLz48L2c+PCEtLWxpbmsgbzEgdG8gbzItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwMiIgaWQ9ImxuazEzIiBkYXRhLXNvdXJjZS1saW5lPSI1NCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik02MDUuNiw2My44NTcgQzQ4MC4zNSw2NS40NzcgMTk3LjM2LDczLjI4NyAxMDkuMjEsMTEwLjU4NyBDNzkuOTEsMTIyLjk4NyA3Mi40NSwxMzAuODQ3IDU1LjIxLDE1Ny41ODcgQzI0LjM0LDIwNS41MDcgNiwyMjcuNDQ3IDIzLjIxLDI4MS43NzcgQzQzLjQ5LDM0NS43NzcgNTcuMzEsMzYzLjkyNyAxMTAuMjEsNDA1LjI2NyBDMTgzLjQ2LDQ2Mi40ODcgMjgxLjcxOSw0OTQuNTQ0IDM1MC4yMTksNTExLjY3NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW8yIiBjb2RlTGluZT0iNTQiLz48cG9seWdvbiBwb2ludHM9IjM1NS4wNyw1MTIuODg3LDM0Ny4zMDksNTA2LjgyMywzNTAuMjE5LDUxMS42NzQsMzQ1LjM2OCw1MTQuNTg0LDM1NS4wNyw1MTIuODg3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjI0LjIxIiB5PSIyNzcuODQ0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2MS42OTMiPm1lbWJlcnM8L3RleHQ+PC9nPjwhLS1saW5rIG8xIHRvIG8zLS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDMiIGlkPSJsbmsxNCIgZGF0YS1zb3VyY2UtbGluZT0iNTUiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNzI3LjE5LDYzLjc5NyBDODIxLjM3LDY1LjU0NyAxMDA3LjMzLDczLjg3NyAxMTYwLjIxLDExMC41ODcgQzEyMTUuNTEsMTIzLjg2NyAxMjQ3LjIzLDExMC41NzcgMTI3OS4yMSwxNTcuNTg3IEMxMzMyLjAzLDIzNS4yNDcgMTIwNi44NCwzOTcuNzg3IDExOTkuMjEsNDA1LjI2NyBDMTE0Mi41Niw0NjAuNzc3IDEwNjEuMzE1LDQ5Mi4xNTUgMTAwMC4zNzUsNTA5LjY3NSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW8zIiBjb2RlTGluZT0iNTUiLz48cG9seWdvbiBwb2ludHM9Ijk5NS41Nyw1MTEuMDU3LDEwMDUuMzI1LDUxMi40MTQsMTAwMC4zNzUsNTA5LjY3NSwxMDAzLjExNCw1MDQuNzI2LDk5NS41Nyw1MTEuMDU3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjEyODAuOCIgeT0iMjc3Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNjEuNjkzIj5tZW1iZXJzPC90ZXh0PjwvZz48IS0tbGluayBvMSB0byBvNC0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA0IiBpZD0ibG5rMTUiIGRhdGEtc291cmNlLWxpbmU9IjU2IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTYwNS4yMSw2My4xMTcgQzQ2Ny40NCw2My44NzcgMTM5LjMyLDc0LjUzNyA3Ni4yMSwxNTcuNTg3IEMzNS42NiwyMTAuOTY3IDk0LjE2MywyNzUuMTAzIDE0My45MTMsMzE2LjQxMyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW80IiBjb2RlTGluZT0iNTYiLz48cG9seWdvbiBwb2ludHM9IjE0Ny43NiwzMTkuNjA3LDE0My4zOTEsMzEwLjc4LDE0My45MTMsMzE2LjQxMywxMzguMjgxLDMxNi45MzUsMTQ3Ljc2LDMxOS42MDciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iNzcuMjEiIHk9IjIwMC43NTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjYxLjY5MyI+bWVtYmVyczwvdGV4dD48L2c+PCEtLWxpbmsgbzEgdG8gbzUtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwNSIgaWQ9ImxuazE2IiBkYXRhLXNvdXJjZS1saW5lPSI1NyIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik02MDUuMjIsNzEuNjY3IEM1NTEuNTgsODIuMTk3IDQ3NS41LDEwNS43MzcgNDMyLjIxLDE1Ny41ODcgQzM5NS42OSwyMDEuMzM3IDM4NC4xMjQsMjYyLjU2NiAzODAuMjg0LDMwNi42NjYiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJvMS10by1vNSIgY29kZUxpbmU9IjU3Ii8+PHBvbHlnb24gcG9pbnRzPSIzNzkuODUsMzExLjY0NywzODQuNjE2LDMwMy4wMjgsMzgwLjI4NCwzMDYuNjY2LDM3Ni42NDYsMzAyLjMzNCwzNzkuODUsMzExLjY0NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSI0MzMuMjEiIHk9IjIwMC43NTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjYxLjY5MyI+bWVtYmVyczwvdGV4dD48L2c+PCEtLWxpbmsgbzEgdG8gbzYtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwNiIgaWQ9ImxuazE3IiBkYXRhLXNvdXJjZS1saW5lPSI1OCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik02MTIuNzYsODAuOTk3IEM1NzcuOTEsOTUuNTU3IDUzNS4xMywxMjAuMDI3IDUxNC4yMSwxNTcuNTg3IEM0OTcuNTIsMTg3LjU2NyA1MDEuNDMsMjAyLjk0NyA1MTQuMjEsMjM0Ljc3NyBDNTQwLjUsMzAwLjI0NyA2MTQuNDksMzMwLjA4NCA2NzQuMDgsMzQ0LjQ2NCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW82IiBjb2RlTGluZT0iNTgiLz48cG9seWdvbiBwb2ludHM9IjY3OC45NCwzNDUuNjM3LDY3MS4xMjksMzM5LjYzNyw2NzQuMDgsMzQ0LjQ2NCw2NjkuMjUzLDM0Ny40MTQsNjc4Ljk0LDM0NS42MzciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iNTE1LjIxIiB5PSIyMDAuNzU0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2MS42OTMiPm1lbWJlcnM8L3RleHQ+PC9nPjwhLS1saW5rIG8xIHRvIG83LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDEiIGRhdGEtZW50aXR5LTI9ImVudDAwMDciIGlkPSJsbmsxOCIgZGF0YS1zb3VyY2UtbGluZT0iNTkiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNzI2Ljk4LDY2LjkxNyBDODM2Ljg2LDc0LjY1NyAxMDYxLjM5LDk3LjU5NyAxMTA2LjIxLDE1Ny41ODcgQzExMjYuNzUsMTg1LjA3NyAxMTIxLjc1LDIwNC4xODcgMTEwNi4yMSwyMzQuNzc3IEMxMDk1LjM4LDI1Ni4xMTcgMTA1NC45NTcsMjg1LjU0NSAxMDE0LjQyNywzMTEuNTc1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzEtdG8tbzciIGNvZGVMaW5lPSI1OSIvPjxwb2x5Z29uIHBvaW50cz0iMTAxMC4yMiwzMTQuMjc3LDEwMTkuOTU0LDMxMi43NzksMTAxNC40MjcsMzExLjU3NSwxMDE1LjYzMSwzMDYuMDQ4LDEwMTAuMjIsMzE0LjI3NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIxMTIwLjgiIHk9IjIwMC43NTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjYxLjY5MyI+bWVtYmVyczwvdGV4dD48L2c+PCEtLWxpbmsgbzEgdG8gbzgtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwOCIgaWQ9ImxuazE5IiBkYXRhLXNvdXJjZS1saW5lPSI2MCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik02NjYuMjEsODAuOTM3IEM2NjYuMjEsMTAwLjMyNyA2NjYuMjEsMTI3LjE3NyA2NjYuMjEsMTUyLjMyNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW84IiBjb2RlTGluZT0iNjAiLz48cG9seWdvbiBwb2ludHM9IjY2Ni4yMSwxNTcuMzI3LDY3MC4yMSwxNDguMzI3LDY2Ni4yMSwxNTIuMzI3LDY2Mi4yMSwxNDguMzI3LDY2Ni4yMSwxNTcuMzI3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjY2Ny4yMSIgeT0iMTIzLjY1NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNjEuNjkzIj5tZW1iZXJzPC90ZXh0PjwvZz48IS0tbGluayBvMSB0byBvOS0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA5IiBpZD0ibG5rMjAiIGRhdGEtc291cmNlLWxpbmU9IjYxIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTY5My44Niw4MS4wODcgQzcwNy4xNCw4OS43MzcgNzIzLjE4LDEwMC40NTcgNzM3LjIxLDExMC41ODcgQzc1Ny41OSwxMjUuMjk3IDc3NS41OTEsMTM5LjE0MiA3OTQuMzMxLDE1My45OTIiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJvMS10by1vOSIgY29kZUxpbmU9IjYxIi8+PHBvbHlnb24gcG9pbnRzPSI3OTguMjUsMTU3LjA5Nyw3OTMuNjgsMTQ4LjM3Miw3OTQuMzMxLDE1My45OTIsNzg4LjcxMiwxNTQuNjQyLDc5OC4yNSwxNTcuMDk3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9Ijc1OS4zMyIgeT0iMTIzLjY1NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNjEuNjkzIj5tZW1iZXJzPC90ZXh0PjwvZz48IS0tbGluayBvMSB0byBvMTAtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAxMCIgaWQ9ImxuazIxIiBkYXRhLXNvdXJjZS1saW5lPSI2MiIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik03MjYuODMsNjQuMTM3IEM4NTMuNTYsNjcuMDg3IDExMzkuMTMsODIuMTQ3IDExOTEuMjEsMTU3LjU4NyBDMTIzMi44MSwyMTcuODM3IDExNjcuOTk0LDI5OS43MjUgMTEzNC4wNDQsMzM2LjI0NSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW8xMCIgY29kZUxpbmU9IjYyIi8+PHBvbHlnb24gcG9pbnRzPSIxMTMwLjY0LDMzOS45MDcsMTEzOS42OTcsMzM2LjAzOSwxMTM0LjA0NCwzMzYuMjQ1LDExMzMuODM4LDMzMC41OTIsMTEzMC42NCwzMzkuOTA3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjEyMDUuMjUiIHk9IjIwMC43NTQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjY1LjkyIj5tYXJyaWFnZXM8L3RleHQ+PC9nPjwhLS1saW5rIG8xIHRvIG8xMS0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDAxIiBkYXRhLWVudGl0eS0yPSJlbnQwMDExIiBpZD0ibG5rMjIiIGRhdGEtc291cmNlLWxpbmU9IjYzIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTYwNS41LDYzLjkzNyBDNTA4LjMyLDY1LjgxNyAzMjMuMzUsNzQuMjI3IDI3MC4yMSwxMTAuNTg3IEMyNDcuMTUsMTI2LjM3NyAyMzYuMzUsMTUzLjA2OCAyMzAuNzEsMTcyLjg1OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xLXRvLW8xMSIgY29kZUxpbmU9IjYzIi8+PHBvbHlnb24gcG9pbnRzPSIyMjkuMzQsMTc3LjY2NywyMzUuNjU0LDE3MC4xMDgsMjMwLjcxLDE3Mi44NTgsMjI3Ljk2LDE2Ny45MTUsMjI5LjM0LDE3Ny42NjciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iMjcxLjIxIiB5PSIxMjMuNjU0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2NS45MiI+bWFycmlhZ2VzPC90ZXh0PjwvZz48IS0tbGluayBvMSB0byBvMTItLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAwMSIgZGF0YS1lbnRpdHktMj0iZW50MDAxMiIgaWQ9ImxuazIzIiBkYXRhLXNvdXJjZS1saW5lPSI2NCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik03MjcuMjIsNzguOTc3IEM3NTguMTEsODcuMzc3IDc5Niw5OC40OTcgODI5LjIxLDExMC41ODcgQzg4NC41OSwxMzAuNzU3IDk0Mi4xMTQsMTU3LjI0IDk4MC4wNDQsMTc1LjQ4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzEtdG8tbzEyIiBjb2RlTGluZT0iNjQiLz48cG9seWdvbiBwb2ludHM9Ijk4NC41NSwxNzcuNjQ3LDk3OC4xNzMsMTcwLjE0Miw5ODAuMDQ0LDE3NS40OCw5NzQuNzA2LDE3Ny4zNTEsOTg0LjU1LDE3Ny42NDciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iODcyLjg2IiB5PSIxMjMuNjU0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI2NS45MiI+bWFycmlhZ2VzPC90ZXh0PjwvZz48IS0tbGluayBvNCB0byBvMi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA0IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMjQiIGRhdGEtc291cmNlLWxpbmU9IjY1IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTI1MC42NywzOTcuNTM3IEMyODQuNTUsNDIyLjU4NyAzMjUuMDk5LDQ1Mi41NDUgMzYwLjk2OSw0NzkuMDU1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzQtdG8tbzIiIGNvZGVMaW5lPSI2NSIvPjxwb2x5Z29uIHBvaW50cz0iMzY0Ljk5LDQ4Mi4wMjcsMzYwLjEzLDQ3My40NjEsMzYwLjk2OSw0NzkuMDU1LDM1NS4zNzUsNDc5Ljg5NSwzNjQuOTksNDgyLjAyNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIzMjEuMDUiIHk9IjQ0OC4zMzQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQ5LjY3Ij5wYXJlbnRzPC90ZXh0PjwvZz48IS0tbGluayBvNCB0byBvMy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA0IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rMjUiIGRhdGEtc291cmNlLWxpbmU9IjY2IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTI2OS42NywzOTcuNTQ3IEMyNzYuMTgsNDAwLjM4NyAyODIuNzYsNDAzLjAxNyAyODkuMjEsNDA1LjI2NyBDNDg2LjEyLDQ3My45MTcgNzI2LjYxMSw1MDcuMDQ0IDg0Ni4xMzEsNTIwLjMzNCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im80LXRvLW8zIiBjb2RlTGluZT0iNjYiLz48cG9seWdvbiBwb2ludHM9Ijg1MS4xLDUyMC44ODcsODQyLjU5Nyw1MTUuOTE3LDg0Ni4xMzEsNTIwLjMzNCw4NDEuNzEzLDUyMy44NjgsODUxLjEsNTIwLjg4NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSI0NDIuODUiIHk9IjQ0OC4zMzQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQ5LjY3Ij5wYXJlbnRzPC90ZXh0PjwvZz48IS0tbGluayBvNiB0byBvMi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA2IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMjYiIGRhdGEtc291cmNlLWxpbmU9IjY3IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTY3OC45MSwzOTcuMTE3IEM2MjUuNDcsNDI0LjkwNyA1NTcuNDY2LDQ2MC4yNyA1MDQuMDE2LDQ4OC4wNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im82LXRvLW8yIiBjb2RlTGluZT0iNjciLz48cG9seWdvbiBwb2ludHM9IjQ5OS41OCw0OTAuMzc3LDUwOS40MSw0ODkuNzczLDUwNC4wMTYsNDg4LjA3LDUwNS43MTksNDgyLjY3NSw0OTkuNTgsNDkwLjM3NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSI1OTkuOTMiIHk9IjQ0OC4zMzQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQ5LjY3Ij5wYXJlbnRzPC90ZXh0PjwvZz48IS0tbGluayBvNiB0byBvMy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA2IiBkYXRhLWVudGl0eS0yPSJlbnQwMDAzIiBpZD0ibG5rMjciIGRhdGEtc291cmNlLWxpbmU9IjY4IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTc4OS44MSwzOTcuMzI3IEM4MTUuMzcsNDIyLjM2NyA4NDUuNDY4LDQ1MS44NDggODcyLjU4OCw0NzguNDE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzYtdG8tbzMiIGNvZGVMaW5lPSI2OCIvPjxwb2x5Z29uIHBvaW50cz0iODc2LjE2LDQ4MS45MTcsODcyLjUzLDQ3Mi43NjEsODcyLjU4OCw0NzguNDE4LDg2Ni45MzIsNDc4LjQ3Niw4NzYuMTYsNDgxLjkxNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSI4NDMuMzciIHk9IjQ0OC4zMzQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQ5LjY3Ij5wYXJlbnRzPC90ZXh0PjwvZz48IS0tbGluayBvOCB0byBvNi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA4IiBkYXRhLWVudGl0eS0yPSJlbnQwMDA2IiBpZD0ibG5rMjgiIGRhdGEtc291cmNlLWxpbmU9IjY5IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTU5My45OCwyMzAuMjk3IEM1NzMuMjYsMjQ0LjUzNyA1NTkuMzYsMjYyLjM3NyA1NzIuMjEsMjgxLjc3NyBDNTk1Ljk4LDMxNy42MzcgNjM1LjYyOCwzMzUuMzE5IDY3NC4zMDgsMzQ1LjI4OSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im84LXRvLW82IiBjb2RlTGluZT0iNjkiLz48cG9seWdvbiBwb2ludHM9IjY3OS4xNSwzNDYuNTM3LDY3MS40MzMsMzQwLjQxNyw2NzQuMzA4LDM0NS4yODksNjY5LjQzNiwzNDguMTY0LDY3OS4xNSwzNDYuNTM3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjU3My4yMSIgeT0iMjc3Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNDkuNjciPnBhcmVudHM8L3RleHQ+PC9nPjwhLS1saW5rIG84IHRvIG83LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDgiIGRhdGEtZW50aXR5LTI9ImVudDAwMDciIGlkPSJsbmsyOSIgZGF0YS1zb3VyY2UtbGluZT0iNzAiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNjY3LjgxLDIzNS4wMzcgQzY3MC40OCwyNTEuNTU3IDY3Ni40MiwyNjkuODM3IDY4OS4yMSwyODEuNzc3IEM3MzkuMjQsMzI4LjQ1NyA3NzUuMTksMjkwLjQ4NyA4NDAuMjEsMzExLjc3NyBDODQ4LjY5LDMxNC41NTcgODUyLjc3MywzMTUuOTU3IDg2MS4zMzMsMzE5LjUxNyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im84LXRvLW83IiBjb2RlTGluZT0iNzAiLz48cG9seWdvbiBwb2ludHM9Ijg2NS45NSwzMjEuNDM3LDg1OS4xNzYsMzE0LjI4OCw4NjEuMzMzLDMxOS41MTcsODU2LjEwNCwzMjEuNjc0LDg2NS45NSwzMjEuNDM3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjY5MC4yMSIgeT0iMjc3Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNDkuNjciPnBhcmVudHM8L3RleHQ+PC9nPjwhLS1saW5rIG85IHRvIG82LS0+PGcgY2xhc3M9ImxpbmsiIGRhdGEtZW50aXR5LTE9ImVudDAwMDkiIGRhdGEtZW50aXR5LTI9ImVudDAwMDYiIGlkPSJsbmszMCIgZGF0YS1zb3VyY2UtbGluZT0iNzEiIGRhdGEtbGluay10eXBlPSJkZXBlbmRlbmN5Ij48cGF0aCBkPSJNNzc4Ljc0LDIzNC45ODcgQzc2OC45MywyNDMuNTA3IDc2MC4xNSwyNTMuNDQ3IDc1NC4yMSwyNjQuNzc3IEM3NDUuNTUsMjgxLjMzNyA3NDMuODI4LDI5Ni45MzUgNzQ0Ljg1OCwzMTQuNTE1IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzktdG8tbzYiIGNvZGVMaW5lPSI3MSIvPjxwb2x5Z29uIHBvaW50cz0iNzQ1LjE1LDMxOS41MDcsNzQ4LjYxNywzMTAuMjg4LDc0NC44NTgsMzE0LjUxNSw3NDAuNjMsMzEwLjc1Niw3NDUuMTUsMzE5LjUwNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSI3NTUuMjEiIHk9IjI3Ny44NDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjQ5LjY3Ij5wYXJlbnRzPC90ZXh0PjwvZz48IS0tbGluayBvOSB0byBvNy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDA5IiBkYXRhLWVudGl0eS0yPSJlbnQwMDA3IiBpZD0ibG5rMzEiIGRhdGEtc291cmNlLWxpbmU9IjcyIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTg3OC41NSwyMzUuMTY3IEM4ODUuODgsMjQ0LjQ5NyA4OTMuMjMsMjU0LjcwNyA4OTkuMjEsMjY0Ljc3NyBDOTA3Ljg3LDI3OS4zNDcgOTEzLjY3NywyOTEuNTU1IDkxOS44OTcsMzA2Ljg1NSIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im85LXRvLW83IiBjb2RlTGluZT0iNzIiLz48cG9seWdvbiBwb2ludHM9IjkyMS43OCwzMTEuNDg3LDkyMi4wOTYsMzAxLjY0Myw5MTkuODk3LDMwNi44NTUsOTE0LjY4NSwzMDQuNjU2LDkyMS43OCwzMTEuNDg3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjkwOS4zOSIgeT0iMjc3Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNDkuNjciPnBhcmVudHM8L3RleHQ+PC9nPjwhLS1saW5rIG8xMCB0byBvMi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDEwIiBkYXRhLWVudGl0eS0yPSJlbnQwMDAyIiBpZD0ibG5rMzIiIGRhdGEtc291cmNlLWxpbmU9IjczIiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTEwODYuNDcsMzc3LjA3NyBDMTA3MC4wNCwzODYuOTk3IDEwNDguMTksMzk4LjY5NyAxMDI3LjIxLDQwNS4yNjcgQzkxOS4xNSw0MzkuMDk3IDg4NS40Miw0MTMuOTI3IDc3NC4yMSw0MzUuMjY3IEM2NzcuOTEsNDUzLjc0NyA1NzMuNzc4LDQ4My4wNzYgNTA0LjA3OCw1MDQuMDU2IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzEwLXRvLW8yIiBjb2RlTGluZT0iNzMiLz48cG9seWdvbiBwb2ludHM9IjQ5OS4yOSw1MDUuNDk3LDUwOS4wNjEsNTA2LjczMyw1MDQuMDc4LDUwNC4wNTYsNTA2Ljc1NSw0OTkuMDczLDQ5OS4yOSw1MDUuNDk3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9Ijc3NS4yMSIgeT0iNDQ4LjMzNCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNDguMjQyIj5wYXJ0bmVyPC90ZXh0PjwvZz48IS0tbGluayBvMTAgdG8gbzMtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAxMCIgZGF0YS1lbnRpdHktMj0iZW50MDAwMyIgaWQ9ImxuazMzIiBkYXRhLXNvdXJjZS1saW5lPSI3NCIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0xMDkzLjYsMzc2LjkxNyBDMTA2NS45MSw0MDEuNDY3IDEwMTguMTMxLDQ0My44NCA5NzguOTYxLDQ3OC41NyIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xMC10by1vMyIgY29kZUxpbmU9Ijc0Ii8+PHBvbHlnb24gcG9pbnRzPSI5NzUuMjIsNDgxLjg4Nyw5ODQuNjA4LDQ3OC45MDksOTc4Ljk2MSw0NzguNTcsOTc5LjMsNDcyLjkyMyw5NzUuMjIsNDgxLjg4NyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIxMDI0LjkxIiB5PSI0NDguMzM0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSIzNC42MzMiPm90aGVyPC90ZXh0PjwvZz48IS0tbGluayBvMTEgdG8gbzQtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAxMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwNCIgaWQ9ImxuazM0IiBkYXRhLXNvdXJjZS1saW5lPSI3NSIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0yMTkuNjIsMjE0Ljc4NyBDMjE1LjU1LDIyOC4zMTcgMjEwLjIzLDI0Ny41NTcgMjA3LjIxLDI2NC43NzcgQzIwNC4wNywyODIuNzY3IDIwMi40ODUsMjk3Ljk1OSAyMDEuMzE1LDMxNC44ODkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJvMTEtdG8tbzQiIGNvZGVMaW5lPSI3NSIvPjxwb2x5Z29uIHBvaW50cz0iMjAwLjk3LDMxOS44NzcsMjA1LjU4MSwzMTEuMTc0LDIwMS4zMTUsMzE0Ljg4OSwxOTcuNiwzMTAuNjIzLDIwMC45NywzMTkuODc3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9IjIwOC4yMSIgeT0iMjc3Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iNDguMjQyIj5wYXJ0bmVyPC90ZXh0PjwvZz48IS0tbGluayBvMTEgdG8gbzUtLT48ZyBjbGFzcz0ibGluayIgZGF0YS1lbnRpdHktMT0iZW50MDAxMSIgZGF0YS1lbnRpdHktMj0iZW50MDAwNSIgaWQ9ImxuazM1IiBkYXRhLXNvdXJjZS1saW5lPSI3NiIgZGF0YS1saW5rLXR5cGU9ImRlcGVuZGVuY3kiPjxwYXRoIGQ9Ik0yNDAuMzQsMjE0LjYzNyBDMjU1LjQ2LDIzMS45NDcgMjc5LjUyLDI1OS4wODcgMzAxLjIxLDI4MS43NzcgQzMxMC41NCwyOTEuNTM3IDMxNy4xNTYsMjk4LjI3OSAzMjYuOTY2LDMwNy45ODkiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTsiIGZpbGw9Im5vbmUiIGlkPSJvMTEtdG8tbzUiIGNvZGVMaW5lPSI3NiIvPjxwb2x5Z29uIHBvaW50cz0iMzMwLjUyLDMxMS41MDcsMzI2LjkzNywzMDIuMzMzLDMyNi45NjYsMzA3Ljk4OSwzMjEuMzEsMzA4LjAxOCwzMzAuNTIsMzExLjUwNyIgZmlsbD0iIzE4MTgxOCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxO3N0cm9rZS1saW5lam9pbjptaXRlcjtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiLz48dGV4dCB4PSIzMDIuMjEiIHk9IjI3Ny44NDQiIGZpbGw9IiMwMDAiIGZvbnQtc2l6ZT0iMTMiIHRleHRMZW5ndGg9IjM0LjYzMyI+b3RoZXI8L3RleHQ+PC9nPjwhLS1saW5rIG8xMiB0byBvNi0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDEyIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA2IiBpZD0ibG5rMzYiIGRhdGEtc291cmNlLWxpbmU9Ijc3IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTk4Mi40NSwyMTQuNjY3IEM5NjcuNTYsMjIxLjMwNyA5NTAuMjEsMjI4LjcxNyA5MzQuMjEsMjM0Ljc3NyBDODkzLjYsMjUwLjE2NyA4NzguMSwyNDEuODQ3IDg0MS4yMSwyNjQuNzc3IEM4MTcuOTcsMjc5LjIyNyA3OTkuNywyOTcuMTc2IDc4My41MywzMTUuOTc2IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7IiBmaWxsPSJub25lIiBpZD0ibzEyLXRvLW82IiBjb2RlTGluZT0iNzciLz48cG9seWdvbiBwb2ludHM9Ijc4MC4yNywzMTkuNzY3LDc4OS4xNzEsMzE1LjU1Miw3ODMuNTMsMzE1Ljk3Niw3ODMuMTA2LDMxMC4zMzUsNzgwLjI3LDMxOS43NjciIGZpbGw9IiMxODE4MTgiIHN0eWxlPSJzdHJva2U6IzE4MTgxODtzdHJva2Utd2lkdGg6MTtzdHJva2UtbGluZWpvaW46bWl0ZXI7c3Ryb2tlLW1pdGVybGltaXQ6MTA7Ii8+PHRleHQgeD0iODQyLjIxIiB5PSIyNzcuODQ0IiBmaWxsPSIjMDAwIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI0OC4yNDIiPnBhcnRuZXI8L3RleHQ+PC9nPjwhLS1saW5rIG8xMiB0byBvNy0tPjxnIGNsYXNzPSJsaW5rIiBkYXRhLWVudGl0eS0xPSJlbnQwMDEyIiBkYXRhLWVudGl0eS0yPSJlbnQwMDA3IiBpZD0ibG5rMzciIGRhdGEtc291cmNlLWxpbmU9Ijc4IiBkYXRhLWxpbmstdHlwZT0iZGVwZW5kZW5jeSI+PHBhdGggZD0iTTEwMTUuNSwyMTQuNTc3IEMxMDEwLjQyLDIzMi4wNzcgMTAwMS41MywyNTkuNTY3IDk5MC4yMSwyODEuNzc3IEM5ODUuMTUsMjkxLjcyNyA5ODEuNzIsMjk3LjcyOCA5NzUuNDEsMzA3LjI1OCIgc3R5bGU9InN0cm9rZTojMTgxODE4O3N0cm9rZS13aWR0aDoxOyIgZmlsbD0ibm9uZSIgaWQ9Im8xMi10by1vNyIgY29kZUxpbmU9Ijc4Ii8+PHBvbHlnb24gcG9pbnRzPSI5NzIuNjUsMzExLjQyNyw5ODAuOTU0LDMwNi4xMzEsOTc1LjQxLDMwNy4yNTgsOTc0LjI4MywzMDEuNzE0LDk3Mi42NSwzMTEuNDI3IiBmaWxsPSIjMTgxODE4IiBzdHlsZT0ic3Ryb2tlOiMxODE4MTg7c3Ryb2tlLXdpZHRoOjE7c3Ryb2tlLWxpbmVqb2luOm1pdGVyO3N0cm9rZS1taXRlcmxpbWl0OjEwOyIvPjx0ZXh0IHg9Ijk5OC40NCIgeT0iMjc3Ljg0NCIgZmlsbD0iIzAwMCIgZm9udC1zaXplPSIxMyIgdGV4dExlbmd0aD0iMzQuNjMzIj5vdGhlcjwvdGV4dD48L2c+PD9wbGFudHVtbC1zcmMgQXlhaW9LYkxVRGd2elRkSWpJeVFNWHl0aGRrd1Jqa3B3VnRsenRHeU54RDZtU1hHdVZkZzFVX3RUN0JiOXNNYjlmU2VBNWN2OVVQY3ZiRy1Sa1kxQTdwU3FBa2FhNVlpYTYtZUtDckxZcjBNYTVmS2Q5eTdMRlBhcm93dTZZRVdja0p5YjVHNU1tTHJEdE1rV2lJWXJCb0lPWTFGR3ZDaENJVXAzMkpYYmZYSmRDZTViQ1dscEtqRUpPNkI0M0JSNkNkaU8xbmNYbklMYWNFcTJQQkhaa2dLY2NRQVIxZ0xOTWc2UEJRSkVpTFhRZXZpNzlNVFFlNWlqWTc1ZU1nOVI5bUhBU1J2OVhPTFBJUWNmdUFJekNmUEp2VmxIWUhmMHpHcVpLVWI4VDRnWkkwZzNITHFUVXIwRVM5QThKU3JEbWRlOVJZT0NIT240b25ZZmJaNHBCMjhjTUNIaXkwWVBlYjUzMVc0RzQ2ZVJ2MjQzUjRCNnc0QWNvMHkyS3F3UzM1WlAzNHBCRWhDaUFZcEc3V0lOU21TTVNtSVlwZkJCRWcwbGFFc2syR2xqR1dYMkI4dmxvRzNCOEdLMm1YcklENDBLc1U0T1o1S2RINzJQaDB3MDAwMD8+PC9nPjwvc3ZnPg==" class="uml" alt="uml diagram" title="" /></p>
+<p>見比べる観点です。</p>
+<ul>
+<li><strong>矢印は子から親へ</strong>: オブジェクト図の <code>parents</code> の矢印は、子から親に向きます。手で描いた家系図は、親から子へ線を引くのが普通です。モデルは「親を知っている子」で、子の一覧は家族から探します。第 16 章の企業グループと同じ向きです</li>
+<li><strong>婚姻は人の外にある</strong>: 手で描いた図で、配偶者を人どうしの線にしていたら、その線が <code>Marriage</code> の箱に当たります</li>
+</ul>
+<h2 id="217">21.7 規則で言うと<a class="headerlink" href="#217" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>親が 2 人の自己参照は、関連の表にする。</strong> ドメインモデルでは親の組を持たせ、親を先に作る</li>
+<li><strong>割合は、分数のまま計算する。</strong> 合計が 1 になることを、テストで確かめる</li>
+<li><strong>再帰で、系統の中の割合を求める。</strong> 代襲と再代襲を、同じ関数で書く。何代まで認めるかは引数にする</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">モデルの違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">相続分の分け方</td>
+<td style="text-align: left;">順位の属性（配偶者の割合）と、系統の割合の掛け算です。配偶者の割合を先に決め、残りを血族の系統に配ります</td>
+</tr>
+<tr>
+<td style="text-align: left;">限定承認と相続放棄</td>
+<td style="text-align: left;">多重度の違いです。限定承認は相続人の全員、放棄は各自です</td>
+</tr>
+<tr>
+<td style="text-align: left;">倒産の 2 軸</td>
+<td style="text-align: left;">決定表の 2 つの条件です。清算か再建か × 誰が使えるか で、手続きが 1 つに決まります</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: 父母の一方だけが同じ兄弟姉妹の相続分、養子（普通養子・特別養子）、相続の欠格と廃除による代襲、胎児、同時に亡くなった人（同時死亡の推定）、遺言による相続分の指定、特別受益と寄与分、遺産分割、遺留分の計算の基礎になる財産の額（贈与の加算）と遺留分侵害額請求の期間（第 1048 条）、相続人ごとに違う熟慮期間の起算点、熟慮期間の伸長は扱いません。倒産は、手続きの分類だけを扱い、開始の原因や、債権者の権利の扱いは扱いません。</p>
+<h2 id="218">21.8 練習問題<a class="headerlink" href="#218" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、相続人の順位と配偶者の相続分の表（3 行）を書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">父母の一方だけが同じ兄弟姉妹の相続分を、父母の両方が同じ兄弟姉妹の半分にしてください。<code>blood_heirs</code> の兄弟姉妹の等分を、重み（両方なら 2、一方なら 1）で配る形に変えます。テストから書きます</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">第 16 章の企業グループの木と、この章の家系図を比べて、親の数、表の形（列か関連の表か）、再帰の問い合わせの <code>UNION</code> と <code>UNION ALL</code> の選び方の違いを説明してください</td>
+</tr>
+<tr>
+<td style="text-align: left;">図</td>
+<td style="text-align: left;">相続ごとの選択（承認・放棄）を表せるように、相続（<code>inheritance</code>）と、相続ごとの選択（<code>acceptance</code>）の表を足した ER 図を描いてください</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: 21.3 の表と見比べてください。配偶者の割合は、順位が下がるほど大きくなります（1/2・2/3・3/4）。</p>
+<p><strong>生成</strong>: 兄弟姉妹ごとに、被相続人と同じ親の数（1 か 2）を重みにし、系統の割合を「重み / 重みの合計」にします。テストは、父母の両方が同じ X と、父だけが同じ Y がいて、配偶者がいない場合に、X が 2/3、Y が 1/3 になることを確かめます。</p>
+<p><strong>交互</strong>: 会社の親は 1 社なので、<code>group_company</code> の 1 つの列（<code>parent_id</code>）で足ります。人の親は 2 人なので、親子の表に分けました。会社の木は親が 1 つなので、同じ会社に 2 回たどり着くことがなく、<code>UNION ALL</code> で足ります。家系図では、父と母の両方から同じ子にたどり着くので、<code>UNION</code> で重複を除きます。</p>
+<p><strong>図</strong>: 相続の表 <code>inheritance</code>（<code>id</code>、被相続人 <code>decedent_id</code> は <code>person</code> への外部キー、相続の開始の日 <code>opened_on</code>）と、選択の表 <code>acceptance</code>（主キーは <code>inheritance_id</code> と <code>heir_id</code> の組、<code>choice</code>・<code>known_on</code>）を足します。<code>person</code> 1 人に相続は 0 か 1、相続 1 つに選択は 0 以上、相続人 1 人に選択は 0 以上です。<code>person.renounced</code> の列は、<code>acceptance.choice</code> に移します。</p>
+</details>
+<h2 id="219">21.9 振り返り・まとめ<a class="headerlink" href="#219" title="Permanent link">&para;</a></h2>
+<ul>
+<li>予想の 1 で、B の配偶者 BS を相続人にしましたか。代わりに受けるのは、B の子（被相続人の孫）です。配偶者の相続権は、亡くなった人の配偶者だけにあります</li>
+<li>予想の 2 で、A の分を S に足しましたか。放棄した人は初めから相続人でなかったことになり、子の 1/2 を残りの子の系統で分けます。配偶者の 1/2 は変わりません</li>
+</ul>
+<p>この章では、次のことをしました。</p>
+<ul>
+<li>家系図を、親を参照する人の木と、婚姻の値オブジェクトで描き、親子と婚姻を関連の表にした</li>
+<li>相続人の順位と、代襲・放棄を再帰の関数で書き、法定相続分と遺留分を分数で計算した</li>
+<li>限定承認の多重度と熟慮期間を違反の報告にし、倒産の手続きを 2 軸の決定表にした</li>
+</ul>
+<p>次の第 22 章は、連載の最終章です。国際取引のインコタームズを足し、連載全体のドメインを 1 つのデータベースと 1 枚の図にまとめます。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-business-law" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
