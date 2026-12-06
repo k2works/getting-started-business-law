@@ -25,7 +25,7 @@ class ShareholderRegister:
         return sum(h.votes for h in self.holdings)
 
     def ballots(self, present: set[str], in_favor: set[str]) -> list[Ballot]:
-        unknown = sorted(present - {h.shareholder for h in self.holdings})
+        unknown = sorted((present | in_favor) - {h.shareholder for h in self.holdings})
         if unknown:
             raise ValueError(f"名簿にない株主: {', '.join(unknown)}")
         return [

@@ -220,7 +220,7 @@ class CompanyGroup:
 
 ### Red: 持分会社のテストを書く
 
-`import` の行を書き換えて、テストを足します。
+ファイルの先頭の `import` の行だけを書き換え（`G1` などの定数はそのまま）、末尾に定数とテストを足します。
 
 <!-- replay: imports practice/chapter16/test_company_group.py -->
 ```python
@@ -235,20 +235,14 @@ from practice.chapter16.company_group import (
     liability_cap,
     member_violations,
 )
-
-G1 = GroupCompany("G1", "架空技研")
-G2 = GroupCompany("G2", "架空ソフト", G1, 1000, 1000)
-G3 = GroupCompany("G3", "架空販売", G1, 600, 1000)
-G4 = GroupCompany("G4", "架空物流", G3, 550, 1000)
-G5 = GroupCompany("G5", "架空精機", G1, 300, 1000)
-G6 = GroupCompany("G6", "架空工業", G5, 600, 1000)
-GROUP = CompanyGroup((G1, G2, G3, G4, G5, G6))
-U = MemberLiability.UNLIMITED
-L = MemberLiability.LIMITED
 ```
 
 <!-- replay: add practice/chapter16/test_company_group.py -->
 ```python
+U = MemberLiability.UNLIMITED
+L = MemberLiability.LIMITED
+
+
 def test_持分会社の種類と社員の責任() -> None:
     general = MembershipCompanyKind.GENERAL
     limited = MembershipCompanyKind.LIMITED
@@ -330,6 +324,8 @@ def liability_cap(
     liability: MemberLiability, contribution: int, paid: int
 ) -> int | None:
     """会社の債務を弁済する責任の上限（無限責任は上限がない）。"""
+    if paid > contribution:
+        raise ValueError("払込み済みの額が出資の価額を超えている")
     if liability is MemberLiability.UNLIMITED:
         return None
     return contribution - paid
@@ -344,7 +340,7 @@ def liability_cap(
 - **違反の文は、列挙型の定義の順に並べる**: 集合には順がないので、`MemberLiability` の定義の順に、種類が許す責任だけを取り出してつなぎます（第 12 章の欠けた事項と同じ考え方です）
 - **無限責任の上限は `None`**: 0 などで代用すると、「上限 0 円」と区別できません
 
-完成形のテストには、ここまでの 8 件に加えて、社員のいない持分会社と、表を使う 4 件のテストがあります。
+完成形のテストには、ここまでの 8 件に加えて、社員のいない持分会社、払込み済みが出資の価額を超える場面（エラー）と、表を使う 5 件のテストがあります。
 
 ## 16.5 データモデル
 
@@ -453,7 +449,7 @@ uv run pytest test/chapter16
 ```
 
 ```text
-14 passed
+15 passed
 ```
 
 ## 16.6 予想の答え合わせ

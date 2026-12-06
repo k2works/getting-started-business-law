@@ -5,6 +5,7 @@ from datetime import date
 from enum import Enum
 from itertools import combinations
 
+from lib.chapter02.term import expiry_date
 from lib.chapter08.shareholders import DATA_DIR, SCHEMA, load_csv, load_sample
 from lib.chapter10.organ_design import Violation
 
@@ -54,12 +55,10 @@ def _month_end(year: int, month: int) -> date:
 def term_end(elected_on: date, years: int, fiscal_year_end_month: int = 3) -> date:
     """任期が終わる定時株主総会の、事業年度の末日。
 
-    選任の日から years 年後の応当日（なければその月の末日）までに終わる事業年度の
-    うち、最後のもの。任期は、この事業年度の定時株主総会が終わる時に終わる。
+    選任の日から years 年の期間が満了する日（第 2 章の expiry_date）までに終わる
+    事業年度のうち、最後のもの。任期は、この事業年度の定時株主総会が終わる時に終わる。
     """
-    year = elected_on.year + years
-    last_day = _month_end(year, elected_on.month).day
-    limit = date(year, elected_on.month, min(elected_on.day, last_day))
+    limit = expiry_date(elected_on, years)
     end = _month_end(limit.year, fiscal_year_end_month)
     if end > limit:
         end = _month_end(limit.year - 1, fiscal_year_end_month)

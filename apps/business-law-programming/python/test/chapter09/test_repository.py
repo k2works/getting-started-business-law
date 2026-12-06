@@ -30,6 +30,11 @@ def test_名簿にない株主は出席できない() -> None:
         REGISTER.ballots(present={"S1", "S9"}, in_favor=set())
 
 
+def test_名簿にない株主は賛成もできない() -> None:
+    with pytest.raises(ValueError, match="名簿にない株主: S9"):
+        REGISTER.ballots(present={"S1"}, in_favor={"S1", "S9"})
+
+
 def test_メモリのリポジトリは保存した株主名簿を返す() -> None:
     repository: ShareholderRepository = InMemoryShareholderRepository([REGISTER])
     assert repository.find("架空技研") == REGISTER

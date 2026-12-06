@@ -273,7 +273,8 @@ RESERVE_CAP_DIVISOR = 4
 def reserve_to_set_aside(sheet: BalanceSheet, dividend: Decimal) -> Decimal:
     """配当のときに積み立てる準備金の額（円未満は切り上げる）。"""
     tenth = (dividend * RESERVE_RATE).quantize(YEN, rounding=ROUND_UP)
-    room = sheet.capital / RESERVE_CAP_DIVISOR - sheet.reserves
+    cap = (sheet.capital / RESERVE_CAP_DIVISOR).quantize(YEN, rounding=ROUND_UP)
+    room = cap - sheet.reserves
     return max(Decimal(0), min(tenth, room))
 
 
@@ -307,12 +308,12 @@ def pay_dividend(sheet: BalanceSheet, dividend: Decimal) -> BalanceSheet:
 7 passed
 ```
 
-- **10 分の 1 は、丸めてから比べる**: `(dividend * RESERVE_RATE).quantize(YEN, rounding=ROUND_UP)` で、円未満を切り上げます。資本金の 4 分の 1 は、`Decimal` を 4 で割って求めます。`Decimal("0.25")` を掛けると、`75000000.00` のように小数点以下 2 けたの値になり、比べた結果に `.00` が残ります。資本金が 4 で割り切れないときは、円未満の端数が出ます（共通データの資本金は割り切れます）
+- **10 分の 1 は、丸めてから比べる**: `(dividend * RESERVE_RATE).quantize(YEN, rounding=ROUND_UP)` で、円未満を切り上げます。資本金の 4 分の 1 は、`Decimal` を 4 で割り、円未満を切り上げます（上限に達するには、端数の分も積む必要があるため）。`Decimal("0.25")` を掛けると、`75000000.00` のように小数点以下 2 けたの値になり、比べた結果に `.00` が残ります。資本金が 4 で割り切れないときも、積み立てる額は円単位になります
 - **`max(Decimal(0), min(...))`**: 準備金がすでに資本金の 4 分の 1 以上なら、差は 0 か負になります。負の額は積み立てられないので、0 にします
 - **違反は、2 つの規則をそれぞれ確かめて並べる**（第 10 章と同じ）: 純資産額の下限と、分配可能額の上限です。配当の額が 0 以下なのは、規則の違反ではなく、判定できない入力なので、例外にします
 - **`dataclasses.replace`** は、値オブジェクトの一部の属性だけを変えた、新しい値を作ります。元の純資産の部は変わりません。配当の前と後の 2 つの値を、並べて比べられます
 
-完成形のテストには、ここまでの 7 件に加えて、準備金が資本金の 4 分の 1 に達している場合、純資産額 300 万円の境界、配当の額が 0 の場合、違反する配当、資本金の額の減少のテストがあります。資本金の額の減少（`capital_reduction_violations`）は、`lib/chapter14/dividends.py` を読んでください。
+完成形のテストには、ここまでの 7 件に加えて、準備金が資本金の 4 分の 1 に達している場合、4 分の 1 が割り切れない場合、純資産額 300 万円の境界、配当の額が 0 の場合、違反する配当、資本金の額の減少のテストがあります。資本金の額の減少（`capital_reduction_violations`）は、`lib/chapter14/dividends.py` を読んでください。
 
 ## 14.5 データモデル
 
@@ -418,7 +419,7 @@ uv run pytest test/chapter14
 ```
 
 ```text
-14 passed
+15 passed
 ```
 
 ## 14.6 予想の答え合わせ
