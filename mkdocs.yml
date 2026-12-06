@@ -104,6 +104,11 @@ nav:
           - 第 9 章 リポジトリと集計で株主総会の決議を判定する: article/business-law-programming/09-repository-and-resolutions.md
           - 第 10 章 制約と決定表で機関設計を確かめる: article/business-law-programming/10-constraints-and-organ-design.md
           - 第 11 章 履歴と有効期間で役員の任期を追う: article/business-law-programming/11-history-and-officers.md
+          - 第 12 章 例外とアクティビティ図で株式会社の設立の手続きを進める: article/business-law-programming/12-incorporation-procedure.md
+          - 第 13 章 多対多と関連クラスで種類株式と資金調達を表す: article/business-law-programming/13-share-classes-and-financing.md
+          - 第 14 章 正規化と導出属性で分配可能額を求める: article/business-law-programming/14-normalization-and-dividends.md
+          - 第 15 章 方針の差し替えで事業再編の 5 つの手法を比べる: article/business-law-programming/15-strategy-and-reorganization.md
+          - 第 16 章 自己参照の関連と再帰で企業グループをたどる: article/business-law-programming/16-self-reference-and-company-group.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

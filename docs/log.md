@@ -1,5 +1,9 @@
 # Docs Update Log
 
+## 2026-12-06
+* **Creation**: 「経営法務のためのプログラミング入門」の[第 12 章](/article/business-law-programming/12-incorporation-procedure.md)〜[第 16 章](/article/business-law-programming/16-self-reference-and-company-group.md)（第 3 部: 設立の手続き・種類株式と資金調達・分配可能額・事業再編・企業グループと持分会社）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
+* **Update**: 「経営法務のためのプログラミング入門」の[第 10 章](/article/business-law-programming/10-constraints-and-organ-design.md)の決定表を、PlantUML の salt から Markdown の表に変更（claude-code/claude-opus-5-5）
+
 ## 2026-12-05
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 8 章](/article/business-law-programming/08-er-diagram-and-shareholders.md)〜[第 11 章](/article/business-law-programming/11-history-and-officers.md)（第 2 部: 株主名簿・株主総会の決議・機関設計・役員の任期）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
 * **Creation**: 「経営法務のためのプログラミング入門」の[第 2 章](/article/business-law-programming/02-value-object-and-term.md)〜[第 7 章](/article/business-law-programming/07-specification.md)（第 1 部: 存続期間・権利の比較・登録の要件・出願の手続き・実施権と共有・著作権と不正競争）を作成し、索引・読み方・ナビゲーションを更新（claude-code/claude-opus-5-5）
