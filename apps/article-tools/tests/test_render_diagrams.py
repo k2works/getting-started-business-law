@@ -640,6 +640,33 @@ def test_目印の付いた表を生成した表に置き換える() -> None:
     ]
 
 
+EMPTY_ARTICLE = """# 例
+
+<!-- diagram: ch01-table -->
+
+後の文
+"""
+
+
+def test_中身のない目印に生成した表を入れる() -> None:
+    new = "| a | b |\n| :--- | :--- |\n| 3 | 4 |\n"
+    replaced = replace_blocks(EMPTY_ARTICLE, {"ch01-table": new})
+    assert "<!-- diagram: ch01-table -->\n" + new + "\n後の文" in replaced
+    assert check_markdown(replaced, {"ch01-table": new}) == []
+
+
+def test_中身のない目印を報告する() -> None:
+    assert check_markdown(EMPTY_ARTICLE, {"ch01-table": "| a |\n"}) == [
+        "図 ch01-table の目印の後に図も表もない（render_diagrams で作り直す）"
+    ]
+
+
+def test_生成した図が表でなければ中身のない目印に入れない() -> None:
+    assert replace_blocks(EMPTY_ARTICLE, {"ch01-table": "@startuml\n"}) == (
+        EMPTY_ARTICLE
+    )
+
+
 def test_予想する節に生成した表を置けない() -> None:
     article = "## 1.2 予想する\n\n" + TABLE_ARTICLE.split("\n", 2)[2]
     assert check_markdown(article, {"ch01-table": "| a | b |\n"})[-1:] == [

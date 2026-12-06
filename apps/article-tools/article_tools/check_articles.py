@@ -1,12 +1,13 @@
 """記事とサンプル実装のずれを検出する。
 
-次の 3 つを調べる。ずれがあれば、内容を表示して、終了コード 1 で終わる。
+次を調べる。ずれがあれば、内容を表示して、終了コード 1 で終わる。
 
 1. 記事の完成形のコード例（関数・クラス・定数）が、`lib/` と `test/` のソースの、
    トップレベルの定義と、**完全に一致**するか（末尾の行を欠いたものは、通さない）。
    説明用の抜粋は、シリーズの `tools/article_code_excerpts.json` に登録する
 2. 各章の「実行結果」の件数が、その章のテストの件数と一致しているか
 3. 各章の練習問題の「解答」に書いたコードが、実際に実行できるか
+4. 各章が 700 行以内か（コードがフェンスの中にあるかも調べる）
 
 使い方（`apps/<シリーズ名>/python/` で）:
 
@@ -199,6 +200,19 @@ def check_fences() -> list[str]:
     ]
 
 
+MAX_LINES = 700
+
+
+def check_lengths() -> list[str]:
+    """記事が上限の行数（700 行）に収まっているかを調べる。"""
+    problems = []
+    for path in _article_files():
+        lines = len(_read(path).splitlines())
+        if lines > MAX_LINES:
+            problems.append(f"{path.name}: {lines} 行（上限は {MAX_LINES} 行）")
+    return problems
+
+
 def check_code_blocks() -> list[str]:
     """記事の完成形のコード例が、実装・テストのソースと一致するかを調べる。"""
     definitions = _source_definitions()
@@ -335,6 +349,7 @@ def check_answers() -> list[str]:
 def main() -> int:
     checks = [
         ("コードがフェンスの中にあること", check_fences),
+        ("章の行数が上限に収まること", check_lengths),
         ("記事のコード例と実装の照合", check_code_blocks),
         ("実行結果の件数の照合", check_counts),
         ("解答のコードの実行", check_answers),
