@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Protocol
 
 from article_tools.render_diagrams import (
+    DiagramBlock,
     article_files,
     check_markdown,
     class_diagram,
@@ -593,19 +594,13 @@ def test_決定表は条件のすべての組み合わせで規則を呼んだ�
         rule,
         [("大きいか", [True, False]), ("段階", [Stage.MATURE, Stage.GROWING])],
         outcome="段階の組",
-        title="例",
     ) == (
-        "@startuml\n"
-        "title 例\n"
-        "salt\n"
-        "{#\n"
-        "  大きいか | 段階 | 段階の組\n"
-        "  はい | 成熟 | 新規、成熟\n"
-        "  はい | 成長 | 新規、成長\n"
-        "  いいえ | 成熟 | 成熟\n"
-        "  いいえ | 成長 | 成長\n"
-        "}\n"
-        "@enduml\n"
+        "| 大きいか | 段階 | 段階の組 |\n"
+        "| :--- | :--- | :--- |\n"
+        "| はい | 成熟 | 新規、成熟 |\n"
+        "| はい | 成長 | 新規、成長 |\n"
+        "| いいえ | 成熟 | 成熟 |\n"
+        "| いいえ | 成長 | 成長 |\n"
     )
 
 
@@ -613,9 +608,43 @@ def test_決定表は空の結果をなしと書き値はそのまま書く() ->
     def rule(n: int) -> object:
         return frozenset() if n == 0 else n * 10
 
-    diagram = decision_table(rule, [("数", [0, 2])], outcome="結果", title="例")
-    assert "  0 | なし\n" in diagram
-    assert "  2 | 20\n" in diagram
+    table = decision_table(rule, [("数", [0, 2])], outcome="結果")
+    assert "| 0 | なし |\n" in table
+    assert "| 2 | 20 |\n" in table
+
+
+TABLE_ARTICLE = """# 例
+
+<!-- diagram: ch01-table -->
+| a | b |
+| :--- | :--- |
+| 1 | 2 |
+
+後の文
+"""
+
+
+def test_目印の付いた表も図として取り出す() -> None:
+    assert find_blocks(TABLE_ARTICLE) == [
+        DiagramBlock("ch01-table", "| a | b |\n| :--- | :--- |\n| 1 | 2 |\n")
+    ]
+
+
+def test_目印の付いた表を生成した表に置き換える() -> None:
+    new = "| a | b |\n| :--- | :--- |\n| 3 | 4 |\n"
+    replaced = replace_blocks(TABLE_ARTICLE, {"ch01-table": new})
+    assert "<!-- diagram: ch01-table -->\n" + new + "\n後の文" in replaced
+    assert check_markdown(replaced, {"ch01-table": new}) == []
+    assert check_markdown(TABLE_ARTICLE, {"ch01-table": new}) == [
+        "図 ch01-table が生成した図と違う（render_diagrams で作り直す）"
+    ]
+
+
+def test_予想する節に生成した表を置けない() -> None:
+    article = "## 1.2 予想する\n\n" + TABLE_ARTICLE.split("\n", 2)[2]
+    assert check_markdown(article, {"ch01-table": "| a | b |\n"})[-1:] == [
+        "図 ch01-table が予想する節にある（答えを先に見せない）"
+    ]
 
 
 def test_ER図は主キーだけの外部キーを0か1の関連にする() -> None:
