@@ -1,0 +1,4 @@
+id,claim_id,guarantor,kind,individual,revolving,max_amount
+1,6,P1,連帯保証,1,0,
+2,6,B1,保証,0,0,
+3,8,P2,連帯保証,1,1,5000000
