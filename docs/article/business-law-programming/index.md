@@ -38,41 +38,44 @@ generated: { by: claude-code, at: 2026-12-06T00:00:00Z }
 
 ## 連載全体のドメイン
 
-連載全体で 1 つの架空の会社「架空技研」を扱い、知的財産・会社・取引を、1 社の 3 つの見方として描きます。**何を守るか・誰が決めるか・誰と約束するか** です。章が進むごとに、このモデルが育っていきます。次の図は、計画の時点の案です。
+連載全体で 1 つの架空の会社「架空技研」を扱い、知的財産権・株式会社の機関・設立と資金調達・契約・消費者保護と相続の 5 つのドメインを、1 社の見方として描きます。章が進むごとに、このモデルが育っていきます。次の図は、第 22 章で、各章の `import` の行と表の外部キーから描いた、連載全体のパッケージ図です。矢印は、後の部から前の部への依存です。
 
 <!-- diagram: manual -->
 ```plantuml
 @startuml
-title 連載全体のドメイン
-package "知的財産（第 1〜7 章）" {
-  class 権利
-  class 権利者
-  class 実施許諾
-  権利 "*" --> "1..*" 権利者
-  権利 "1" *-- "*" 実施許諾
+title 連載全体のドメイン（第 22 章）
+package "知的財産権（第 1〜7 章）" as ip {
+  class "RegisteredRight「登録された権利」" as RegisteredRight
+  class "Patent「特許権」" as Patent
 }
-package "会社（第 8〜16 章）" {
-  class 会社
-  class 株主
-  class 機関
-  株主 "*" -- "*" 会社 : 株式を持つ
-  会社 "1" *-- "1..*" 機関
+package "株式会社の機関（第 8〜11 章）" as organ {
+  class "company「株式会社」" as company
+  class "Violation「違反」" as Violation
 }
-package "取引（第 17〜22 章）" {
-  class 契約
-  class 当事者
-  class 債権
-  契約 "1" -- "2..*" 当事者
-  契約 "1" *-- "*" 債権
+package "設立・資金調達・事業再編（第 12〜16 章）" as finance {
+  class "share_class「株式の種類」" as share_class
+  class "group_company「グループの会社」" as group_company
 }
-会社 ..> 権利者 : 権利を持つ
-会社 ..> 当事者 : 契約を結ぶ
+package "契約（第 17〜19 章）" as contract {
+  class "Contract「契約」" as Contract
+  class "LimitationRule「期間の制限の規則」" as LimitationRule
+}
+package "消費者保護・倒産・相続（第 20〜22 章）" as consumer {
+  class "ConsumerTransaction「消費者との取引」" as ConsumerTransaction
+  class "Family「家族」" as Family
+}
+finance ..> organ : 外部キーと関数
+contract ..> organ : 関数（違反・CSV の読み込み）
+contract ..> ip : 関数（期間の満了の日）
+consumer ..> contract : 関数（期間の規則）とスキーマ
+consumer ..> organ : 関数（違反・CSV の読み込み）とスキーマ
+consumer ..> finance : スキーマ（連載全体の表）
 @enduml
 ```
 
 ## 章構成
 
-全 22 章の 5 部構成です。全 22 章を公開しています。
+全 22 章の 5 部構成で、すべて公開しています。
 
 ### 第 1 部: ドメインモデルの基礎と知的財産権
 

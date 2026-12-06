@@ -595,10 +595,10 @@ ConsumerTransaction --> "1" TransactionType : kind
     **生成**: `remedies` の末尾に、次の判定を足します。
 
     ```text
-    damage_known_on が None でなければ（知っていなければ、引渡しから 10 年だけを数える）:
-        生命・身体の侵害なら CONSUMER_RULES[PRODUCT_LIABILITY_BODILY]、そうでなければ PRODUCT_LIABILITY
-        limitation_deadline(rule, concluded_on, damage_known_on) を最後の日にする
-        today がその日以前なら、Remedy(rule.label, rule.article, 最後の日) を足す
+    rule は、生命・身体の侵害なら CONSUMER_RULES[PRODUCT_LIABILITY_BODILY]、そうでなければ PRODUCT_LIABILITY
+    limitation_deadline(rule, concluded_on, damage_known_on) を最後の日にする
+        （damage_known_on が None なら、引渡しから 10 年だけを数える）
+    today がその日以前なら、Remedy(rule.label, rule.article, 最後の日) を足す
     ```
 
     テストは、知った日から 3 年の満了の日とその翌日、生命・身体の侵害で 5 年になること、引渡しから 10 年が先に来ることを確かめます。
