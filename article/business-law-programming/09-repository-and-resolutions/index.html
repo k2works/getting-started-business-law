@@ -5491,7 +5491,7 @@
         <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">votes</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">holdings</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">ballots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">present</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">in_favor</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Ballot</span><span class="p">]:</span>
-        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">present</span> <span class="o">-</span> <span class="p">{</span><span class="n">h</span><span class="o">.</span><span class="n">shareholder</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">holdings</span><span class="p">})</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">present</span> <span class="o">|</span> <span class="n">in_favor</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="n">h</span><span class="o">.</span><span class="n">shareholder</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">holdings</span><span class="p">})</span>
         <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"名簿にない株主: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span>
@@ -5573,10 +5573,10 @@
 <li><strong><code>GROUP BY</code> で集計する</strong>: <code>votes_by_kind</code> は、株主の種類ごとに行をまとめ、<code>SUM</code> で議決権を合計します。何人の株主がいても、データベースが返すのは種類の数（2 行）だけです。集計のクエリは数を求めるところまでにし、「過半数か」のような判定はドメインモデルの <code>Threshold</code> に任せます</li>
 </ul>
 <p><code>votes_by_kind</code> の <code>shares / company.share_unit</code> は、SQL の整数どうしの割り算（商）で、<code>voting_rights</code> と同じ計算を SQL に書いています。集計を 1 回の問い合わせで済ませるための重複で、規則を変えるときは 2 か所を直します（第 8 章の練習問題の交互）。</p>
-<p>完成形のテストには、ここまでの 4 件に加えて、メモリのリポジトリ、名簿にない株主の出席、ない会社と株主のいない会社のテストがあります。章全体のテストは次のとおりです。</p>
+<p>完成形のテストには、ここまでの 4 件に加えて、メモリのリポジトリ、名簿にない株主の出席と賛成、ない会社と株主のいない会社のテストがあります。章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter09
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>23 passed
+<div class="highlight"><pre><span></span><code>24 passed
 </code></pre></div>
 <h3 id="_6">予想の答え合わせ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>次の内容を <code>practice/chapter09/answer.py</code> に保存して、<code>uv run python -m practice.chapter09.answer</code> で実行します。</p>

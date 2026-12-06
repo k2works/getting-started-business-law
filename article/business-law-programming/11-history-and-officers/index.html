@@ -5162,7 +5162,7 @@
 <p>2025 年 6 月 27 日に選ばれた取締役の場合、2 年後の 2027 年 6 月 27 日までに終わる事業年度は、2026 年 3 月 31 日と 2027 年 3 月 31 日に終わる 2 つです。最後のものは、2027 年 3 月 31 日に終わる事業年度で、任期はその定時株主総会（2027 年 6 月）が終わる時までです。</p>
 <p>この章のモデルでは、次のように数えます。</p>
 <ol>
-<li>選ばれた日の、任期の年数後の応当日を求める（応当日がない 2 月 29 日は、その月の末日）</li>
+<li>選ばれた日から、任期の年数の期間が満了する日を求める（第 2 章の <code>expiry_date</code>。初日を数えないので、多くは年数後の応当日）</li>
 <li>その日までに終わる事業年度の末日のうち、最後のものを求める</li>
 <li>任期は、その事業年度の定時株主総会が終わる時まで（総会の日は会社が決めるので、事業年度の末日を返す）</li>
 </ol>
@@ -5239,6 +5239,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter02.term</span><span class="w"> </span><span class="kn">import</span> <span class="n">expiry_date</span>
 
 <span class="n">MAX_EXTENDED_YEARS</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># 公開会社でない会社が定款で伸ばせる任期の上限</span>
 
@@ -5286,12 +5287,10 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">term_end</span><span class="p">(</span><span class="n">elected_on</span><span class="p">:</span> <span class="n">date</span><span class="p">,</span> <span class="n">years</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">fiscal_year_end_month</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">date</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""任期が終わる定時株主総会の、事業年度の末日。</span>
 
-<span class="sd">    選任の日から years 年後の応当日（なければその月の末日）までに終わる事業年度の</span>
-<span class="sd">    うち、最後のもの。任期は、この事業年度の定時株主総会が終わる時に終わる。</span>
+<span class="sd">    選任の日から years 年の期間が満了する日（第 2 章の expiry_date）までに終わる</span>
+<span class="sd">    事業年度のうち、最後のもの。任期は、この事業年度の定時株主総会が終わる時に終わる。</span>
 <span class="sd">    """</span>
-    <span class="n">year</span> <span class="o">=</span> <span class="n">elected_on</span><span class="o">.</span><span class="n">year</span> <span class="o">+</span> <span class="n">years</span>
-    <span class="n">last_day</span> <span class="o">=</span> <span class="n">_month_end</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">elected_on</span><span class="o">.</span><span class="n">month</span><span class="p">)</span><span class="o">.</span><span class="n">day</span>
-    <span class="n">limit</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">elected_on</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">elected_on</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">last_day</span><span class="p">))</span>
+    <span class="n">limit</span> <span class="o">=</span> <span class="n">expiry_date</span><span class="p">(</span><span class="n">elected_on</span><span class="p">,</span> <span class="n">years</span><span class="p">)</span>
     <span class="n">end</span> <span class="o">=</span> <span class="n">_month_end</span><span class="p">(</span><span class="n">limit</span><span class="o">.</span><span class="n">year</span><span class="p">,</span> <span class="n">fiscal_year_end_month</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">end</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
         <span class="n">end</span> <span class="o">=</span> <span class="n">_month_end</span><span class="p">(</span><span class="n">limit</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">fiscal_year_end_month</span><span class="p">)</span>
@@ -5304,7 +5303,7 @@
 <li><strong>役割ごとの違いは、列挙型の値に持たせる</strong>（第 9 章の決議の種類と同じ）。年数・短縮できるか・伸長できるかの 3 つです</li>
 <li><strong><code>term_years</code> は、定款の年数を検査する</strong>: 定款で定めなければ（<code>None</code>）既定の年数です。短くするなら、短縮できる役割か。長くするなら、公開会社でなく、伸長できる役割で、10 年以下か。この順にガードで調べます</li>
 <li><strong><code>calendar.monthrange(年, 月)</code></strong> は、（その月の 1 日の曜日, その月の日数）の組を返します。日数が、その月の末日です</li>
-<li><strong>任期の終わりは、応当日 <code>limit</code> 以前の、最後の事業年度の末日</strong>: 応当日の年の事業年度の末日が、応当日より後なら、1 年前の末日にします。予想の問い 2 は、この 1 行の境目です</li>
+<li><strong>任期の終わりは、満了の日 <code>limit</code> 以前の、最後の事業年度の末日</strong>: 満了の日は、第 2 章の <code>expiry_date</code> を使い回します（2023 年 2 月 28 日に 1 年なら、うるう年の 2024 年 2 月 29 日）。満了の日の年の事業年度の末日が、満了の日より後なら、1 年前の末日にします。予想の問い 2 は、この 1 行の境目です</li>
 </ul>
 <h3 id="red_1">Red: 就任と兼任のテストを書く<a class="headerlink" href="#red_1" title="Permanent link">&para;</a></h3>
 <p><code>import</code> の行を書き換えて、テストを足します。</p>
@@ -5377,6 +5376,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter02.term</span><span class="w"> </span><span class="kn">import</span> <span class="n">expiry_date</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.organ_design</span><span class="w"> </span><span class="kn">import</span> <span class="n">Violation</span>
 </code></pre></div>
 <!-- replay: add practice/chapter11/officers.py -->
@@ -5426,7 +5426,7 @@
 <li><strong><code>is_active</code> と <code>overlaps</code> は、11.3 節の 2 つの条件をそのまま書いたもの</strong>: 終わりが <code>None</code> なら、「終わりより前」はいつも成り立ちます</li>
 <li><strong><code>combinations(appointments, 2)</code></strong> は、並びから 2 つずつの組を、重ならずにすべて作ります。同じ人で、役割の組が {監査役, 取締役} で、期間が重なる組を、第 10 章の <code>Violation</code> にします</li>
 </ul>
-<p>完成形のテストには、ここまでの 10 件に加えて、事業年度の末日の月を変える場面、終わりが始まりより後であること、並びの順を逆にしても兼任にならないこと、ほかの人の就任とは兼任にならないことのテストがあります。</p>
+<p>完成形のテストには、ここまでの 10 件に加えて、事業年度の末日の月を変える場面（うるう年の 2 月末を含む）、終わりが始まりより後であること、並びの順を逆にしても兼任にならないこと、ほかの人の就任とは兼任にならないことのテストがあります。</p>
 <h2 id="115">11.5 データモデル<a class="headerlink" href="#115" title="Permanent link">&para;</a></h2>
 <h3 id="_6">就任の表<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>会社と役員等のあいだの就任を、表にします。第 8 章の表のスキーマに、役員等と就任の表を足します。</p>
@@ -5522,7 +5522,7 @@
 <p>完成形のテストには、表から問い合わせる 2 件と、<code>CHECK</code> の 1 件があります。章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter11
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>16 passed
+<div class="highlight"><pre><span></span><code>17 passed
 </code></pre></div>
 <h3 id="_8">予想の答え合わせ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>次の内容を <code>practice/chapter11/answer.py</code> に保存して、<code>uv run python -m practice.chapter11.answer</code> で実行します。</p>

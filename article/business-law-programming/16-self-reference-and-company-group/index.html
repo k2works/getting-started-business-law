@@ -5327,7 +5327,7 @@
 <li>値オブジェクトは、作った後に変えられない（<code>frozen=True</code>）ので、親を後から付け替えられません。親を先に作るしかないので、<strong>循環</strong>（A の親が B、B の親が A）は作れません。表では、作れてしまいます（16.5 節）</li>
 </ul>
 <h3 id="red_1">Red: 持分会社のテストを書く<a class="headerlink" href="#red_1" title="Permanent link">&para;</a></h3>
-<p><code>import</code> の行を書き換えて、テストを足します。</p>
+<p>ファイルの先頭の <code>import</code> の行だけを書き換え（<code>G1</code> などの定数はそのまま）、末尾に定数とテストを足します。</p>
 <!-- replay: imports practice/chapter16/test_company_group.py -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 
@@ -5340,19 +5340,13 @@
     <span class="n">liability_cap</span><span class="p">,</span>
     <span class="n">member_violations</span><span class="p">,</span>
 <span class="p">)</span>
-
-<span class="n">G1</span> <span class="o">=</span> <span class="n">GroupCompany</span><span class="p">(</span><span class="s2">"G1"</span><span class="p">,</span> <span class="s2">"架空技研"</span><span class="p">)</span>
-<span class="n">G2</span> <span class="o">=</span> <span class="n">GroupCompany</span><span class="p">(</span><span class="s2">"G2"</span><span class="p">,</span> <span class="s2">"架空ソフト"</span><span class="p">,</span> <span class="n">G1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
-<span class="n">G3</span> <span class="o">=</span> <span class="n">GroupCompany</span><span class="p">(</span><span class="s2">"G3"</span><span class="p">,</span> <span class="s2">"架空販売"</span><span class="p">,</span> <span class="n">G1</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
-<span class="n">G4</span> <span class="o">=</span> <span class="n">GroupCompany</span><span class="p">(</span><span class="s2">"G4"</span><span class="p">,</span> <span class="s2">"架空物流"</span><span class="p">,</span> <span class="n">G3</span><span class="p">,</span> <span class="mi">550</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
-<span class="n">G5</span> <span class="o">=</span> <span class="n">GroupCompany</span><span class="p">(</span><span class="s2">"G5"</span><span class="p">,</span> <span class="s2">"架空精機"</span><span class="p">,</span> <span class="n">G1</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
-<span class="n">G6</span> <span class="o">=</span> <span class="n">GroupCompany</span><span class="p">(</span><span class="s2">"G6"</span><span class="p">,</span> <span class="s2">"架空工業"</span><span class="p">,</span> <span class="n">G5</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
-<span class="n">GROUP</span> <span class="o">=</span> <span class="n">CompanyGroup</span><span class="p">((</span><span class="n">G1</span><span class="p">,</span> <span class="n">G2</span><span class="p">,</span> <span class="n">G3</span><span class="p">,</span> <span class="n">G4</span><span class="p">,</span> <span class="n">G5</span><span class="p">,</span> <span class="n">G6</span><span class="p">))</span>
-<span class="n">U</span> <span class="o">=</span> <span class="n">MemberLiability</span><span class="o">.</span><span class="n">UNLIMITED</span>
-<span class="n">L</span> <span class="o">=</span> <span class="n">MemberLiability</span><span class="o">.</span><span class="n">LIMITED</span>
 </code></pre></div>
 <!-- replay: add practice/chapter16/test_company_group.py -->
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_持分会社の種類と社員の責任</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="n">U</span> <span class="o">=</span> <span class="n">MemberLiability</span><span class="o">.</span><span class="n">UNLIMITED</span>
+<span class="n">L</span> <span class="o">=</span> <span class="n">MemberLiability</span><span class="o">.</span><span class="n">LIMITED</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_持分会社の種類と社員の責任</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">general</span> <span class="o">=</span> <span class="n">MembershipCompanyKind</span><span class="o">.</span><span class="n">GENERAL</span>
     <span class="n">limited</span> <span class="o">=</span> <span class="n">MembershipCompanyKind</span><span class="o">.</span><span class="n">LIMITED</span>
     <span class="n">llc</span> <span class="o">=</span> <span class="n">MembershipCompanyKind</span><span class="o">.</span><span class="n">LLC</span>
@@ -5425,6 +5419,8 @@
     <span class="n">liability</span><span class="p">:</span> <span class="n">MemberLiability</span><span class="p">,</span> <span class="n">contribution</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">paid</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""会社の債務を弁済する責任の上限（無限責任は上限がない）。"""</span>
+    <span class="k">if</span> <span class="n">paid</span> <span class="o">&gt;</span> <span class="n">contribution</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"払込み済みの額が出資の価額を超えている"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">liability</span> <span class="ow">is</span> <span class="n">MemberLiability</span><span class="o">.</span><span class="n">UNLIMITED</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="n">contribution</span> <span class="o">-</span> <span class="n">paid</span>
@@ -5437,7 +5433,7 @@
 <li><strong>違反の文は、列挙型の定義の順に並べる</strong>: 集合には順がないので、<code>MemberLiability</code> の定義の順に、種類が許す責任だけを取り出してつなぎます（第 12 章の欠けた事項と同じ考え方です）</li>
 <li><strong>無限責任の上限は <code>None</code></strong>: 0 などで代用すると、「上限 0 円」と区別できません</li>
 </ul>
-<p>完成形のテストには、ここまでの 8 件に加えて、社員のいない持分会社と、表を使う 4 件のテストがあります。</p>
+<p>完成形のテストには、ここまでの 8 件に加えて、社員のいない持分会社、払込み済みが出資の価額を超える場面（エラー）と、表を使う 5 件のテストがあります。</p>
 <h2 id="165">16.5 データモデル<a class="headerlink" href="#165" title="Permanent link">&para;</a></h2>
 <h3 id="_5">自分を指す外部キー<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>グループの会社を、1 つの表にします。親の会社は、同じ表の行です。</p>
@@ -5531,7 +5527,7 @@
 <p>章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter16
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>14 passed
+<div class="highlight"><pre><span></span><code>15 passed
 </code></pre></div>
 <h2 id="166">16.6 予想の答え合わせ<a class="headerlink" href="#166" title="Permanent link">&para;</a></h2>
 <p>次の内容を <code>practice/chapter16/answer.py</code> に保存して、<code>uv run python -m practice.chapter16.answer</code> で実行します。</p>
@@ -5692,7 +5688,7 @@ False
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><strong>図を描く</strong>: 発起設立の手続きの状態機械図（検査役の調査の寄り道を含む）</td>
-<td style="text-align: left;">12.6 の答え合わせ</td>
+<td style="text-align: left;">12.6</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>

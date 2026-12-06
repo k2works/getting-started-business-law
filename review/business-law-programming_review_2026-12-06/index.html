@@ -4834,37 +4834,37 @@
 <td style="text-align: left;">M12</td>
 <td style="text-align: left;">第 18 章のドメインの <code>Claim</code> と表 <code>claim</code> の列が違う（発生の原因、保証の列）</td>
 <td style="text-align: left;">アーキテクト</td>
-<td style="text-align: left;">後回し。第 18 章は 700 行ちょうどで、見比べる観点を足す余地がない。章の改訂で、ドメインと表の違いを観点にまとめる</td>
+<td style="text-align: left;">修正した（Bolt 8）。「値の置き場所が違う」の観点に、ドメインの債権者・債務者・発生の原因と、表の契約への外部キー・向きの違いを書いた</td>
 </tr>
 <tr>
 <td style="text-align: left;">M13</td>
 <td style="text-align: left;">第 21 章の <code>Person</code>、第 16 章の <code>GroupCompany</code> は、コードで識別されるのに値オブジェクトにしている。第 6 章のエンティティとの違いの説明がない</td>
 <td style="text-align: left;">アーキテクト</td>
-<td style="text-align: left;">後回し。親を先に作って木を組み立てる設計の理由（<code>frozen=True</code>）は本文にある。エンティティとの比較は、第 22 章の改訂の候補にする</td>
+<td style="text-align: left;">修正した（Bolt 8）。第 22 章の観点に「コードで見分けるのに、値オブジェクトのもの」を足した</td>
 </tr>
 <tr>
 <td style="text-align: left;">M14</td>
 <td style="text-align: left;">第 6 章の <code>Patent.licenses</code>・<code>owners</code> が変更できるリストなのに、本文は「外から変えられない」と書いている</td>
 <td style="text-align: left;">アーキテクト</td>
-<td style="text-align: left;">後回し。型を組（タプル）に変えると、第 6 章の手順とテストの多くが変わる。第 6 章の改訂で判断する</td>
+<td style="text-align: left;">修正した（Bolt 8）。型は変えず、リストは外から足せるので集約を約束で守ること、強制するなら組にすることを本文に書いた</td>
 </tr>
 <tr>
 <td style="text-align: left;">M15</td>
 <td style="text-align: left;">第 18 章の保証の整合テストで、第 465 条の 6 の確かめが、該当する行がないので空振りしている</td>
 <td style="text-align: left;">テスター</td>
-<td style="text-align: left;">後回し。表に事業のための貸金の列がないので、該当する行を作れない。列を足すのはスキーマの変更なので、行っていない</td>
+<td style="text-align: left;">修正した（Bolt 8）。テストの名前を確かめている規則（書面と極度額）に合わせ、第 465 条の 6 を確かめない理由をコメントにした。列を足すスキーマの変更は行っていない</td>
 </tr>
 <tr>
 <td style="text-align: left;">M16</td>
 <td style="text-align: left;">第 14 章の準備金の積立て（資本金の 4 分の 1）で、割り切れない資本金のテストがない</td>
 <td style="text-align: left;">テスター</td>
-<td style="text-align: left;">後回し。共通データの資本金は割り切れる。端数の扱い（円未満）を決めてからテストを足す</td>
+<td style="text-align: left;">修正した（Bolt 8）。上限（資本金の 4 分の 1）を円に切り上げる。テストを先に書いた</td>
 </tr>
 <tr>
 <td style="text-align: left;">M17</td>
 <td style="text-align: left;">第 18 章の <code>SERVICE_DUTIES</code> と <code>can_set_off</code> のコードが記事にない</td>
 <td style="text-align: left;">読者</td>
-<td style="text-align: left;">後回し。章が 700 行ちょうどで、本文で関数の役割を説明している（完成形を読む形）</td>
+<td style="text-align: left;">後回し（Bolt 8 でも）。章が 700 行ちょうどで、本文で関数の役割を説明している。読み方に「抜粋や完成形を読む形」の説明を足した（L12）</td>
 </tr>
 </tbody>
 </table>
@@ -4913,49 +4913,49 @@
 <td style="text-align: left;">L6</td>
 <td style="text-align: left;">第 16 章の <code>liability_cap</code> が、払込み済みが出資を超えると負の値を返す</td>
 <td style="text-align: left;">プログラマー</td>
-<td style="text-align: left;">後回し。第 16 章は 700 行ちょうどで、記事にコードがある。入力の検査をどこに置くか（値オブジェクトか関数か）と一緒に決める</td>
+<td style="text-align: left;">修正した（Bolt 8）。関数で <code>ValueError</code> にした。テストを先に書いた</td>
 </tr>
 <tr>
 <td style="text-align: left;">L7</td>
 <td style="text-align: left;">第 11 章の任期の終わりの、2 月 28 日とうるう年の応当日</td>
 <td style="text-align: left;">プログラマー</td>
-<td style="text-align: left;">後回し。任期の計算を第 2 章の <code>expiry_date</code> に寄せるかと一緒に判断する</td>
+<td style="text-align: left;">修正した（Bolt 8）。任期の満了の日を第 2 章の <code>expiry_date</code> で求め、その日までに終わる最後の事業年度にした。テストを先に書いた</td>
 </tr>
 <tr>
 <td style="text-align: left;">L8</td>
 <td style="text-align: left;">暦の計算の関数が 4 か所に重複している（第 2・11・19・21 章）</td>
 <td style="text-align: left;">プログラマー</td>
-<td style="text-align: left;">後回し。章ごとに読める利点と引き換え。共通の部品は第 22 章の練習問題で扱った</td>
+<td style="text-align: left;">後回し（Bolt 8 でも）。章ごとに読める利点と引き換え。共通の部品は第 22 章の練習問題で扱った。第 11 章は第 2 章の <code>expiry_date</code> を使うようにした（L7）</td>
 </tr>
 <tr>
 <td style="text-align: left;">L9</td>
 <td style="text-align: left;">第 14 章の <code>reserve_to_set_aside</code> の docstring と、円未満の端数</td>
 <td style="text-align: left;">プログラマー</td>
-<td style="text-align: left;">後回し（M16 と一緒に）</td>
+<td style="text-align: left;">修正した（Bolt 8。M16 と一緒に）</td>
 </tr>
 <tr>
 <td style="text-align: left;">L10</td>
 <td style="text-align: left;">第 9 章の <code>ballots</code> が、名簿にない賛成者を黙って無視する。第 6 章の独占の実施権の判定が、登録を見ない</td>
 <td style="text-align: left;">プログラマー</td>
-<td style="text-align: left;">後回し。どちらも本文の「このモデルが成り立たない場面」の範囲で、記事の主張を誤らせない</td>
+<td style="text-align: left;">前半は修正した（Bolt 8。名簿にない賛成者もエラー。テストを先に書いた）。後半（独占の実施権の登録）は後回し。登録を状態に入れると第 6 章の集約と手順が大きく変わる。本文の「このモデルが成り立たない場面」の範囲</td>
 </tr>
 <tr>
 <td style="text-align: left;">L11</td>
 <td style="text-align: left;">第 20 章のテスト名「…届くのが後でもできる」の言い回し。持分を合わせた子会社の判定。値オブジェクトの不変のテスト</td>
 <td style="text-align: left;">テスター</td>
-<td style="text-align: left;">後回し。章の改訂で個別に判断する</td>
+<td style="text-align: left;">テスト名は修正した（Bolt 8。「最後の日に発した通知は届くのが後でも有効」）。持分を合わせた子会社と値オブジェクトの不変のテストは後回し。前者は施行規則の本文を読めていない、後者は <code>frozen=True</code> を Python が保証する</td>
 </tr>
 <tr>
 <td style="text-align: left;">L12</td>
 <td style="text-align: left;">答え合わせのスクリプトが <code>lib.</code> から読む（自分の実装は <code>practice.</code>）ことの案内、「<code>import</code> の行を書き換えて」の範囲、データモデルのコードが「完成形の抜粋」であること、第 21 章の系統・親等の定義、第 18 章の予想 6 の多重度</td>
 <td style="text-align: left;">読者</td>
-<td style="text-align: left;">後回し。第 1 章の案内（<code>lib.</code> を <code>practice.</code> に）と読み方で補えるか、Bolt 8 の前に決める</td>
+<td style="text-align: left;">修正した（Bolt 8）。読み方に、手順の言葉（<code>import</code> の書き換え・末尾に足す・抜粋・<code>lib.</code> と <code>practice.</code>）を書いた。第 21 章の系統の定義と第 18 章の予想 6 は本文のままにした</td>
 </tr>
 <tr>
 <td style="text-align: left;">L13</td>
 <td style="text-align: left;">索引の「主なモデリングの内容」が第 12・13・16 章の題名と違う。「12.6 の答え合わせ」の書き方。第 21 章の 21.3 から 21.4 への前方参照</td>
 <td style="text-align: left;">テクニカルライター</td>
-<td style="text-align: left;">後回し。意味は通じる。索引の見直しと一緒に行う</td>
+<td style="text-align: left;">修正した（Bolt 8）。索引を題名に合わせ、「予想の答え合わせ」の節は番号だけで指し、第 21 章の前方参照を外した</td>
 </tr>
 </tbody>
 </table>
@@ -4964,7 +4964,9 @@
 <li>第 21 章の民法 14 条（第 887・889・890・896・900・915・921・923・924・938・939・1042・1046・1048 条）を、law-lib.jp と wikibooks の条文で確かめた。第 887 条 第 3 項（再代襲）は、テストの根拠にした</li>
 <li>第 17〜19 章の未確認のうち、民法 第 13・145・147・542・587 条を確かめた</li>
 <li>ウィーン売買条約の日本での発効日（2009 年 8 月 1 日）を、外務省の発表で確かめた</li>
-<li>引き続き未確認: 特定商取引法 第 15 条の 3・第 24 条・第 40 条・第 48 条・第 58 条・第 58 条の 14、消費者契約法 第 7 条、製造物責任法 第 3 条・第 5 条、独占禁止法 第 3 条・第 19 条、インコタームズ 2020、民法 第 17・143・148・169・453・465 条の 9・587 条の 2 と典型契約の各条、会社法の判断 23・29 の条文。e-Gov と wikibooks の一部のページには、この環境から接続できなかった</li>
+<li>（Bolt 7 の時点）引き続き未確認: 特定商取引法 第 15 条の 3・第 24 条・第 40 条・第 48 条・第 58 条・第 58 条の 14、消費者契約法 第 7 条、製造物責任法 第 3 条・第 5 条、独占禁止法 第 3 条・第 19 条、インコタームズ 2020、民法 第 17・143・148・169・453・465 条の 9・587 条の 2 と典型契約の各条、会社法の判断 23・29 の条文。e-Gov と wikibooks の一部のページには、この環境から接続できなかった</li>
+<li>Bolt 8 で次を確かめた（2026-12-06）: 特定商取引法の各類型の条番号とクーリング・オフの日数（広島県の消費生活センターの案内）、第 15 条の 3 の 8 日（東京都消費生活総合センターの解説）、消費者契約法 第 7 条 第 1 項・製造物責任法 第 3 条・第 5 条・独占禁止法 第 3 条（hourei.net）、独占禁止法 第 19 条（内閣府の資料）、民法 第 17 条（司法書士講座の条文）、第 143 条・第 148 条・第 169 条・第 453 条（law-lib.jp）、第 465 条の 9・第 587 条の 2（wikibooks）、会社法 第 25・88・201・309 条 第 2 項の号・328 条 第 2 項・329・447 条 第 2 項（law-lib.jp）、インコタームズ 2020 の規則の数と FOB・CIF・DAP の危険の移転（ジェトロ・UPS）、パリ条約の優先権の特許・実用新案 12 か月と意匠 6 か月（特許庁）</li>
+<li>Bolt 8 の後も未確認: 典型契約の各条、会社法施行規則 第 3 条、会社計算規則 第 22 条、商標の優先権の期間、インコタームズの費用の分担（CIF の保険のほか）、LLP などの表、判断 18 の知財の一部</li>
 </ul>
 <h2 id="_7">矛盾事項<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>

@@ -5175,7 +5175,7 @@
 <p>会社計算規則 第 22 条の本文は、この記事を書いた時点で一次情報を読めていません。大学の講義資料（同志社大学「会社法」の配布資料）で、10 分の 1 と資本金の 4 分の 1 の上限を確かめました。資本準備金と利益準備金のどちらに積むかは、配当の原資（その他資本剰余金か、その他利益剰余金か）で決まります。この記事では、その他利益剰余金から配当し、利益準備金に積むものとします。</p>
 <p>10 分の 1 に円未満の端数が出たときの扱いを、法令の条文から読み取れませんでした。この記事では、<strong>円未満を切り上げる</strong> ことにします（積み立てる額が少なくならない、安全な側です）。</p>
 <h3 id="_5">資本金の額の減少と債権者の異議<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>資本金の額は、株主総会の決議で減らせます（第 447 条 第 1 項）。資本金や準備金を減らすと、債権者は異議を述べられます（第 449 条 第 1 項）。会社は、異議を述べられる期間などを官報に公告し、知れている債権者に個別に催告します。この期間は <strong>1 か月を下ることができません</strong>（同条 第 2 項）。減らせる額は、その時の資本金の額までです（第 447 条 第 2 項。本文は読めていません）。</p>
+<p>資本金の額は、株主総会の決議で減らせます（第 447 条 第 1 項）。資本金や準備金を減らすと、債権者は異議を述べられます（第 449 条 第 1 項）。会社は、異議を述べられる期間などを官報に公告し、知れている債権者に個別に催告します。この期間は <strong>1 か月を下ることができません</strong>（同条 第 2 項）。減らせる額は、その時の資本金の額までです（第 447 条 第 2 項）。</p>
 <h2 id="144">14.4 ドメインモデル<a class="headerlink" href="#144" title="Permanent link">&para;</a></h2>
 <h3 id="decimal">お金は Decimal で持つ<a class="headerlink" href="#decimal" title="Permanent link">&para;</a></h3>
 <p>Python の小数（<code>float</code>）は、2 進数で近い値を持つので、<code>0.1 * 3</code> が <code>0.30000000000000004</code> になります。お金の計算では、<code>decimal.Decimal</code> を使います。</p>
@@ -5317,7 +5317,8 @@
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reserve_to_set_aside</span><span class="p">(</span><span class="n">sheet</span><span class="p">:</span> <span class="n">BalanceSheet</span><span class="p">,</span> <span class="n">dividend</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Decimal</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""配当のときに積み立てる準備金の額（円未満は切り上げる）。"""</span>
     <span class="n">tenth</span> <span class="o">=</span> <span class="p">(</span><span class="n">dividend</span> <span class="o">*</span> <span class="n">RESERVE_RATE</span><span class="p">)</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">YEN</span><span class="p">,</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_UP</span><span class="p">)</span>
-    <span class="n">room</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">capital</span> <span class="o">/</span> <span class="n">RESERVE_CAP_DIVISOR</span> <span class="o">-</span> <span class="n">sheet</span><span class="o">.</span><span class="n">reserves</span>
+    <span class="n">cap</span> <span class="o">=</span> <span class="p">(</span><span class="n">sheet</span><span class="o">.</span><span class="n">capital</span> <span class="o">/</span> <span class="n">RESERVE_CAP_DIVISOR</span><span class="p">)</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">YEN</span><span class="p">,</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_UP</span><span class="p">)</span>
+    <span class="n">room</span> <span class="o">=</span> <span class="n">cap</span> <span class="o">-</span> <span class="n">sheet</span><span class="o">.</span><span class="n">reserves</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">tenth</span><span class="p">,</span> <span class="n">room</span><span class="p">))</span>
 
 
@@ -5349,12 +5350,12 @@
 <div class="highlight"><pre><span></span><code>7 passed
 </code></pre></div>
 <ul>
-<li><strong>10 分の 1 は、丸めてから比べる</strong>: <code>(dividend * RESERVE_RATE).quantize(YEN, rounding=ROUND_UP)</code> で、円未満を切り上げます。資本金の 4 分の 1 は、<code>Decimal</code> を 4 で割って求めます。<code>Decimal("0.25")</code> を掛けると、<code>75000000.00</code> のように小数点以下 2 けたの値になり、比べた結果に <code>.00</code> が残ります。資本金が 4 で割り切れないときは、円未満の端数が出ます（共通データの資本金は割り切れます）</li>
+<li><strong>10 分の 1 は、丸めてから比べる</strong>: <code>(dividend * RESERVE_RATE).quantize(YEN, rounding=ROUND_UP)</code> で、円未満を切り上げます。資本金の 4 分の 1 は、<code>Decimal</code> を 4 で割り、円未満を切り上げます（上限に達するには、端数の分も積む必要があるため）。<code>Decimal("0.25")</code> を掛けると、<code>75000000.00</code> のように小数点以下 2 けたの値になり、比べた結果に <code>.00</code> が残ります。資本金が 4 で割り切れないときも、積み立てる額は円単位になります</li>
 <li><strong><code>max(Decimal(0), min(...))</code></strong>: 準備金がすでに資本金の 4 分の 1 以上なら、差は 0 か負になります。負の額は積み立てられないので、0 にします</li>
 <li><strong>違反は、2 つの規則をそれぞれ確かめて並べる</strong>（第 10 章と同じ）: 純資産額の下限と、分配可能額の上限です。配当の額が 0 以下なのは、規則の違反ではなく、判定できない入力なので、例外にします</li>
 <li><strong><code>dataclasses.replace</code></strong> は、値オブジェクトの一部の属性だけを変えた、新しい値を作ります。元の純資産の部は変わりません。配当の前と後の 2 つの値を、並べて比べられます</li>
 </ul>
-<p>完成形のテストには、ここまでの 7 件に加えて、準備金が資本金の 4 分の 1 に達している場合、純資産額 300 万円の境界、配当の額が 0 の場合、違反する配当、資本金の額の減少のテストがあります。資本金の額の減少（<code>capital_reduction_violations</code>）は、<code>lib/chapter14/dividends.py</code> を読んでください。</p>
+<p>完成形のテストには、ここまでの 7 件に加えて、準備金が資本金の 4 分の 1 に達している場合、4 分の 1 が割り切れない場合、純資産額 300 万円の境界、配当の額が 0 の場合、違反する配当、資本金の額の減少のテストがあります。資本金の額の減少（<code>capital_reduction_violations</code>）は、<code>lib/chapter14/dividends.py</code> を読んでください。</p>
 <h2 id="145">14.5 データモデル<a class="headerlink" href="#145" title="Permanent link">&para;</a></h2>
 <h3 id="_6">正規化の前と後<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>予想の 5 で、純資産額と分配可能額の列も持たせた表は、次のようになります（正規化の前）。</p>
@@ -5426,7 +5427,7 @@
 <p>章全体のテストは次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter14
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>14 passed
+<div class="highlight"><pre><span></span><code>15 passed
 </code></pre></div>
 <h2 id="146">14.6 予想の答え合わせ<a class="headerlink" href="#146" title="Permanent link">&para;</a></h2>
 <p>次の内容を <code>practice/chapter14/answer.py</code> に保存して、<code>uv run python -m practice.chapter14.answer</code> で実行します。</p>
