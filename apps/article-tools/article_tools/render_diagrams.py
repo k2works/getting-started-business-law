@@ -39,6 +39,8 @@ from article_tools.check_articles import APP_DIR, DOCS_DIR
 MANUAL = "manual"
 _BLOCK = re.compile(r"<!-- diagram: (\S+) -->\n(\s*)```plantuml\n(.*?)\2```", re.S)
 _ANY_BLOCK = re.compile(r"```plantuml\n(.*?)```", re.S)
+# 目印の直後の Markdown の表（決定表）。PlantUML の salt はサイトで正しく描けなかった
+_TABLE_BLOCK = re.compile(r"<!-- diagram: (\S+) -->\n((?:\|.*\n)+)")
 _PREDICT = re.compile(r"^## [\d.]* ?予想する\n(.*?)(?=^## |\Z)", re.S | re.M)
 # 関連の行: 端、（多重度）、矢印、（多重度）、端、（: ラベル）
 _RELATION = re.compile(
@@ -308,20 +310,17 @@ def decision_table(
     rule: Callable[..., object],
     conditions: Sequence[tuple[str, Sequence[object]]],
     outcome: str,
-    title: str,
 ) -> str:
-    """判定の関数を、条件の値のすべての組み合わせで呼び、PlantUML の表（salt）にする。
+    """判定の関数を、条件の値のすべての組み合わせで呼び、Markdown の表にする。
 
     条件は（見出し, 値の並び）の組で、関数の引数の順に並べる。行は、前の条件ほど
     ゆっくり変わる順（itertools.product の順）に並べる。
     """
-    header = " | ".join([*(name for name, _ in conditions), outcome])
-    rows = [f"  {header}"]
+    header = [*(name for name, _ in conditions), outcome]
+    rows = [header, [":---"] * len(header)]
     for values in itertools.product(*(values for _, values in conditions)):
-        cells = [*values, rule(*values)]
-        rows.append("  " + " | ".join(_cell(cell) for cell in cells))
-    lines = ["@startuml", f"title {title}", "salt", "{#", *rows, "}"]
-    return "\n".join([*lines, "@enduml"]) + "\n"
+        rows.append([_cell(cell) for cell in [*values, rule(*values)]])
+    return "".join("| " + " | ".join(row) + " |\n" for row in rows)
 
 
 _TABLE_TERM = re.compile(r"\(\s*-- *(.+)")
@@ -377,11 +376,16 @@ class DiagramBlock:
 
 
 def find_blocks(markdown: str) -> list[DiagramBlock]:
-    """目印の付いた図を、出てくる順に取り出す。字下げは除く。"""
-    return [
-        DiagramBlock(m.group(1), _dedent(m.group(3), m.group(2)))
+    """目印の付いた図と表を、出てくる順に取り出す。字下げは除く。"""
+    found = [
+        (m.start(), DiagramBlock(m.group(1), _dedent(m.group(3), m.group(2))))
         for m in _BLOCK.finditer(markdown)
     ]
+    found += [
+        (m.start(), DiagramBlock(m.group(1), m.group(2)))
+        for m in _TABLE_BLOCK.finditer(markdown)
+    ]
+    return [block for _, block in sorted(found, key=lambda item: item[0])]
 
 
 def _dedent(body: str, indent: str) -> str:
@@ -398,7 +402,13 @@ def replace_blocks(markdown: str, generated: Mapping[str, str]) -> str:
         body = "".join(indent + line for line in generated[name].splitlines(True))
         return f"<!-- diagram: {name} -->\n{indent}```plantuml\n{body}{indent}```"
 
-    return _BLOCK.sub(replace, markdown)
+    def replace_table(match: re.Match[str]) -> str:
+        name = match.group(1)
+        if name not in generated:
+            return match.group(0)
+        return f"<!-- diagram: {name} -->\n{generated[name]}"
+
+    return _TABLE_BLOCK.sub(replace_table, _BLOCK.sub(replace, markdown))
 
 
 def _relation_problems(markdown: str) -> list[str]:
