@@ -271,6 +271,9 @@ DIAGRAMS: dict[str, str] = {
         "危険を負う当事者",
     ),
     "ch22-all-tables": er_diagram(
-        connect_all(), list(ALL_TABLES), "連載のすべての表（第 22 章）"
+        connect_all(),
+        list(ALL_TABLES),
+        "連載のすべての表（第 22 章）",
+        show_columns=False,
     ),
 }

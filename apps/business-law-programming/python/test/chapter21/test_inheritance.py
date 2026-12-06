@@ -48,6 +48,16 @@ def test_亡くなった子の分は孫が代わりに受ける() -> None:
     assert shares == {"S": F(1, 2), "A": F(1, 4), "B1": F(1, 8), "B2": F(1, 8)}
 
 
+def test_孫も亡くなっていればひ孫が代わりに受ける() -> None:
+    d = Person("D", alive=False)
+    child = Person("C", (d,), alive=False)
+    grandchild = Person("G", (child,), alive=False)
+    great = Person("GG", (grandchild,))
+    other = Person("C2", (d,))
+    family = _family(d, child, grandchild, great, other)
+    assert statutory_shares(family, d) == {"GG": F(1, 2), "C2": F(1, 2)}
+
+
 def test_相続を放棄した子の子は代わりに受けない() -> None:
     d = Person("D", alive=False)
     c1 = Person("C1", (d,), renounced=True)

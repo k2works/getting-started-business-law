@@ -119,15 +119,17 @@ def load_group_sample(connection: sqlite3.Connection) -> None:
 
 
 SUBSIDIARIES = """
-WITH RECURSIVE subsidiary (id, code, depth) AS (
-    SELECT id, code, 1 FROM group_company
+WITH RECURSIVE subsidiary (id, code, depth, path) AS (
+    SELECT id, code, 1, '/' || :code || '/' || code || '/' FROM group_company
     WHERE parent_id = (SELECT id FROM group_company WHERE code = :code)
         AND votes_held * 2 > total_votes
     UNION ALL
-    SELECT child.id, child.code, subsidiary.depth + 1
+    SELECT child.id, child.code, subsidiary.depth + 1,
+        subsidiary.path || child.code || '/'
     FROM group_company AS child
     JOIN subsidiary ON child.parent_id = subsidiary.id
     WHERE child.votes_held * 2 > child.total_votes
+        AND instr(subsidiary.path, '/' || child.code || '/') = 0  -- 循環で止める
 )
 SELECT code, depth FROM subsidiary ORDER BY depth, code
 """

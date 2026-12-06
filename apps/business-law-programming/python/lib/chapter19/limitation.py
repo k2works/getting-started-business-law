@@ -81,12 +81,14 @@ class Limitation:
     def deadline(self) -> date:
         """時効が完成する日（この日が過ぎると完成する）。"""
         end = limitation_deadline(self.rule, self.exercisable_on, self.known_on)
-        renewed = self.acknowledged_on
-        if renewed is not None and renewed <= end:
-            end = limitation_deadline(self.rule, renewed, renewed)
-        demanded = self.demanded_on
-        if demanded is not None and demanded <= end:
-            end = max(end, expiry_after_months(demanded, DEMAND_MONTHS))
+        events = [(self.acknowledged_on, True), (self.demanded_on, False)]
+        for day, renews in sorted((d, r) for d, r in events if d is not None):
+            if day > end:  # 完成した後の承認・催告は、何もしない
+                continue
+            if renews:
+                end = limitation_deadline(self.rule, day, day)
+            else:
+                end = max(end, expiry_after_months(day, DEMAND_MONTHS))
         return end
 
 

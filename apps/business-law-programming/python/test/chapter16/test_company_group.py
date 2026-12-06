@@ -112,3 +112,9 @@ def test_循環した会社は根からたどれず読み込まれない() -> No
     connection.execute("UPDATE group_company SET parent_id = 4 WHERE id = 3")
     codes = [company.code for company in load_group(connection).companies]
     assert codes == ["G1", "G2", "G5", "G6"]
+
+
+def test_循環があっても表の子会社の検索は止まる() -> None:
+    connection = _sample()
+    connection.execute("UPDATE group_company SET parent_id = 4 WHERE id = 3")
+    assert subsidiaries_in_table(connection, "G3") == [("G4", 1)]

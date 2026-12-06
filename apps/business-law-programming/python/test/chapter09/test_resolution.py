@@ -43,9 +43,9 @@ def test_欠席した株主は賛成できない() -> None:
 
 
 def test_出席が過半数で賛成が出席の過半数なら普通決議は成立する() -> None:
-    ballots = [Ballot(300, True, True), Ballot(200, True), Ballot(500, False)]
+    ballots = [Ballot(300, True, True), Ballot(300, True), Ballot(400, False)]
     assert is_passed(ORDINARY, ballots) is False
-    ballots = [Ballot(301, True, True), Ballot(200, True), Ballot(499, False)]
+    ballots = [Ballot(301, True, True), Ballot(299, True), Ballot(400, False)]
     assert is_passed(ORDINARY, ballots) is True
 
 
