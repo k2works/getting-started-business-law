@@ -102,11 +102,11 @@ consumer ..> finance : スキーマ（連載全体の表）
 
 | 章 | 題材 | 主なモデリングの内容 |
 | :--- | :--- | :--- |
-| [第 12 章](12-incorporation-procedure.md) | 株式会社の設立 | 手続きと前提条件 |
-| [第 13 章](13-share-classes-and-financing.md) | 種類株式・新株予約権・社債 | 多対多と中間テーブル |
+| [第 12 章](12-incorporation-procedure.md) | 株式会社の設立 | 例外とアクティビティ図 |
+| [第 13 章](13-share-classes-and-financing.md) | 種類株式・新株予約権・社債 | 多対多と関連クラス |
 | [第 14 章](14-normalization-and-dividends.md) | 資本金・準備金・剰余金の配当 | 正規化と導出属性 |
 | [第 15 章](15-strategy-and-reorganization.md) | 事業再編の手法 | 方針の差し替え |
-| [第 16 章](16-self-reference-and-company-group.md) | 親会社と子会社、持分会社 | 自己参照の関連と木構造 |
+| [第 16 章](16-self-reference-and-company-group.md) | 親会社と子会社、持分会社 | 自己参照の関連と再帰 |
 
 ### 第 4 部: 契約のモデル
 

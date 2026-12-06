@@ -32,7 +32,7 @@ def test_連鎖販売取引は20日目まで() -> None:
     assert cooling_off_deadline(T.MULTILEVEL, date(2026, 11, 20)) == date(2026, 12, 9)
 
 
-def test_最後の日に通知を発すれば届くのが後でもできる() -> None:
+def test_最後の日に発した通知は届くのが後でも有効() -> None:
     assert can_cool_off(T.DOOR_TO_DOOR, date(2026, 11, 20), date(2026, 11, 27))
 
 
