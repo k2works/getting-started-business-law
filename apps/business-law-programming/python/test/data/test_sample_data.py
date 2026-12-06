@@ -1,7 +1,9 @@
 from datetime import date
+from decimal import Decimal
 
 from lib.chapter08.shareholders import connect, load_sample
 from lib.chapter10.organ_design import (
+    CompanyProfile,
     connect_organs,
     load_organ_sample,
     profile_of,
@@ -13,6 +15,18 @@ from lib.chapter11.officers import (
     load_officer_sample,
     officers_as_of,
 )
+from lib.chapter13.share_classes import (
+    class_violations,
+    connect_share_classes,
+    load_share_class_sample,
+    share_classes_of,
+)
+from lib.chapter14.dividends import (
+    balance_sheet_on,
+    connect_balance_sheets,
+    load_balance_sheet_sample,
+)
+from lib.chapter16.company_group import connect_group, load_group, load_group_sample
 
 
 def test_持株の合計は発行済株式の数を超えない() -> None:
@@ -65,3 +79,31 @@ def test_今の役員の人数は会社の分類の表と同じ() -> None:
     profile = profile_of(profile_connection, company_id=1)
     assert roles.count("取締役") == profile.directors
     assert roles.count("監査役") == profile.auditors
+
+
+def _profile() -> CompanyProfile:
+    organs = connect_organs()
+    load_organ_sample(organs)
+    return profile_of(organs, 1)
+
+
+def test_種類株式の定めは会社の分類に違反しない() -> None:
+    connection = connect_share_classes()
+    load_share_class_sample(connection)
+    public = _profile().public
+    for share_class in share_classes_of(connection, "架空技研"):
+        assert class_violations(share_class, public) == []
+
+
+def test_最新の決算の資本金は会社の分類の資本金と一致する() -> None:
+    connection = connect_balance_sheets()
+    load_balance_sheet_sample(connection)
+    sheet = balance_sheet_on(connection, 1, "2026-03-31")
+    assert sheet.capital == Decimal(_profile().capital)
+
+
+def test_企業グループの木に循環がない() -> None:
+    connection = connect_group()
+    load_group_sample(connection)
+    (count,) = connection.execute("SELECT COUNT(*) FROM group_company").fetchone()
+    assert len(load_group(connection).companies) == count

@@ -47,6 +47,34 @@ from lib.chapter10.organ_design import (
     required_organs,
 )
 from lib.chapter11.officers import Appointment, OfficerRole, connect_officers
+from lib.chapter12.incorporation import (
+    PROMOTER_TRANSITIONS,
+    SUBSCRIPTION_TRANSITIONS,
+    ArticlesOfIncorporation,
+    IncorporationMethod,
+    IncorporationProcess,
+    IncorporationState,
+    MandatoryItem,
+)
+from lib.chapter13.share_classes import (
+    ShareClass,
+    ShareClassTerm,
+    ShareFeature,
+    connect_share_classes,
+)
+from lib.chapter14.dividends import BalanceSheet, connect_balance_sheets
+from lib.chapter15.reorganization import (
+    Reorganization,
+    ReorganizationKind,
+    ReorganizationPolicy,
+    Side,
+    Succession,
+)
+from lib.chapter16.company_group import (
+    CompanyGroup,
+    GroupCompany,
+    connect_group,
+)
 
 # 第 2 章の「予想する」の畳める傘の特許権
 UMBRELLA = RegisteredRight(
@@ -54,6 +82,20 @@ UMBRELLA = RegisteredRight(
     kind="特許権",
     filing=Filing(filed_on=date(2024, 2, 29), registered_on=date(2026, 7, 1)),
     term=term_for("特許権"),
+)
+
+# 第 16 章の架空技研の企業グループ
+_G1 = GroupCompany("G1", "架空技研")
+_G3 = GroupCompany("G3", "架空販売", _G1, 600, 1000)
+_G5 = GroupCompany("G5", "架空精機", _G1, 300, 1000)
+KAKU_GROUP = CompanyGroup(
+    (
+        _G1,
+        GroupCompany("G2", "架空ソフト", _G1, 1000, 1000),
+        _G3,
+        GroupCompany("G4", "架空物流", _G3, 550, 1000),
+        _G5,
+    )
 )
 
 DIAGRAMS: dict[str, str] = {
@@ -117,5 +159,47 @@ DIAGRAMS: dict[str, str] = {
         connect_officers(),
         ["company", "officer", "appointment"],
         "役員等の就任の履歴（第 11 章）",
+    ),
+    "ch12-promoters": state_diagram(
+        PROMOTER_TRANSITIONS, "発起設立の手続き（第 12 章）", IncorporationState.DRAFTED
+    ),
+    "ch12-subscription": state_diagram(
+        SUBSCRIPTION_TRANSITIONS,
+        "募集設立の手続き（第 12 章）",
+        IncorporationState.DRAFTED,
+    ),
+    "ch12-incorporation": class_diagram(
+        [
+            IncorporationProcess,
+            IncorporationMethod,
+            ArticlesOfIncorporation,
+            MandatoryItem,
+        ],
+        "設立の手続きと定款（第 12 章）",
+    ),
+    "ch13-share-classes": class_diagram(
+        [ShareClass, ShareClassTerm, ShareFeature], "種類株式（第 13 章）"
+    ),
+    "ch13-share-class-tables": er_diagram(
+        connect_share_classes(),
+        ["company", "share_class", "share_class_feature"],
+        "株式の種類の表（第 13 章）",
+    ),
+    "ch14-balance-sheet": class_diagram([BalanceSheet], "純資産の部（第 14 章）"),
+    "ch14-balance-sheet-table": er_diagram(
+        connect_balance_sheets(),
+        ["company", "balance_sheet"],
+        "純資産の部の表（第 14 章）",
+    ),
+    "ch15-reorganization": class_diagram(
+        [Reorganization, ReorganizationKind, Side, ReorganizationPolicy, Succession],
+        "事業再編の方針（第 15 章）",
+    ),
+    "ch16-company-group": class_diagram(
+        [CompanyGroup, GroupCompany], "企業グループ（第 16 章）"
+    ),
+    "ch16-kaku-group": object_diagram(KAKU_GROUP, "架空技研の企業グループ（第 16 章）"),
+    "ch16-group-table": er_diagram(
+        connect_group(), ["group_company"], "グループの会社の表（第 16 章）"
     ),
 }

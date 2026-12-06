@@ -60,8 +60,11 @@
 - 作業ブランチでコミットし、プルリクエストで `main` に反映する。`main` への反映はサイトのデプロイが動き、デプロイは検査（`python-ci.yml`・`article-docs.yml`）の成功を待つ
 - コミット: Conventional Commits（日本語）。`feat(business-law-programming)`・`docs(article)`・`ci(python)` を分ける
 - CI: `.github/workflows/python-ci.yml`（連載の matrix と `article-tools`）、`article-docs.yml`。連載を足すときは `paths` と matrix に足す
-- 変異確認（`mutate`）の後は、`find . -name __pycache__ -not -path './.venv/*' -not -path './.tox/*' -exec rm -rf {} +` で古いバイトコードを消す。残ると、変異を戻した後もテストが失敗することがある（第 2 部の前、Bolt 2）
+- 変異確認（`mutate`）の後は、`find . -name __pycache__ -not -path './.venv/*' -not -path './.tox/*' -not -path './.agents/*' -exec rm -rf {} +` で古いバイトコードを消す（`.agents/` には追跡しているバイトコードがある）。残ると、変異を戻した後もテストが失敗することがある（第 2 部の前、Bolt 2）
 - 第 2 章からの記事の手順（`practice/` の再現）は、Red → Green を 2〜3 回にし、完成形のテストの残り（境界・エラーの追加の確かめ）は「完成形のテストには、ここまでの N 件に加えて…」と書いて `test/` を読ませる。章が 700 行を超えるときは、最後の Green をファイル全体の書き直しではなく末尾への追加（`replay: add`）にする
 - 「予想の答え合わせ」のスクリプトに関数を書くときは、`article_code_excerpts.json` に登録する（スクリプトも照合の対象になる）
 - `article-tools` の変異確認は `mutate` が連載のディレクトリ向けなので、ツールの変更は、深さ 3 以上の一時ディレクトリに複製して、演算子・条件を手で変えて確かめる
 - 記事に載せる完成形のコード（クラス・関数・定数）は、手で写さず、`lib/` の該当する定義を `ast` で取り出して記事のひな形に差し込むと、照合（`check_articles`）の食い違いを避けられる。ひな形と差し込みのスクリプトはスクラッチパッドに置き、リポジトリに入れない（第 2 部、Bolt 3）
+- 型の別名（`S = IncorporationState` など）を章のモジュールに置くときは、`_S` のように非公開の名前にする。公開の名前は章をまたいで重ならないこと（`test/tools/test_lib_names.py`）を検査している（第 3 部、Bolt 4）
+- 記事の本文に `def` を含むコード例を書くときは、その定義が `lib/`・`test/` にそのまま無ければならない（`check_articles`）。説明のための仮の例は、コードではなく文章か表で書く（第 3 部、Bolt 4）
+- 金額の比率は `Decimal` に小数（`0.25`）を掛けず、整数で割る（`capital / 4`）。掛けると表示の桁（`5000000.00`）が変わり、記事の出力が読みにくくなる（第 3 部、Bolt 4）
